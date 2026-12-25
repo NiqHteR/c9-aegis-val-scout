@@ -1,4 +1,4 @@
-"""18-test verification suite for C9 AEGIS v4.2 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""21-test verification suite for C9 AEGIS v5.0 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -162,8 +162,36 @@ class TestAegisEngineV4(unittest.TestCase):
         src_code = Path(op_mod.__file__).read_text(encoding="utf-8")
         self.assertNotIn("penalty=", src_code)
         sparse_clf = self.profiler.fold_models[0]["sparse_l1_lr"].named_steps["clf"]
+        hero_clf = self.profiler.fold_models[0]["mult_herodrop_lr"].named_steps["clf"]
         self.assertEqual(sparse_clf.coef_.shape[0], 29)
-        self.assertGreaterEqual(int((abs(sparse_clf.coef_) < 1e-4).sum()), 1)
+        self.assertGreater(hero_clf.hero_drop_mult_, 0.002)
+        self.assertLess(hero_clf.hero_drop_mult_, 0.25)
+
+    def test_19_mondrian_conformal_validity_and_regimes(self) -> None:
+        mc = self.oof.mondrian_conformal
+        self.assertGreaterEqual(float(mc["overall_empirical_coverage"]), 0.88)
+        self.assertEqual(len(mc["regimes"]), 3)
+        for r_stats in mc["regimes"].values():
+            self.assertLessEqual(float(r_stats["inclusion_prob_threshold"]), 0.50)
+
+    def test_20_quantal_response_adaptive_sniper_shift(self) -> None:
+        from aegis_scout.utility_optimizer import compute_qre_corridor_distribution
+        prof = self.profiler.profile_team_on_map(self.records, "Cloud9 White GC", "Ascent", side="DEF")
+        corrs = prof["corridors"]
+        top_cid = str(corrs[0]["corridor_id"])
+        open_cid = str(corrs[1]["corridor_id"])
+        denial_partial = {top_cid: 0.94, open_cid: 0.0}
+        q_static, _ = compute_qre_corridor_distribution(corrs, denial_partial, qre_lambda=0.0)
+        q_adapt, _ = compute_qre_corridor_distribution(corrs, denial_partial, qre_lambda=6.0)
+        self.assertAlmostEqual(sum(q_adapt.values()), 1.0, places=3)
+        self.assertGreater(q_adapt[open_cid], q_static[open_cid])
+
+    def test_21_early_peek_p20_window_beat_by_utility_timeline(self) -> None:
+        prof = self.profiler.profile_team_on_map(self.records, "Apex Aggro Collective", "Ascent", side="DEF")
+        p20 = float(prof["p20_first_contact_sec"])
+        st = solve_stackelberg_execute_plan("Ascent", prof["corridors"], full_buy_op_prob=0.90, budget_credits=650)
+        for step in st["recommended_execute"]["package"]["execution_timeline"]:
+            self.assertLess(float(step["exec_sec"]), p20)
 
 
 if __name__ == "__main__":

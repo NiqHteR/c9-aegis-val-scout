@@ -63,11 +63,44 @@ def segment_circle_occlusion_score(
     return 0.0
 
 
+def compute_qre_corridor_distribution(
+    corridor_profiles: Sequence[Dict[str, object]],
+    per_corridor_denial: Dict[str, float],
+    qre_lambda: float = 4.0,
+) -> Tuple[Dict[str, float], float]:
+    """
+    Quantal-Response Equilibrium (QRE) Adaptive Sniper Best-Response:
+      q_c(U; lambda) proportional to pi_c * exp(lambda * mu_c * (1 - D_c(U)))
+    Returns (adaptive_corridor_probabilities, qre_residual_opening_kill_ev).
+    """
+    if not corridor_profiles:
+        return {}, 0.0
+    weights = []
+    res_leth = []
+    cids = []
+    for c in corridor_profiles:
+        cid = str(c["corridor_id"])
+        pi_c = max(1e-6, float(c["posterior_presence_share"]))
+        mu_c = float(c["opening_kill_conversion"])
+        d_c = float(per_corridor_denial.get(cid, 0.0))
+        rem_leth = mu_c * max(0.0, 1.0 - d_c)
+        cids.append(cid)
+        res_leth.append(rem_leth)
+        weights.append(pi_c * math.exp(min(25.0, max(0.0, qre_lambda) * rem_leth)))
+
+    w_sum = max(sum(weights), 1e-12)
+    q_probs = {cid: round(w / w_sum, 4) for cid, w in zip(cids, weights)}
+    qre_residual_ev = sum((w / w_sum) * rl for w, rl in zip(weights, res_leth))
+    return q_probs, round(qre_residual_ev, 5)
+
+
 def evaluate_package_denial(
     selected_utils: Sequence[UtilityCandidate],
     corridor_profiles: Sequence[Dict[str, object]],
+    qre_lambda: float = 0.0,
 ) -> Tuple[float, Dict[str, float]]:
     total_ev_suppressed = 0.0
+    baseline_ev = 0.0
     per_corridor_denial: Dict[str, float] = {}
 
     for c in corridor_profiles:
@@ -75,6 +108,7 @@ def evaluate_package_denial(
         ax, ay = float(c["anchor_xy"][0]), float(c["anchor_xy"][1])
         tx, ty = float(c["target_xy"][0]), float(c["target_xy"][1])
         ev_c = float(c["expected_uncontested_fk_ev"])
+        baseline_ev += ev_c
 
         residual_exposure = 1.0
         for u in selected_utils:
@@ -84,6 +118,15 @@ def evaluate_package_denial(
         denied_frac = 1.0 - residual_exposure
         per_corridor_denial[cid] = round(denied_frac, 4)
         total_ev_suppressed += ev_c * denied_frac
+
+    if qre_lambda > 1e-6 and corridor_profiles:
+        # Under QRE opponent adaptation across active lanes, normalize prior shares within active subset
+        pi_sum = max(1e-9, sum(float(c["posterior_presence_share"]) for c in corridor_profiles))
+        _, qre_res_cond = compute_qre_corridor_distribution(corridor_profiles, per_corridor_denial, qre_lambda=qre_lambda)
+        qre_residual_ev = pi_sum * qre_res_cond
+        qre_suppressed = max(0.0, baseline_ev - qre_residual_ev)
+        # Robust convex blend (50% static historical + 50% QRE worst-case shift) guides minimax utility placement
+        return 0.5 * total_ev_suppressed + 0.5 * qre_suppressed, per_corridor_denial
 
     return total_ev_suppressed, per_corridor_denial
 
@@ -221,10 +264,16 @@ def solve_optimal_utility_package(
     two_round_markov_lift = round(exact_best_val * 0.44 - cliff_pen, 4)
     denial_pct = round(100.0 * exact_best_val / max(baseline_total_ev, 1e-6), 2)
 
+    pi_sum = max(1e-9, sum(float(c["posterior_presence_share"]) for c in corridor_profiles))
+    qre_shift_probs, qre_cond_res = compute_qre_corridor_distribution(corridor_profiles, exact_denial_map, qre_lambda=4.0)
+    qre_residual_ev = round(pi_sum * qre_cond_res, 4)
+    qre_denial_pct = round(100.0 * max(0.0, baseline_total_ev - qre_residual_ev) / max(baseline_total_ev, 1e-6), 2)
+
     timeline = [
         {
             "step": idx + 1,
             "timestamp": f"T+{u.exec_timestamp_sec}s",
+            "exec_sec": u.exec_timestamp_sec,
             "util_id": u.util_id,
             "name": u.name,
             "util_type": u.util_type,
@@ -243,7 +292,10 @@ def solve_optimal_utility_package(
         "baseline_uncontested_fk_ev": round(baseline_total_ev, 4),
         "suppressed_fk_ev": round(exact_best_val, 4),
         "residual_fk_ev": round(residual_fk_ev, 4),
+        "qre_adaptive_residual_fk_ev": qre_residual_ev,
         "sightline_denial_pct": denial_pct,
+        "qre_robust_denial_pct": qre_denial_pct,
+        "qre_corridor_shift": qre_shift_probs,
         "expected_round_winprob_lift": win_prob_lift,
         "markov_next_round_cliff_penalty": round(cliff_pen, 4),
         "projected_next_round_loss_bank": next_loss_bank,

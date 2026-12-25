@@ -42,6 +42,7 @@ class OOFValidationReport:
     brier_ci95: List[float] = field(default_factory=list)
     ensemble_weights: Dict[str, float] = field(default_factory=dict)
     reliability_bins: List[Dict[str, float]] = field(default_factory=list)
+    mondrian_conformal: Dict[str, object] = field(default_factory=dict)
 
 
 class FoldEmpiricalBayesEncoder:
@@ -255,6 +256,141 @@ class OrthantSparseL1Logistic(BaseEstimator, ClassifierMixin):
         return np.column_stack([1.0 - p1, p1])
 
 
+class MultiplicativeHeroDropLogistic(BaseEstimator, ClassifierMixin):
+    """
+    Joint Maximum-Likelihood VALORANT Buy-Phase Propensity Classifier (sklearn 1.8+ compatible, no `penalty` kwarg):
+      P(Op | x) = sigmoid(w^T x + b)                      if can_afford_any == 1
+      P(Op | x) = rho * sigmoid(w^T x + b)                if can_afford_any == 0 (teammate hero-drop regime)
+    Solved via analytical-gradient L-BFGS-B over smooth orthant coordinates w = u - v (u, v >= 0).
+    """
+
+    def __init__(self, C: float = 0.42, l1_share: float = 0.85, max_iter: int = 450) -> None:
+        self.C = C
+        self.l1_share = l1_share
+        self.max_iter = max_iter
+
+    def fit(self, X: np.ndarray, y: np.ndarray) -> "MultiplicativeHeroDropLogistic":
+        Xa = np.asarray(X, dtype=np.float64)
+        ya = np.asarray(y, dtype=np.float64)
+        aff_thresh = float(np.mean(Xa[:, 0]))
+        aff = (Xa[:, 0] > aff_thresh).astype(np.float64)
+        _, d = Xa.shape
+        reg = 1.0 / max(float(self.C), 1e-6)
+        l1_w = reg * float(self.l1_share)
+        l2_w = reg * (1.0 - float(self.l1_share))
+        rho0 = -3.32
+        eps = 1e-12
+
+        def obj_and_grad(theta: np.ndarray) -> Tuple[float, np.ndarray]:
+            u, v = theta[:d], theta[d : 2 * d]
+            b, rho_l = float(theta[2 * d]), float(theta[2 * d + 1])
+            w = u - v
+            z = np.clip(Xa @ w + b, -20.0, 20.0)
+            s = expit(z)
+            rho = float(expit(np.clip(rho_l, -10.0, 4.0)))
+            mult = np.where(aff > 0.5, 1.0, rho)
+            p = np.clip(mult * s, eps, 1.0 - eps)
+
+            nll = -float(np.sum(ya * np.log(p) + (1.0 - ya) * np.log(1.0 - p)))
+            pen = l1_w * float(np.sum(u) + np.sum(v)) + 0.5 * l2_w * float(np.sum(w * w)) + 0.175 * ((rho_l - rho0) ** 2)
+
+            d_nll_dz = np.where(aff > 0.5, s - ya, (p - ya) * (1.0 - s) / np.maximum(1.0 - p, eps))
+            gw = Xa.T @ d_nll_dz + l2_w * w
+            d_nll_drho = float(np.sum(np.where(aff > 0.5, 0.0, (p - ya) * (1.0 - rho) / np.maximum(1.0 - p, eps)))) + 0.35 * (rho_l - rho0)
+
+            grad = np.empty_like(theta)
+            grad[:d] = gw + l1_w
+            grad[d : 2 * d] = -gw + l1_w
+            grad[2 * d] = float(np.sum(d_nll_dz))
+            grad[2 * d + 1] = d_nll_drho
+            return nll + pen, grad
+
+        x0 = np.zeros(2 * d + 2, dtype=np.float64)
+        pb = float(np.clip(np.mean(ya[aff > 0.5]) if np.any(aff > 0.5) else np.mean(ya), 1e-3, 1.0 - 1e-3))
+        x0[2 * d] = math.log(pb / (1.0 - pb))
+        x0[2 * d + 1] = rho0
+        bounds = [(0.0, None)] * (2 * d) + [(None, None), (-8.0, 2.0)]
+
+        res = minimize(
+            obj_and_grad, x0=x0, jac=True, method="L-BFGS-B", bounds=bounds,
+            options={"maxiter": self.max_iter, "ftol": 1e-11, "gtol": 1e-7},
+        )
+        self.coef_ = res.x[:d] - res.x[d : 2 * d]
+        self.intercept_ = float(res.x[2 * d])
+        self.hero_drop_mult_ = float(expit(res.x[2 * d + 1]))
+        self.aff_threshold_ = aff_thresh
+        self.classes_ = np.array([0, 1], dtype=np.int32)
+        return self
+
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        Xa = np.asarray(X, dtype=np.float64)
+        s = expit(np.clip(Xa @ self.coef_ + self.intercept_, -20.0, 20.0))
+        p1 = np.where(Xa[:, 0] > self.aff_threshold_, s, np.clip(self.hero_drop_mult_ * s, 1e-6, 0.45))
+        return np.column_stack([1.0 - p1, p1])
+
+
+def calibrate_mondrian_oof_conformal(
+    y_true: np.ndarray,
+    y_prob: np.ndarray,
+    X_raw: np.ndarray,
+    fold_splits: Sequence[Tuple[np.ndarray, np.ndarray]],
+    alpha: float = 0.10,
+) -> Dict[str, object]:
+    """
+    Nested Out-of-Fold Mondrian Split-Conformal Prediction across VALORANT's 3 structural buy regimes:
+      0 = Eco_HeroDrop (can_afford == 0), 1 = FreshBuy_4700+ (can_afford == 1 & prev_op == 0), 2 = Saved_Carryover (prev_op == 1).
+    Enforces `q_hat >= 0.50` so prediction sets `{0}`, `{1}`, or `{0, 1}` are strictly non-empty with >= (1 - alpha) coverage.
+    """
+    regimes = np.where(X_raw[:, 2] > 0.5, 2, np.where(X_raw[:, 0] > 0.5, 1, 0))
+    reg_names = {0: "Eco_HeroDrop", 1: "FreshBuy_4700_Plus", 2: "Saved_Carryover"}
+    covered = np.zeros(len(y_true), dtype=bool)
+    set_sizes = np.zeros(len(y_true), dtype=np.int32)
+    q_by_reg: Dict[int, List[float]] = {0: [], 1: [], 2: []}
+
+    for _, va_idx in fold_splits:
+        oth = np.ones(len(y_true), dtype=bool)
+        oth[va_idx] = False
+        va_mask = ~oth
+        for r_id in (0, 1, 2):
+            cal_m = oth & (regimes == r_id)
+            val_m = va_mask & (regimes == r_id)
+            if not np.any(val_m) or not np.any(cal_m):
+                continue
+            p_true_cal = np.where(y_true[cal_m] == 1, y_prob[cal_m], 1.0 - y_prob[cal_m])
+            s_cal = np.sort(1.0 - p_true_cal)
+            n_c = len(s_cal)
+            k_idx = min(n_c - 1, max(0, math.ceil((n_c + 1) * (1.0 - alpha)) - 1))
+            q_hat = max(0.5001, float(s_cal[k_idx]))
+            q_by_reg[r_id].append(q_hat)
+
+            thresh = 1.0 - q_hat
+            inc_1 = y_prob[val_m] >= thresh
+            inc_0 = (1.0 - y_prob[val_m]) >= thresh
+            covered[val_m] = np.where(y_true[val_m] == 1, inc_1, inc_0)
+            set_sizes[val_m] = inc_1.astype(np.int32) + inc_0.astype(np.int32)
+
+    regime_stats = {}
+    thresholds_export = {}
+    for r_id, r_label in reg_names.items():
+        rm = regimes == r_id
+        q_mean = float(np.mean(q_by_reg[r_id])) if q_by_reg[r_id] else 0.85
+        thresholds_export[r_label] = round(1.0 - q_mean, 4)
+        regime_stats[r_label] = {
+            "rounds": int(np.sum(rm)),
+            "empirical_coverage": round(float(np.mean(covered[rm])), 4),
+            "singleton_certainty_rate": round(float(np.mean(set_sizes[rm] == 1)), 4),
+            "inclusion_prob_threshold": round(1.0 - q_mean, 4),
+        }
+
+    return {
+        "target_confidence": round(1.0 - alpha, 2),
+        "overall_empirical_coverage": round(float(np.mean(covered)), 4),
+        "overall_singleton_rate": round(float(np.mean(set_sizes == 1)), 4),
+        "thresholds": thresholds_export,
+        "regimes": regime_stats,
+    }
+
+
 class BayesianOperatorProfiler:
     """Strict Nested 5-Fold Dual-Space (Prob + Log-Odds) Ensemble + Distilled Two-Regime JS Surrogate Exporter."""
 
@@ -262,15 +398,17 @@ class BayesianOperatorProfiler:
         self.random_state = random_state
         self.fold_encoders: List[FoldEmpiricalBayesEncoder] = []
         self.fold_models: List[Dict[str, object]] = []
-        self.model_names: List[str] = ["hist_gbdt", "lgbm_or_gbdt", "strong_l2_lr", "sparse_l1_lr"]
+        self.model_names: List[str] = ["mono_hist_gbdt", "lgbm_or_gbdt", "mult_herodrop_lr", "sparse_l1_lr"]
         self.weights: np.ndarray = np.array([0.25, 0.25, 0.25, 0.25], dtype=np.float64)
         self.logit_share: float = 0.50
         self.oof_report: OOFValidationReport | None = None
         self._distilled_surrogate: Dict[str, object] = {}
 
     def _make_fold_learners(self, seed: int) -> Dict[str, object]:
+        mono_cst = [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, -1, -1, 0, 0, 0, 0, -1, 0, 1, 0] + [0] * 9
         m_gbdt = HistGradientBoostingClassifier(
-            max_iter=150, learning_rate=0.035, max_depth=3, min_samples_leaf=25, l2_regularization=4.0, random_state=seed
+            max_iter=150, learning_rate=0.035, max_depth=3, min_samples_leaf=25,
+            l2_regularization=4.0, monotonic_cst=mono_cst, random_state=seed,
         )
         if HAS_LGBM:
             m_second: object = LGBMClassifier(
@@ -290,12 +428,12 @@ class BayesianOperatorProfiler:
             m_second = GradientBoostingClassifier(
                 n_estimators=130, learning_rate=0.035, max_depth=3, min_samples_leaf=24, subsample=0.85, random_state=seed
             )
-        m_lr_reg = Pipeline([("scaler", StandardScaler()), ("clf", LogisticRegression(C=0.22, max_iter=700, random_state=seed))])
+        m_herodrop = Pipeline([("scaler", StandardScaler()), ("clf", MultiplicativeHeroDropLogistic(C=0.42, l1_share=0.85, max_iter=450))])
         m_sparse = Pipeline([("scaler", StandardScaler()), ("clf", OrthantSparseL1Logistic(C=0.35, max_iter=400))])
         return {
-            "hist_gbdt": m_gbdt,
+            "mono_hist_gbdt": m_gbdt,
             "lgbm_or_gbdt": m_second,
-            "strong_l2_lr": m_lr_reg,
+            "mult_herodrop_lr": m_herodrop,
             "sparse_l1_lr": m_sparse,
         }
 
@@ -380,9 +518,9 @@ class BayesianOperatorProfiler:
 
         second_key = "lightgbm" if HAS_LGBM else "sklearn_gbdt"
         w_dict = {
-            "hist_gbdt": round(float(self.weights[0]), 4),
+            "mono_hist_gbdt": round(float(self.weights[0]), 4),
             second_key: round(float(self.weights[1]), 4),
-            "strong_l2_lr": round(float(self.weights[2]), 4),
+            "mult_herodrop_lr": round(float(self.weights[2]), 4),
             "sparse_l1_lr": round(float(self.weights[3]), 4),
         }
 
@@ -397,12 +535,15 @@ class BayesianOperatorProfiler:
         p_sur_all = expit(np.clip(X_full @ w_dist + b_dist, -15.0, 15.0))
         surrogate_mae = round(float(np.mean(np.abs(p_sur_all - oof_pred))), 5)
 
+        conformal_rep = calibrate_mondrian_oof_conformal(y_all, oof_pred, X_full, fold_splits, alpha=0.10)
+
         self._distilled_surrogate = {
-            "feature_order": "v4_1_distilled_ensemble_29",
+            "feature_order": "v5_0_distilled_ensemble_29",
             "maps": MAP_LIST,
             "known_teams": self.fold_encoders[0].known_teams,
             "global_op_prior": round(float(self.fold_encoders[0].global_op), 4),
             "distillation_oof_mae": surrogate_mae,
+            "conformal_thresholds": conformal_rep["thresholds"],
             "weights": [round(float(v), 5) for v in w_dist],
             "intercept": round(b_dist, 5),
         }
@@ -420,6 +561,7 @@ class BayesianOperatorProfiler:
             brier_ci95=brier_ci,
             ensemble_weights=w_dict,
             reliability_bins=rel_bins,
+            mondrian_conformal=conformal_rep,
         )
         return self.oof_report
 
@@ -505,6 +647,7 @@ class BayesianOperatorProfiler:
             float(np.mean([1.0 if t <= 15.0 else 0.0 for t in contact_times])) if contact_times else 0.45
         )
         median_contact = float(np.median(contact_times)) if contact_times else 13.5
+        p20_contact = float(np.percentile(contact_times, 20.0)) if contact_times else 9.2
 
         return {
             "team_name": team_name,
@@ -514,6 +657,7 @@ class BayesianOperatorProfiler:
             "total_op_rounds": len(op_rounds),
             "empirical_op_rate": round(len(op_rounds) / max(1, len(subset)), 4),
             "early_15s_peek_hazard": round(early_15s_hazard, 4),
+            "p20_first_contact_sec": round(p20_contact, 2),
             "median_first_contact_sec": round(median_contact, 2),
             "corridors": corridor_profiles,
         }

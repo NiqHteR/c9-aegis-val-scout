@@ -22,7 +22,7 @@ def main() -> None:
     ap.add_argument("--grid-dir", default=os.environ.get("STL_DATA_DIR", ""))
     ap.add_argument("--demo-synthetic", action="store_true")
     ap.add_argument("--export-html", default="dist/index.html")
-    ap.add_argument("--export-json", default="dist/scouting_report_v4.json")
+    ap.add_argument("--export-json", default="dist/scouting_report_v5.json")
     args = ap.parse_args()
 
     records = []
