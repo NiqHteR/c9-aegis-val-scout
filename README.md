@@ -1,6 +1,6 @@
-# C9 AEGIS v6.0 — Spatio-Temporal Bayesian VALORANT Operator Profiler, Mondrian Conformal Risk & QRE-Stackelberg Utility War-Room
+# C9 AEGIS v6.1 — Spatio-Temporal Bayesian VALORANT Operator Profiler, Mondrian Conformal Risk & QRE-Stackelberg Utility War-Room
 
-[![CI: 25 Tests & Zero-GRID-Leak Audit](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml/badge.svg)](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml)
+[![CI: 26 Tests & Zero-GRID-Leak Audit](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml/badge.svg)](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml)
 [![Live War-Room Simulator](https://img.shields.io/badge/Live_War--Room-60_FPS_Zero--Login_HTML5-00aeef?style=flat&logo=googlechrome&logoColor=white)](https://niqhter.github.io/c9-aegis-val-scout/)
 [![License: MIT](https://img.shields.io/badge/License-MIT_Zero--GRID--Leak-22c55e.svg)](LICENSE)
 [![JetBrains Air + Junie](https://img.shields.io/badge/Engineered_With-PyCharm_%2B_JetBrains_Air_%2B_Junie-facc15)](docs/WORKFLOW_STORY.md)
@@ -29,8 +29,9 @@ In professional **VALORANT (VCT & Game Changers)**, an uncontested defender **Op
 
 ### A. Nested 5-Fold Dual-Space Operator Ensemble & Mondrian Conformal Risk Sets (`operator_profiler.py`)
 - **Leak-Free Fold Priors:** `FoldEmpiricalBayesEncoder` computes leave-one-out Empirical-Bayes team, side, and map sniper priors strictly inside each `StratifiedGroupKFold(n_splits=5)` fold grouped by `series_id`.
-- **4-Family Monotonic & Orthant-Sparse Learners:** Blends `Monotonic HistGradientBoostingClassifier`, `LightGBM` (or `GradientBoosting` fallback), joint-MLE `MultiplicativeHeroDropLogistic` ($P(	ext{Op}|x) = ho^{1-a} \sigma(w^	op x + b)$), and version-proof `OrthantSparseL1Logistic` ($w = u - v,\; u,v \ge 0$ via analytical-gradient `L-BFGS-B`).
-- **Strict Nested Dual-Space SLSQP Meta-Blender:** Fits probability + log-odds simplex weights strictly on the out-of-target 4 folds, paired with **3-regime Mondrian Split-Conformal prediction sets** (`Eco_HeroDrop`, `FreshBuy_4700_Plus`, `Saved_Carryover` at $lpha = 0.10$) and client-side JS surrogate distillation (`0.0087` OOF MAE).
+- **4-Family Monotonic & Orthant-Sparse Learners:** Blends `Monotonic HistGradientBoostingClassifier`, `LightGBM` (or `GradientBoosting` fallback), joint-MLE `MultiplicativeHeroDropLogistic` ($P(	ext{Op}|x) = 
+ho^{1-a} \sigma(w^	op x + b)$), and version-proof `OrthantSparseL1Logistic` ($w = u - v,\; u,v \ge 0$ via analytical-gradient `L-BFGS-B`).
+- **Strict Nested Dual-Space SLSQP Meta-Blender:** Fits probability + log-odds simplex weights strictly on the out-of-target 4 folds, paired with **4-regime Series-Cluster-Adjusted Mondrian Split-Conformal prediction sets** (`Eco_HeroDrop`, `GlassCannon_4700_5699`, `FullArmor_5700_Plus`, `Saved_Carryover` at $lpha = 0.10$) and client-side JS surrogate distillation (`0.00854` OOF MAE).
 
 ![Nested 5-Fold OOF Calibration & In-Memory DuckDB Rollup](assets/gallery/02_OOF_Calibration_and_DuckDB_3x2.png)
 
@@ -50,10 +51,10 @@ In professional **VALORANT (VCT & Game Changers)**, an uncontested defender **Op
 | :--- | :--- | :--- |
 | **Operator Buy Discrimination** | Nested 5-Fold `StratifiedGroupKFold` ROC-AUC | **`0.98175`** (`95% Bootstrap CI [0.97649, 0.98592]`) |
 | **Probability Calibration** | Nested OOF Brier / LogLoss / 10-Bin ECE | **Brier `0.04562`** / **LogLoss `0.15181`** / **ECE `0.01036`** |
-| **Conformal Risk Guarantee** | 3-Regime Mondrian Split-Conformal (`alpha=0.10`) | **`96.28%` Empirical Coverage** (`92.89%` Singleton Certainty) |
-| **Browser What-If Fidelity** | Client-Side JS Surrogate vs Full 4-Model Ensemble | **`0.00870` OOF MAE** (60-FPS Zero-Backend Parity) |
+| **Conformal Risk Guarantee** | 4-Regime Cluster-Adjusted Mondrian Split-Conformal (`alpha=0.10`) | **`97.11%` Empirical Coverage** (`90.94%` Singleton Certainty; all 4 regimes >= 91.6%) |
+| **Browser What-If Fidelity** | Client-Side JS Surrogate vs Full 4-Model Ensemble | **`0.00854` OOF MAE** (60-FPS Zero-Backend Parity) |
 | **Multi-Site Sightline Denial** | Stackelberg + 2D Nelder-Mead Active Split Denial | **`92.0% – 94.0%`** across Ascent, Haven, Lotus, Bind & Sunset |
-| **Automated Verification** | Unit, Game-Theory & MIT Zero-GRID-Leak Tests | **`25 / 25` Passing (`OK`)** + `check_license_clean.py` `passed=True` |
+| **Automated Verification** | Unit, Game-Theory & MIT Zero-GRID-Leak Tests | **`26 / 26` Passing (`OK`)** + `check_license_clean.py` `passed=True` |
 
 ---
 
@@ -63,7 +64,7 @@ In professional **VALORANT (VCT & Game Changers)**, an uncontested defender **Op
 # 1. Install dependencies (Python 3.10 - 3.12+)
 pip install -e ".[grid,dev]"
 
-# 2. Verify MIT Zero-GRID-Leak compliance & run all 25 unit tests
+# 2. Verify MIT Zero-GRID-Leak compliance & run all 26 unit tests
 python scripts/check_license_clean.py
 PYTHONPATH=src python -m unittest discover -s tests -v
 
@@ -85,7 +86,7 @@ c9_aegis_val_scout/
 ├── .air/agent_workflow.yaml          # JetBrains Air 3-worktree parallel agent orchestration config
 ├── .idea/                            # JetBrains PyCharm Professional project metadata
 ├── .junie/guidelines.md              # Junie coding agent mathematical & zero-leak guardrails
-├── .github/workflows/ci.yml          # Automated 25-test & MIT compliance GitHub Actions CI
+├── .github/workflows/ci.yml          # Automated 26-test & MIT compliance GitHub Actions CI
 ├── assets/gallery/                   # 3x2 (1200x800) Devpost & README analytical figures
 ├── dist/ & docs/index.html           # Zero-backend 60-FPS Interactive Buy-Phase War-Room Simulator
 ├── docs/WORKFLOW_STORY.md            # Bonus Award Case Study: JetBrains Air + Junie engineering story
@@ -99,7 +100,7 @@ c9_aegis_val_scout/
 │   ├── operator_profiler.py          # Nested Dual-SLSQP 4-family ensemble & Mondrian Conformal sets
 │   ├── utility_optimizer.py          # 2D Nelder-Mead ray-circle LoS, QRE shift & Markov cliff solver
 │   └── counter_strat.py              # Server-room briefing generator & 5-slider HTML5 War-Room exporter
-└── tests/test_aegis_engine.py        # 25 unit & integration tests
+└── tests/test_aegis_engine.py        # 26 unit & integration tests
 ```
 
 ---

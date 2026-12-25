@@ -1,4 +1,4 @@
-"""25-test verification suite for C9 AEGIS v6.0 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""26-test verification suite for C9 AEGIS v6.1 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -222,6 +222,17 @@ class TestAegisEngineV4(unittest.TestCase):
         pkg_static = solve_optimal_utility_package("Haven", prof["corridors"], 3, 650, qre_lambda=0.0)
         pkg_minimax = solve_optimal_utility_package("Haven", prof["corridors"], 3, 650, qre_lambda=4.0)
         self.assertGreaterEqual(float(pkg_minimax["qre_robust_denial_pct"]), float(pkg_static["qre_robust_denial_pct"]) - 0.25)
+
+
+
+    def test_26_markdown_docs_v6_metric_parity(self) -> None:
+        repo_root = Path(__file__).resolve().parent.parent
+        for rel_doc in ('README.md', 'docs/WORKFLOW_STORY.md', 'AI_SHOWCASE.md'):
+            d_txt = (repo_root / rel_doc).read_text(encoding='utf-8')
+            self.assertIn('97.11%', d_txt)
+            self.assertIn('0.00854', d_txt)
+            self.assertNotIn('96.28%', d_txt)
+            self.assertNotIn('FreshBuy_4700_Plus', d_txt)
 
 
 if __name__ == "__main__":
