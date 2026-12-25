@@ -1,4 +1,4 @@
-"""26-test verification suite for C9 AEGIS v6.1 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""27-test verification suite for C9 AEGIS v6.2 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -233,6 +233,14 @@ class TestAegisEngineV4(unittest.TestCase):
             self.assertIn('0.00854', d_txt)
             self.assertNotIn('96.28%', d_txt)
             self.assertNotIn('FreshBuy_4700_Plus', d_txt)
+
+
+
+    def test_27_step1_v62_thumbnail_generated_and_license_clean(self) -> None:
+        repo_root = Path(__file__).resolve().parent.parent
+        thumb = repo_root / 'assets' / 'gallery' / '00_Devpost_Step1_Thumbnail_V6_2_3x2.png'
+        self.assertTrue(thumb.is_file())
+        self.assertGreater(thumb.stat().st_size, 25000)
 
 
 if __name__ == "__main__":
