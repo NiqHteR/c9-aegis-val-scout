@@ -1,4 +1,4 @@
-# C9 AEGIS v4.0 — Spatio-Temporal Bayesian VALORANT Operator Profiler, Markov-Stackelberg Utility Solver & Live War-Room Simulator
+# C9 AEGIS v4.2 — Spatio-Temporal Bayesian VALORANT Operator Profiler, Markov-Stackelberg Utility Solver & Live War-Room Simulator
 
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**
 - **Primary Category:** Category 1 (VAL/GC) — *VALORANT Tactical Scouting, Utility Placement & Operator Profiler*

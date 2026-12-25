@@ -1,4 +1,4 @@
-"""16-test verification suite for C9 AEGIS v4.0 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""18-test verification suite for C9 AEGIS v4.2 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -152,6 +152,18 @@ class TestAegisEngineV4(unittest.TestCase):
         sur = self.profiler.export_client_js_surrogate()
         self.assertEqual(len(sur["weights"]), 29)
         self.assertIn("Ascent", sur["maps"])
+
+    def test_17_distilled_js_surrogate_fidelity(self) -> None:
+        sur = self.profiler.export_client_js_surrogate()
+        self.assertLess(float(sur["distillation_oof_mae"]), 0.015)
+
+    def test_18_sklearn18_compat_no_deprecated_penalty_kwarg(self) -> None:
+        from aegis_scout import operator_profiler as op_mod
+        src_code = Path(op_mod.__file__).read_text(encoding="utf-8")
+        self.assertNotIn("penalty=", src_code)
+        sparse_clf = self.profiler.fold_models[0]["sparse_l1_lr"].named_steps["clf"]
+        self.assertEqual(sparse_clf.coef_.shape[0], 29)
+        self.assertGreaterEqual(int((abs(sparse_clf.coef_) < 1e-4).sum()), 1)
 
 
 if __name__ == "__main__":

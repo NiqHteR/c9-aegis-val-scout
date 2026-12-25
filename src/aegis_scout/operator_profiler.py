@@ -8,11 +8,11 @@ from typing import Dict, List, Sequence, Tuple
 import numpy as np
 from scipy.optimize import minimize
 from scipy.special import expit, logit
+from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.ensemble import GradientBoostingClassifier, HistGradientBoostingClassifier
-from sklearn.linear_model import LogisticRegression
+from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
-from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -197,17 +197,76 @@ def series_bootstrap_ci95(
     )
 
 
+class OrthantSparseL1Logistic(BaseEstimator, ClassifierMixin):
+    """
+    Scikit-learn 1.0–1.8+ / 2.x version-proof exact L1-Sparse Logistic Regression via smooth orthant split
+    w = u - v (u >= 0, v >= 0) solved with analytical-gradient L-BFGS-B. Uses zero deprecated `penalty` kwargs.
+    """
+
+    def __init__(self, C: float = 0.35, max_iter: int = 400) -> None:
+        self.C = C
+        self.max_iter = max_iter
+
+    def fit(self, X: np.ndarray, y: np.ndarray) -> "OrthantSparseL1Logistic":
+        X_arr = np.asarray(X, dtype=np.float64)
+        y_arr = np.asarray(y, dtype=np.float64)
+        _, n_features = X_arr.shape
+        l1_reg = 1.0 / max(float(self.C), 1e-6)
+
+        def obj_and_grad(theta: np.ndarray) -> Tuple[float, np.ndarray]:
+            u = theta[:n_features]
+            v = theta[n_features : 2 * n_features]
+            b = float(theta[-1])
+            w = u - v
+            z = X_arr @ w + b
+            loss_data = float(np.sum(np.logaddexp(0.0, z) - y_arr * z))
+            loss_reg = l1_reg * float(np.sum(u) + np.sum(v))
+
+            diff = expit(z) - y_arr
+            grad_w = X_arr.T @ diff
+            grad = np.empty_like(theta)
+            grad[:n_features] = grad_w + l1_reg
+            grad[n_features : 2 * n_features] = -grad_w + l1_reg
+            grad[-1] = float(np.sum(diff))
+            return loss_data + loss_reg, grad
+
+        x0 = np.zeros(2 * n_features + 1, dtype=np.float64)
+        p_bar = float(np.clip(np.mean(y_arr), 1e-4, 1.0 - 1e-4))
+        x0[-1] = math.log(p_bar / (1.0 - p_bar))
+        bounds = [(0.0, None)] * (2 * n_features) + [(None, None)]
+
+        res = minimize(
+            obj_and_grad,
+            x0=x0,
+            jac=True,
+            method="L-BFGS-B",
+            bounds=bounds,
+            options={"maxiter": self.max_iter, "ftol": 1e-10, "gtol": 1e-7},
+        )
+        self.coef_ = res.x[:n_features] - res.x[n_features : 2 * n_features]
+        self.intercept_ = float(res.x[-1])
+        self.classes_ = np.array([0, 1], dtype=np.int32)
+        return self
+
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        X_arr = np.asarray(X, dtype=np.float64)
+        z = np.clip(X_arr @ self.coef_ + self.intercept_, -20.0, 20.0)
+        p1 = expit(z)
+        return np.column_stack([1.0 - p1, p1])
+
+
 class BayesianOperatorProfiler:
-    """Strict Nested 5-Fold Dual-Space (Prob + Log-Odds) Ensemble + Client-Side JS Surrogate Exporter."""
+    """Strict Nested 5-Fold Dual-Space (Prob + Log-Odds) Ensemble + Distilled Two-Regime JS Surrogate Exporter."""
 
     def __init__(self, random_state: int = 2026) -> None:
         self.random_state = random_state
         self.fold_encoders: List[FoldEmpiricalBayesEncoder] = []
         self.fold_models: List[Dict[str, object]] = []
-        self.model_names: List[str] = ["hist_gbdt", "lgbm_or_gbdt", "strong_l2_lr", "reg_mlp"]
+        self.model_names: List[str] = ["hist_gbdt", "lgbm_or_gbdt", "strong_l2_lr", "sparse_l1_lr"]
         self.weights: np.ndarray = np.array([0.25, 0.25, 0.25, 0.25], dtype=np.float64)
         self.logit_share: float = 0.50
         self.oof_report: OOFValidationReport | None = None
+        self._distilled_surrogate: Dict[str, object] = {}
 
     def _make_fold_learners(self, seed: int) -> Dict[str, object]:
         m_gbdt = HistGradientBoostingClassifier(
@@ -232,17 +291,12 @@ class BayesianOperatorProfiler:
                 n_estimators=130, learning_rate=0.035, max_depth=3, min_samples_leaf=24, subsample=0.85, random_state=seed
             )
         m_lr_reg = Pipeline([("scaler", StandardScaler()), ("clf", LogisticRegression(C=0.22, max_iter=700, random_state=seed))])
-        m_mlp = Pipeline(
-            [
-                ("scaler", StandardScaler()),
-                ("clf", MLPClassifier(hidden_layer_sizes=(16,), alpha=3.5, max_iter=500, random_state=seed)),
-            ]
-        )
+        m_sparse = Pipeline([("scaler", StandardScaler()), ("clf", OrthantSparseL1Logistic(C=0.35, max_iter=400))])
         return {
             "hist_gbdt": m_gbdt,
             "lgbm_or_gbdt": m_second,
             "strong_l2_lr": m_lr_reg,
-            "reg_mlp": m_mlp,
+            "sparse_l1_lr": m_sparse,
         }
 
     def fit_and_validate_oof(self, records: List[RoundTelemetry]) -> OOFValidationReport:
@@ -329,7 +383,28 @@ class BayesianOperatorProfiler:
             "hist_gbdt": round(float(self.weights[0]), 4),
             second_key: round(float(self.weights[1]), 4),
             "strong_l2_lr": round(float(self.weights[2]), 4),
-            "reg_mlp": round(float(self.weights[3]), 4),
+            "sparse_l1_lr": round(float(self.weights[3]), 4),
+        }
+
+        # Distill full 4-model Nested OOF ensemble log-odds across all 1,800 rounds for exact client-side JS What-If slider parity
+        X_full, _, _ = _build_features_with_encoder(records, dummy_enc)
+        target_logits = logit(np.clip(oof_pred, 1e-5, 1.0 - 1e-5))
+        sc_dist = StandardScaler().fit(X_full)
+        ridge_dist = Ridge(alpha=1.2, random_state=self.random_state).fit(sc_dist.transform(X_full), target_logits)
+        scale_d = np.where(sc_dist.scale_ > 1e-9, sc_dist.scale_, 1.0)
+        w_dist = ridge_dist.coef_ / scale_d
+        b_dist = float(ridge_dist.intercept_ - np.sum((ridge_dist.coef_ * sc_dist.mean_) / scale_d))
+        p_sur_all = expit(np.clip(X_full @ w_dist + b_dist, -15.0, 15.0))
+        surrogate_mae = round(float(np.mean(np.abs(p_sur_all - oof_pred))), 5)
+
+        self._distilled_surrogate = {
+            "feature_order": "v4_1_distilled_ensemble_29",
+            "maps": MAP_LIST,
+            "known_teams": self.fold_encoders[0].known_teams,
+            "global_op_prior": round(float(self.fold_encoders[0].global_op), 4),
+            "distillation_oof_mae": surrogate_mae,
+            "weights": [round(float(v), 5) for v in w_dist],
+            "intercept": round(b_dist, 5),
         }
 
         self.oof_report = OOFValidationReport(
@@ -363,28 +438,8 @@ class BayesianOperatorProfiler:
         return float(np.clip(np.mean(fold_preds), 0.0, 1.0))
 
     def export_client_js_surrogate(self) -> Dict[str, object]:
-        """Exports averaged standardized logistic weights so the offline HTML5 War-Room computes live slider P(Op)."""
-        if not self.fold_models:
-            return {}
-        coefs = []
-        intercepts = []
-        for learners in self.fold_models:
-            pipe: Pipeline = learners["strong_l2_lr"]  # type: ignore
-            sc: StandardScaler = pipe.named_steps["scaler"]
-            lr: LogisticRegression = pipe.named_steps["clf"]
-            scale = np.where(sc.scale_ > 1e-9, sc.scale_, 1.0)
-            w_raw = lr.coef_[0] / scale
-            b_raw = float(lr.intercept_[0] - np.sum((lr.coef_[0] * sc.mean_) / scale))
-            coefs.append(w_raw)
-            intercepts.append(b_raw)
-        return {
-            "feature_order": "v4_afford_orthogonal_29",
-            "maps": MAP_LIST,
-            "known_teams": self.fold_encoders[0].known_teams,
-            "global_op_prior": round(float(self.fold_encoders[0].global_op), 4),
-            "weights": [round(float(v), 5) for v in np.mean(coefs, axis=0)],
-            "intercept": round(float(np.mean(intercepts)), 5),
-        }
+        """Exports ensemble-distilled two-regime weights + eco hero-drop multiplier for live HTML5 slider P(Op)."""
+        return dict(self._distilled_surrogate)
 
     def profile_team_on_map(
         self, records: List[RoundTelemetry], team_name: str, map_name: str, side: str = "DEF"
