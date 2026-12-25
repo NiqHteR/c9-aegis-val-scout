@@ -1,4 +1,4 @@
-"""22-test verification suite for C9 AEGIS v5.1 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""23-test verification suite for C9 AEGIS v5.2 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -200,6 +200,15 @@ class TestAegisEngineV4(unittest.TestCase):
         self.assertIn("Mondrian", readme_txt)
         self.assertTrue((repo_root / ".github" / "workflows" / "ci.yml").is_file())
         self.assertFalse((repo_root / ".github" / "workflows" / "pages.yml").exists())
+
+    def test_23_canonical_spdx_mit_license_for_github_about_badge(self) -> None:
+        repo_root = Path(__file__).resolve().parent.parent
+        lic_txt = (repo_root / "LICENSE").read_text(encoding="utf-8").strip()
+        self.assertTrue(lic_txt.startswith("MIT License"))
+        self.assertTrue(lic_txt.endswith("SOFTWARE."))
+        self.assertNotIn("Riot Games", lic_txt)
+        self.assertTrue((repo_root / "NOTICE.md").is_file())
+        self.assertTrue((repo_root / "AI_SHOWCASE.md").is_file())
 
 
 if __name__ == "__main__":

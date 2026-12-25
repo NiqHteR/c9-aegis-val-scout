@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Erkan Yabanoğlu (C9 AEGIS Contributors)
+Copyright (c) 2026 Erkan Yabanoglu
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-Esports Data & Trademark Non-Endorsement Notice:
-C9 AEGIS isn't endorsed by Riot Games and doesn't reflect the views or opinions
-of Riot Games or anyone officially involved in producing or managing Riot Games
-properties. Official tournament schema adapters support GRID eSports GmbH starter
-feeds strictly via external local pointers (`STL_DATA_DIR`); zero raw GRID match
-feeds are stored or redistributed in this repository.

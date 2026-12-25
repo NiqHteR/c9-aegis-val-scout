@@ -115,7 +115,7 @@ def build_full_scouting_payload(
 
     oof_dict = profiler.oof_report.__dict__ if profiler.oof_report else {}
     return {
-        "engine": "C9 AEGIS v5.1 — Nested 5-Fold Dual-Space Bayesian Operator Profiler & Markov-Stackelberg Simulator",
+        "engine": "C9 AEGIS v5.2 — Nested 5-Fold Dual-Space Bayesian Operator Profiler & Markov-Stackelberg Simulator",
         "category": "Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility Placement & Operator Profiler",
         "ingest_meta": ingest_meta,
         "oof_validation": oof_dict,
@@ -134,7 +134,7 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C9 AEGIS v5.1 — Live VALORANT Buy-Phase What-If Simulator &amp; Stackelberg War-Room</title>
+  <title>C9 AEGIS v5.2 — Live VALORANT Buy-Phase What-If Simulator &amp; Stackelberg War-Room</title>
   <style>
     :root {
       --bg: #060c16; --panel: #0e1827; --border: #1d3352;
@@ -173,7 +173,7 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
 <body>
   <header>
     <div>
-      <div style="font-size:19px;font-weight:800;">C9 AEGIS v5.1 // Live Buy-Phase What-If Simulator &amp; Markov-Stackelberg War-Room</div>
+      <div style="font-size:19px;font-weight:800;">C9 AEGIS v5.2 // Live Buy-Phase What-If Simulator &amp; Markov-Stackelberg War-Room</div>
       <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Cloud9 x JetBrains: Sky's The Limit 2026 &bull; Category 1 (VAL/GC) &bull; PyCharm + JetBrains Air + Junie + DuckDB</div>
     </div>
     <div class="controls">
