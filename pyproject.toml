@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c9-aegis-val-scout"
+version = "0.4.0"
+description = "Cloud9 x JetBrains 2026 Category 1: Spatio-Temporal Bayesian VALORANT Operator Profiler, Markov-Stackelberg Utility Solver & Live War-Room Simulator"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Erkan Yabanoglu"}]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+grid = ["duckdb>=0.10", "lightgbm>=4.0", "zstandard>=0.22"]
+dev = ["pytest>=7.4", "matplotlib>=3.7"]

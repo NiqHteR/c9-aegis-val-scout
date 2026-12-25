@@ -1,0 +1,158 @@
+"""16-test verification suite for C9 AEGIS v4.0 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+from __future__ import annotations
+
+import csv
+import tempfile
+import unittest
+from pathlib import Path
+
+from aegis_scout.counter_strat import build_full_scouting_payload, export_interactive_war_room_html
+from aegis_scout.duckdb_warehouse import run_analytical_sql_rollups
+from aegis_scout.grid_ingestor import (
+    generate_synthetic_pro_benchmark,
+    load_valid_grid_game_ids,
+    parse_grid_envelope_line,
+)
+from aegis_scout.operator_profiler import BayesianOperatorProfiler, FoldEmpiricalBayesEncoder
+from aegis_scout.utility_optimizer import (
+    compute_next_round_cliff_penalty,
+    segment_circle_occlusion_score,
+    solve_optimal_utility_package,
+    solve_stackelberg_execute_plan,
+)
+
+
+class TestAegisEngineV4(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.records, cls.meta = generate_synthetic_pro_benchmark(n_series=60, seed=2026)
+        cls.profiler = BayesianOperatorProfiler(random_state=2026)
+        cls.oof = cls.profiler.fit_and_validate_oof(cls.records)
+
+    def test_01_deterministic_reproducibility(self) -> None:
+        r2, _ = generate_synthetic_pro_benchmark(n_series=10, seed=2026)
+        self.assertEqual(self.records[:50], r2[:50])
+
+    def test_02_grid_session_valid_filter(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            meta_dir = Path(td) / "meta"
+            meta_dir.mkdir(parents=True)
+            with (meta_dir / "games.csv").open("w", encoding="utf-8", newline="") as fh:
+                w = csv.writer(fh)
+                w.writerow(["game_id", "session_valid"])
+                w.writerow(["g_valid_1", "True"])
+                w.writerow(["g_bad_1", "False"])
+                w.writerow(["g_valid_2", "true"])
+            valid_ids, dropped = load_valid_grid_game_ids(Path(td))
+            self.assertEqual(valid_ids, ["g_valid_1", "g_valid_2"])
+            self.assertEqual(dropped, 1)
+
+    def test_03_nested_grid_envelope_parser(self) -> None:
+        nested = {
+            "seriesId": "grid_series_99",
+            "events": [
+                {
+                    "type": "player-bought-item",
+                    "gameId": "g_ok",
+                    "actor": {"teamName": "Cloud9 VCT", "money": 5400, "side": "defender", "position": {"x": 81.0, "y": 19.0}},
+                    "target": {"name": "Operator"},
+                    "seriesState": {"mapName": "Ascent", "roundNumber": 7},
+                }
+            ],
+        }
+        parsed = parse_grid_envelope_line(nested, {"g_ok"})
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].operator_fielded, 1)
+        self.assertEqual(parsed[0].map_name, "Ascent")
+
+    def test_04_nested_oof_calibration_and_bootstrap_ci(self) -> None:
+        self.assertGreater(self.oof.oof_roc_auc, 0.98)
+        self.assertLess(self.oof.oof_brier, 0.048)
+        self.assertAlmostEqual(sum(self.oof.ensemble_weights.values()), 1.0, places=3)
+        self.assertEqual(len(self.oof.auc_ci95), 2)
+        self.assertLess(self.oof.auc_ci95[0], self.oof.auc_ci95[1])
+
+    def test_05_leak_free_fold_encoder_shrinkage(self) -> None:
+        enc = FoldEmpiricalBayesEncoder(m_smooth=12.0).fit(self.records[:200])
+        unseen = self.records[0].__class__(**{**self.records[0].__dict__, "team_name": "Unseen Challenger Team"})
+        t_r, ts_r, tm_r = enc.transform_one(unseen)
+        self.assertAlmostEqual(t_r, enc.global_op, places=5)
+        self.assertAlmostEqual(ts_r, enc.global_op, places=5)
+        self.assertAlmostEqual(tm_r, enc.global_op, places=5)
+
+    def test_06_economy_monotonicity(self) -> None:
+        p0 = self.records[0]
+        low_probe = p0.__class__(**{**p0.__dict__, "sniper_credits": 1900, "team_mean_credits": 2100.0, "prev_op_survived": 0, "round_phase": "ECO_FORCE", "side": "DEF"})
+        high_probe = p0.__class__(**{**p0.__dict__, "sniper_credits": 5800, "team_mean_credits": 5200.0, "prev_op_survived": 0, "round_phase": "FULL_BUY", "side": "DEF"})
+        self.assertGreater(self.profiler.predict_round_threat(high_probe), self.profiler.predict_round_threat(low_probe) + 0.50)
+
+    def test_07_finite_segment_smoke_geometry(self) -> None:
+        hit = segment_circle_occlusion_score((50.0, 20.0), (50.0, 70.0), (50.0, 40.0), 8.5, "SMOKE")
+        behind = segment_circle_occlusion_score((50.0, 20.0), (50.0, 70.0), (50.0, 5.0), 8.5, "SMOKE")
+        self.assertGreater(hit, 0.90)
+        self.assertEqual(behind, 0.0)
+
+    def test_08_continuous_2d_refinement_non_degrading(self) -> None:
+        prof = self.profiler.profile_team_on_map(self.records, "Cloud9 White GC", "Ascent", side="DEF")
+        pkg_disc = solve_optimal_utility_package("Ascent", prof["corridors"], 3, 650, allow_continuous_refinement=False)
+        pkg_cont = solve_optimal_utility_package("Ascent", prof["corridors"], 3, 650, allow_continuous_refinement=True)
+        self.assertGreaterEqual(pkg_cont["suppressed_fk_ev"], pkg_disc["suppressed_fk_ev"] - 1e-6)
+
+    def test_09_stackelberg_solves_multisite_denial_bottleneck(self) -> None:
+        for tname, mname in [("Cloud9 White GC", "Ascent"), ("Cloud9 VCT", "Haven")]:
+            prof = self.profiler.profile_team_on_map(self.records, tname, mname, side="DEF")
+            st = solve_stackelberg_execute_plan(mname, prof["corridors"], full_buy_op_prob=0.88, budget_credits=650)
+            rec = st["recommended_execute"]
+            self.assertGreater(rec["active_split_denial_pct"], 90.0)
+            self.assertGreater(rec["recon_evoi_winprob_lift"], 0.005)
+
+    def test_10_dirichlet_posterior_sums_to_one(self) -> None:
+        prof = self.profiler.profile_team_on_map(self.records, "Cloud9 White GC", "Haven", side="DEF")
+        s = sum(float(c["posterior_presence_share"]) for c in prof["corridors"])
+        self.assertAlmostEqual(s, 1.0, places=3)
+
+    def test_11_all_five_maps_stackelberg_supported(self) -> None:
+        for mname in ("Ascent", "Haven", "Lotus", "Bind", "Sunset"):
+            prof = self.profiler.profile_team_on_map(self.records, "Cloud9 VCT", mname, side="DEF")
+            st = solve_stackelberg_execute_plan(mname, prof["corridors"], full_buy_op_prob=0.85, budget_credits=650)
+            self.assertGreater(st["recommended_execute"]["total_expected_winprob_lift"], 0.052)
+
+    def test_12_duckdb_or_sqlite_warehouse_rollup(self) -> None:
+        res = run_analytical_sql_rollups(self.records)
+        self.assertGreaterEqual(len(res["economy_brackets"]), 4)
+        self.assertGreaterEqual(len(res["top_lethal_corridors"]), 5)
+
+    def test_13_war_room_v4_live_whatif_simulator_export(self) -> None:
+        payload = build_full_scouting_payload(self.records, self.profiler, self.meta)
+        with tempfile.TemporaryDirectory() as td:
+            out_h = Path(td) / "index.html"
+            export_interactive_war_room_html(payload, out_h)
+            txt = out_h.read_text(encoding="utf-8")
+            self.assertIn("predictLiveOpProb", txt)
+            self.assertIn("slCreds", txt)
+            self.assertIn("RECON SPOTS OP", txt)
+
+    def test_14_license_and_jetbrains_evidence_audit(self) -> None:
+        repo_root = Path(__file__).resolve().parent.parent
+        sys_path_script = repo_root / "scripts" / "check_license_clean.py"
+        ns: dict = {}
+        exec(sys_path_script.read_text(encoding="utf-8"), ns)
+        res = ns["run_audit"](repo_root)
+        self.assertTrue(res["passed"], msg=f"Audit failed: {res}")
+
+    def test_15_markov_next_round_economy_cliff_penalty(self) -> None:
+        pen_safe, bank_safe = compute_next_round_cliff_penalty(spent_credits=300, attacker_reserve_after_rifles=750)
+        pen_cliff, bank_cliff = compute_next_round_cliff_penalty(spent_credits=500, attacker_reserve_after_rifles=350)
+        self.assertEqual(pen_safe, 0.0)
+        self.assertGreaterEqual(bank_safe, 3900)
+        self.assertGreater(pen_cliff, 0.005)
+        self.assertLess(bank_cliff, 3900)
+
+    def test_16_client_js_surrogate_weight_dimension(self) -> None:
+        sur = self.profiler.export_client_js_surrogate()
+        self.assertEqual(len(sur["weights"]), 29)
+        self.assertIn("Ascent", sur["maps"])
+
+
+if __name__ == "__main__":
+    unittest.main()

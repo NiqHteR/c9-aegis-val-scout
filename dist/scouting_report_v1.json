@@ -1,0 +1,4167 @@
+{
+  "engine": "C9 AEGIS v1.0 — Spatio-Temporal Bayesian Operator Profiler & Submodular Utility Solver",
+  "category": "Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility Placement & Operator Profiler",
+  "ingest_meta": {
+    "mode": "DETERMINISTIC_SYNTHETIC_VCT_GC",
+    "series_count": 75,
+    "rounds_count": 1800,
+    "maps": [
+      "Ascent",
+      "Haven",
+      "Lotus",
+      "Bind",
+      "Sunset"
+    ],
+    "teams": [
+      "Cloud9 VCT",
+      "Cloud9 White GC",
+      "Apex Aggro Collective",
+      "Sentinel Anchor Guild"
+    ],
+    "seed": 2026
+  },
+  "oof_validation": {
+    "n_rounds": 1800,
+    "positive_rate": 0.5839,
+    "oof_roc_auc": 0.98149,
+    "oof_brier": 0.04579,
+    "oof_logloss": 0.1531,
+    "oof_ece": 0.00936,
+    "blend_weight_gbdt": 0.35
+  },
+  "teams": [
+    "Apex Aggro Collective",
+    "Cloud9 VCT",
+    "Cloud9 White GC",
+    "Sentinel Anchor Guild"
+  ],
+  "maps": [
+    "Ascent",
+    "Haven",
+    "Lotus",
+    "Bind",
+    "Sunset"
+  ],
+  "matchups": {
+    "Apex Aggro Collective": {
+      "Ascent": {
+        "profile": {
+          "team_name": "Apex Aggro Collective",
+          "map_name": "Ascent",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 36,
+          "empirical_op_rate": 0.75,
+          "early_15s_peek_hazard": 0.8889,
+          "median_first_contact_sec": 9.32,
+          "corridors": [
+            {
+              "corridor_id": "ASC_B_LOGS",
+              "callout_from": "B Market / Logs",
+              "callout_to": "B Main Exit",
+              "anchor_xy": [
+                31.04,
+                30.91
+              ],
+              "target_xy": [
+                18.0,
+                64.0
+              ],
+              "sample_op_rounds": 8,
+              "posterior_presence_share": 0.225,
+              "opening_kill_conversion": 0.6479,
+              "expected_uncontested_fk_ev": 0.1458,
+              "mean_hold_angle_deg": 114.1,
+              "angular_concentration_r": 0.9975
+            },
+            {
+              "corridor_id": "ASC_A_RAFTERS",
+              "callout_from": "A Heaven Rafters",
+              "callout_to": "A Main Choke",
+              "anchor_xy": [
+                80.82,
+                18.77
+              ],
+              "target_xy": [
+                82.0,
+                62.0
+              ],
+              "sample_op_rounds": 10,
+              "posterior_presence_share": 0.275,
+              "opening_kill_conversion": 0.3626,
+              "expected_uncontested_fk_ev": 0.0997,
+              "mean_hold_angle_deg": 87.28,
+              "angular_concentration_r": 0.9979
+            },
+            {
+              "corridor_id": "ASC_MID_ARCH",
+              "callout_from": "Def Mid Arch",
+              "callout_to": "Top Mid / Catwalk",
+              "anchor_xy": [
+                51.43,
+                26.93
+              ],
+              "target_xy": [
+                58.0,
+                68.0
+              ],
+              "sample_op_rounds": 11,
+              "posterior_presence_share": 0.3,
+              "opening_kill_conversion": 0.2552,
+              "expected_uncontested_fk_ev": 0.0766,
+              "mean_hold_angle_deg": 80.01,
+              "angular_concentration_r": 0.9981
+            },
+            {
+              "corridor_id": "ASC_A_TREE",
+              "callout_from": "A Tree Door",
+              "callout_to": "Mid Catwalk",
+              "anchor_xy": [
+                66.84,
+                35.59
+              ],
+              "target_xy": [
+                62.0,
+                58.0
+              ],
+              "sample_op_rounds": 7,
+              "posterior_presence_share": 0.2,
+              "opening_kill_conversion": 0.3676,
+              "expected_uncontested_fk_ev": 0.0735,
+              "mean_hold_angle_deg": 102.12,
+              "angular_concentration_r": 0.9943
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0114,
+          "Force_3900_Bonus": 0.0229,
+          "FullBuy_5200_Fresh": 0.9319,
+          "Carryover_Op_Survived": 0.1301
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Ascent",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.3956,
+          "suppressed_fk_ev": 0.3022,
+          "residual_fk_ev": 0.0934,
+          "sightline_denial_pct": 76.4,
+          "expected_round_winprob_lift": 0.133,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "ASC_B_LOGS": 0.9376,
+            "ASC_A_RAFTERS": 0.9398,
+            "ASC_MID_ARCH": 0.9376,
+            "ASC_A_TREE": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "ASC_U1",
+              "name": "Mid Market/Arch Deep Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                53.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "ASC_U2",
+              "name": "A Heaven Rafters Flush Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                81.2,
+                26.5
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Ascent",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.3956,
+          "suppressed_fk_ev": 0.2304,
+          "residual_fk_ev": 0.1652,
+          "sightline_denial_pct": 58.24,
+          "expected_round_winprob_lift": 0.1014,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "ASC_B_LOGS": 0.9376,
+            "ASC_A_RAFTERS": 0.9398,
+            "ASC_MID_ARCH": 0.0,
+            "ASC_A_TREE": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "ASC_U2",
+              "name": "A Heaven Rafters Flush Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                81.2,
+                26.5
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            78.0,
+            24.0
+          ],
+          "Mid Courtyard": [
+            50.0,
+            50.0
+          ],
+          "B Site": [
+            20.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Apex Aggro Collective | Ascent DEF] Primary Sniper Corridor: B Market / Logs -> B Main Exit (Posterior Share 22.5%, Early <=15s Peek Hazard 88.9%). Execute 3-piece denial (T+2s -> Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s -> B Market Door Deny Smoke (Omen / Astra) | T+4s -> A Heaven Rafters Flush Smoke (Omen / Clove)) for 76.4% sightline suppression (+13.30% Round WinProb)."
+      },
+      "Haven": {
+        "profile": {
+          "team_name": "Apex Aggro Collective",
+          "map_name": "Haven",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 28,
+          "empirical_op_rate": 0.5833,
+          "early_15s_peek_hazard": 0.9643,
+          "median_first_contact_sec": 6.89,
+          "corridors": [
+            {
+              "corridor_id": "HAV_C_LONG",
+              "callout_from": "C Site Back Plat",
+              "callout_to": "C Long Cubby",
+              "anchor_xy": [
+                14.88,
+                19.7
+              ],
+              "target_xy": [
+                16.0,
+                76.0
+              ],
+              "sample_op_rounds": 10,
+              "posterior_presence_share": 0.3438,
+              "opening_kill_conversion": 0.3657,
+              "expected_uncontested_fk_ev": 0.1257,
+              "mean_hold_angle_deg": 88.73,
+              "angular_concentration_r": 0.9987
+            },
+            {
+              "corridor_id": "HAV_A_TOWER",
+              "callout_from": "A Heaven Tower",
+              "callout_to": "A Long Ramp",
+              "anchor_xy": [
+                84.27,
+                19.14
+              ],
+              "target_xy": [
+                84.0,
+                70.0
+              ],
+              "sample_op_rounds": 5,
+              "posterior_presence_share": 0.1875,
+              "opening_kill_conversion": 0.4892,
+              "expected_uncontested_fk_ev": 0.0917,
+              "mean_hold_angle_deg": 88.63,
+              "angular_concentration_r": 0.9973
+            },
+            {
+              "corridor_id": "HAV_MID_WIN",
+              "callout_from": "B Site / Gonge",
+              "callout_to": "Mid Window",
+              "anchor_xy": [
+                48.92,
+                33.03
+              ],
+              "target_xy": [
+                50.0,
+                68.0
+              ],
+              "sample_op_rounds": 7,
+              "posterior_presence_share": 0.25,
+              "opening_kill_conversion": 0.2524,
+              "expected_uncontested_fk_ev": 0.0631,
+              "mean_hold_angle_deg": 89.43,
+              "angular_concentration_r": 0.9984
+            },
+            {
+              "corridor_id": "HAV_GARAGE",
+              "callout_from": "C Link Window",
+              "callout_to": "Garage Doors",
+              "anchor_xy": [
+                31.74,
+                36.75
+              ],
+              "target_xy": [
+                35.0,
+                64.0
+              ],
+              "sample_op_rounds": 6,
+              "posterior_presence_share": 0.2188,
+              "opening_kill_conversion": 0.1507,
+              "expected_uncontested_fk_ev": 0.033,
+              "mean_hold_angle_deg": 85.13,
+              "angular_concentration_r": 0.9924
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0106,
+          "Force_3900_Bonus": 0.019,
+          "FullBuy_5200_Fresh": 0.9158,
+          "Carryover_Op_Survived": 0.111
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Haven",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.3135,
+          "suppressed_fk_ev": 0.2635,
+          "residual_fk_ev": 0.05,
+          "sightline_denial_pct": 84.06,
+          "expected_round_winprob_lift": 0.1159,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "HAV_C_LONG": 0.9396,
+            "HAV_A_TOWER": 0.9395,
+            "HAV_MID_WIN": 0.9391,
+            "HAV_GARAGE": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+1s",
+              "util_id": "HAV_U3",
+              "name": "Mid Window Denial Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                56.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "HAV_U1",
+              "name": "C Site Front Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                15.5,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "HAV_U2",
+              "name": "A Tower Sightline Block Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                84.5,
+                30.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Haven",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.3135,
+          "suppressed_fk_ev": 0.2043,
+          "residual_fk_ev": 0.1092,
+          "sightline_denial_pct": 65.15,
+          "expected_round_winprob_lift": 0.0899,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "HAV_C_LONG": 0.9396,
+            "HAV_A_TOWER": 0.9395,
+            "HAV_MID_WIN": 0.0,
+            "HAV_GARAGE": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "HAV_U1",
+              "name": "C Site Front Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                15.5,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "HAV_U2",
+              "name": "A Tower Sightline Block Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                84.5,
+                30.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            84.0,
+            24.0
+          ],
+          "B Site": [
+            50.0,
+            32.0
+          ],
+          "C Site": [
+            16.0,
+            24.0
+          ]
+        },
+        "coach_server_room_brief": "[Apex Aggro Collective | Haven DEF] Primary Sniper Corridor: C Site Back Plat -> C Long Cubby (Posterior Share 34.4%, Early <=15s Peek Hazard 96.4%). Execute 3-piece denial (T+1s -> Mid Window Denial Smoke (Omen / Clove) | T+3s -> C Site Front Cross Smoke (Omen / Astra) | T+4s -> A Tower Sightline Block Smoke (Omen / Clove)) for 84.1% sightline suppression (+11.59% Round WinProb)."
+      },
+      "Lotus": {
+        "profile": {
+          "team_name": "Apex Aggro Collective",
+          "map_name": "Lotus",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 32,
+          "empirical_op_rate": 0.6667,
+          "early_15s_peek_hazard": 0.7812,
+          "median_first_contact_sec": 10.86,
+          "corridors": [
+            {
+              "corridor_id": "LOT_C_MOUND",
+              "callout_from": "C Bend / Waterfall",
+              "callout_to": "C Mound Choke",
+              "anchor_xy": [
+                20.19,
+                32.17
+              ],
+              "target_xy": [
+                19.0,
+                72.0
+              ],
+              "sample_op_rounds": 12,
+              "posterior_presence_share": 0.3714,
+              "opening_kill_conversion": 0.3833,
+              "expected_uncontested_fk_ev": 0.1424,
+              "mean_hold_angle_deg": 91.87,
+              "angular_concentration_r": 0.9987
+            },
+            {
+              "corridor_id": "LOT_A_ROOT",
+              "callout_from": "A Stairs / Top",
+              "callout_to": "A Root Long",
+              "anchor_xy": [
+                80.19,
+                32.89
+              ],
+              "target_xy": [
+                83.0,
+                76.0
+              ],
+              "sample_op_rounds": 8,
+              "posterior_presence_share": 0.2571,
+              "opening_kill_conversion": 0.3363,
+              "expected_uncontested_fk_ev": 0.0865,
+              "mean_hold_angle_deg": 85.24,
+              "angular_concentration_r": 0.9984
+            },
+            {
+              "corridor_id": "LOT_B_PILLAR",
+              "callout_from": "B Upper Link",
+              "callout_to": "B Main Pillar",
+              "anchor_xy": [
+                50.48,
+                34.03
+              ],
+              "target_xy": [
+                50.0,
+                66.0
+              ],
+              "sample_op_rounds": 12,
+              "posterior_presence_share": 0.3714,
+              "opening_kill_conversion": 0.1581,
+              "expected_uncontested_fk_ev": 0.0587,
+              "mean_hold_angle_deg": 91.89,
+              "angular_concentration_r": 0.9937
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0045,
+          "Force_3900_Bonus": 0.0089,
+          "FullBuy_5200_Fresh": 0.844,
+          "Carryover_Op_Survived": 0.0536
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Lotus",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.2876,
+          "suppressed_fk_ev": 0.2702,
+          "residual_fk_ev": 0.0174,
+          "sightline_denial_pct": 93.96,
+          "expected_round_winprob_lift": 0.1189,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "LOT_C_MOUND": 0.9392,
+            "LOT_A_ROOT": 0.94,
+            "LOT_B_PILLAR": 0.9398
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "LOT_U1",
+              "name": "A Stairs Deep Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Viper",
+              "center_xy": [
+                81.0,
+                44.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "LOT_U2",
+              "name": "C Waterfall Choke Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                19.5,
+                43.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "LOT_U6",
+              "name": "B Upper Link Cutoff Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                50.5,
+                45.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Lotus",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.2876,
+          "suppressed_fk_ev": 0.2151,
+          "residual_fk_ev": 0.0725,
+          "sightline_denial_pct": 74.77,
+          "expected_round_winprob_lift": 0.0946,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "LOT_C_MOUND": 0.9392,
+            "LOT_A_ROOT": 0.94,
+            "LOT_B_PILLAR": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "LOT_U1",
+              "name": "A Stairs Deep Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Viper",
+              "center_xy": [
+                81.0,
+                44.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "LOT_U2",
+              "name": "C Waterfall Choke Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                19.5,
+                43.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            82.0,
+            26.0
+          ],
+          "B Site": [
+            50.0,
+            36.0
+          ],
+          "C Site": [
+            18.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Apex Aggro Collective | Lotus DEF] Primary Sniper Corridor: C Bend / Waterfall -> C Mound Choke (Posterior Share 37.1%, Early <=15s Peek Hazard 78.1%). Execute 3-piece denial (T+2s -> A Stairs Deep Sightline Smoke (Omen / Viper) | T+3s -> C Waterfall Choke Smoke (Omen / Astra) | T+4s -> B Upper Link Cutoff Smoke (Omen / Astra)) for 94.0% sightline suppression (+11.89% Round WinProb)."
+      },
+      "Bind": {
+        "profile": {
+          "team_name": "Apex Aggro Collective",
+          "map_name": "Bind",
+          "side": "DEF",
+          "total_side_rounds": 36,
+          "total_op_rounds": 22,
+          "empirical_op_rate": 0.6111,
+          "early_15s_peek_hazard": 0.9545,
+          "median_first_contact_sec": 8.64,
+          "corridors": [
+            {
+              "corridor_id": "BND_B_LONG",
+              "callout_from": "B Elbow / Back",
+              "callout_to": "B Long Fountain",
+              "anchor_xy": [
+                21.41,
+                22.4
+              ],
+              "target_xy": [
+                18.0,
+                74.0
+              ],
+              "sample_op_rounds": 9,
+              "posterior_presence_share": 0.4,
+              "opening_kill_conversion": 0.3033,
+              "expected_uncontested_fk_ev": 0.1213,
+              "mean_hold_angle_deg": 91.51,
+              "angular_concentration_r": 0.9991
+            },
+            {
+              "corridor_id": "BND_A_LAMPS",
+              "callout_from": "A Heaven / Lamps",
+              "callout_to": "A Short Market",
+              "anchor_xy": [
+                74.44,
+                19.72
+              ],
+              "target_xy": [
+                70.0,
+                64.0
+              ],
+              "sample_op_rounds": 9,
+              "posterior_presence_share": 0.4,
+              "opening_kill_conversion": 0.2071,
+              "expected_uncontested_fk_ev": 0.0829,
+              "mean_hold_angle_deg": 96.02,
+              "angular_concentration_r": 0.9989
+            },
+            {
+              "corridor_id": "BND_SHOWERS",
+              "callout_from": "A Triple Box",
+              "callout_to": "A Showers Exit",
+              "anchor_xy": [
+                83.23,
+                26.72
+              ],
+              "target_xy": [
+                88.0,
+                58.0
+              ],
+              "sample_op_rounds": 4,
+              "posterior_presence_share": 0.2,
+              "opening_kill_conversion": 0.0273,
+              "expected_uncontested_fk_ev": 0.0055,
+              "mean_hold_angle_deg": 84.55,
+              "angular_concentration_r": 0.9988
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.007,
+          "Force_3900_Bonus": 0.0143,
+          "FullBuy_5200_Fresh": 0.89,
+          "Carryover_Op_Survived": 0.0861
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Bind",
+          "budget_credits": 650,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.2097,
+          "suppressed_fk_ev": 0.1964,
+          "residual_fk_ev": 0.0133,
+          "sightline_denial_pct": 93.68,
+          "expected_round_winprob_lift": 0.0864,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "BND_B_LONG": 0.9793,
+            "BND_A_LAMPS": 0.9367,
+            "BND_SHOWERS": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "BND_U2",
+              "name": "B Back-Site Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone",
+              "center_xy": [
+                20.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "BND_U1",
+              "name": "A Heaven Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone / Viper",
+              "center_xy": [
+                73.0,
+                27.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "BND_U4",
+              "name": "B Long Garden Recon",
+              "util_type": "RECON",
+              "agent_archetype": "Fade / Skye",
+              "center_xy": [
+                21.5,
+                24.0
+              ],
+              "effect_radius": 13.5,
+              "cost_credits": 0
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Bind",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.2097,
+          "suppressed_fk_ev": 0.1917,
+          "residual_fk_ev": 0.018,
+          "sightline_denial_pct": 91.4,
+          "expected_round_winprob_lift": 0.0843,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "BND_B_LONG": 0.94,
+            "BND_A_LAMPS": 0.9367,
+            "BND_SHOWERS": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "BND_U2",
+              "name": "B Back-Site Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone",
+              "center_xy": [
+                20.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "BND_U1",
+              "name": "A Heaven Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone / Viper",
+              "center_xy": [
+                73.0,
+                27.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            76.0,
+            26.0
+          ],
+          "B Site": [
+            24.0,
+            24.0
+          ]
+        },
+        "coach_server_room_brief": "[Apex Aggro Collective | Bind DEF] Primary Sniper Corridor: B Elbow / Back -> B Long Fountain (Posterior Share 40.0%, Early <=15s Peek Hazard 95.5%). Execute 3-piece denial (T+3s -> B Back-Site Cross Smoke (Brimstone) | T+3s -> A Heaven Sightline Smoke (Brimstone / Viper) | T+4s -> B Long Garden Recon (Fade / Skye)) for 93.7% sightline suppression (+8.64% Round WinProb)."
+      },
+      "Sunset": {
+        "profile": {
+          "team_name": "Apex Aggro Collective",
+          "map_name": "Sunset",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 33,
+          "empirical_op_rate": 0.6875,
+          "early_15s_peek_hazard": 0.8788,
+          "median_first_contact_sec": 10.79,
+          "corridors": [
+            {
+              "corridor_id": "SUN_MID_TOP",
+              "callout_from": "Mid Top / Tiles",
+              "callout_to": "Mid Bottom",
+              "anchor_xy": [
+                49.46,
+                27.73
+              ],
+              "target_xy": [
+                50.0,
+                72.0
+              ],
+              "sample_op_rounds": 14,
+              "posterior_presence_share": 0.4167,
+              "opening_kill_conversion": 0.3352,
+              "expected_uncontested_fk_ev": 0.1397,
+              "mean_hold_angle_deg": 89.4,
+              "angular_concentration_r": 0.9984
+            },
+            {
+              "corridor_id": "SUN_B_MAIN",
+              "callout_from": "B Back Boba",
+              "callout_to": "B Main Stall",
+              "anchor_xy": [
+                18.24,
+                19.52
+              ],
+              "target_xy": [
+                20.0,
+                68.0
+              ],
+              "sample_op_rounds": 13,
+              "posterior_presence_share": 0.3889,
+              "opening_kill_conversion": 0.3569,
+              "expected_uncontested_fk_ev": 0.1388,
+              "mean_hold_angle_deg": 88.67,
+              "angular_concentration_r": 0.9967
+            },
+            {
+              "corridor_id": "SUN_A_ELBOW",
+              "callout_from": "A Alley / Back",
+              "callout_to": "A Main / Elbow",
+              "anchor_xy": [
+                81.19,
+                23.11
+              ],
+              "target_xy": [
+                79.0,
+                66.0
+              ],
+              "sample_op_rounds": 6,
+              "posterior_presence_share": 0.1944,
+              "opening_kill_conversion": 0.154,
+              "expected_uncontested_fk_ev": 0.0299,
+              "mean_hold_angle_deg": 93.35,
+              "angular_concentration_r": 0.9978
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0071,
+          "Force_3900_Bonus": 0.0147,
+          "FullBuy_5200_Fresh": 0.9002,
+          "Carryover_Op_Survived": 0.0886
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Sunset",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.3084,
+          "suppressed_fk_ev": 0.2891,
+          "residual_fk_ev": 0.0193,
+          "sightline_denial_pct": 93.74,
+          "expected_round_winprob_lift": 0.1272,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "SUN_MID_TOP": 0.9389,
+            "SUN_B_MAIN": 0.9354,
+            "SUN_A_ELBOW": 0.9396
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "SUN_U1",
+              "name": "Mid Top Arch Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U2",
+              "name": "B Boba Backline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Cypher",
+              "center_xy": [
+                19.5,
+                31.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U3",
+              "name": "A Alley Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen",
+              "center_xy": [
+                80.5,
+                32.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Sunset",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.3084,
+          "suppressed_fk_ev": 0.261,
+          "residual_fk_ev": 0.0474,
+          "sightline_denial_pct": 84.63,
+          "expected_round_winprob_lift": 0.1148,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "SUN_MID_TOP": 0.9389,
+            "SUN_B_MAIN": 0.9354,
+            "SUN_A_ELBOW": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "SUN_U1",
+              "name": "Mid Top Arch Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U2",
+              "name": "B Boba Backline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Cypher",
+              "center_xy": [
+                19.5,
+                31.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            80.0,
+            26.0
+          ],
+          "Mid Courtyard": [
+            50.0,
+            48.0
+          ],
+          "B Site": [
+            20.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Apex Aggro Collective | Sunset DEF] Primary Sniper Corridor: Mid Top / Tiles -> Mid Bottom (Posterior Share 41.7%, Early <=15s Peek Hazard 87.9%). Execute 3-piece denial (T+2s -> Mid Top Arch Smoke (Omen / Clove) | T+4s -> B Boba Backline Smoke (Omen / Cypher) | T+4s -> A Alley Sightline Smoke (Omen)) for 93.7% sightline suppression (+12.72% Round WinProb)."
+      }
+    },
+    "Cloud9 VCT": {
+      "Ascent": {
+        "profile": {
+          "team_name": "Cloud9 VCT",
+          "map_name": "Ascent",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 33,
+          "empirical_op_rate": 0.6875,
+          "early_15s_peek_hazard": 0.7576,
+          "median_first_contact_sec": 10.19,
+          "corridors": [
+            {
+              "corridor_id": "ASC_MID_ARCH",
+              "callout_from": "Def Mid Arch",
+              "callout_to": "Top Mid / Catwalk",
+              "anchor_xy": [
+                52.39,
+                26.71
+              ],
+              "target_xy": [
+                58.0,
+                68.0
+              ],
+              "sample_op_rounds": 14,
+              "posterior_presence_share": 0.4054,
+              "opening_kill_conversion": 0.4639,
+              "expected_uncontested_fk_ev": 0.1881,
+              "mean_hold_angle_deg": 83.63,
+              "angular_concentration_r": 0.9967
+            },
+            {
+              "corridor_id": "ASC_B_LOGS",
+              "callout_from": "B Market / Logs",
+              "callout_to": "B Main Exit",
+              "anchor_xy": [
+                30.72,
+                33.05
+              ],
+              "target_xy": [
+                18.0,
+                64.0
+              ],
+              "sample_op_rounds": 7,
+              "posterior_presence_share": 0.2162,
+              "opening_kill_conversion": 0.6065,
+              "expected_uncontested_fk_ev": 0.1311,
+              "mean_hold_angle_deg": 112.09,
+              "angular_concentration_r": 0.9935
+            },
+            {
+              "corridor_id": "ASC_A_RAFTERS",
+              "callout_from": "A Heaven Rafters",
+              "callout_to": "A Main Choke",
+              "anchor_xy": [
+                81.02,
+                18.49
+              ],
+              "target_xy": [
+                82.0,
+                62.0
+              ],
+              "sample_op_rounds": 8,
+              "posterior_presence_share": 0.2432,
+              "opening_kill_conversion": 0.0179,
+              "expected_uncontested_fk_ev": 0.0044,
+              "mean_hold_angle_deg": 88.38,
+              "angular_concentration_r": 0.9963
+            },
+            {
+              "corridor_id": "ASC_A_TREE",
+              "callout_from": "A Tree Door",
+              "callout_to": "Mid Catwalk",
+              "anchor_xy": [
+                67.89,
+                34.47
+              ],
+              "target_xy": [
+                62.0,
+                58.0
+              ],
+              "sample_op_rounds": 4,
+              "posterior_presence_share": 0.1351,
+              "opening_kill_conversion": 0.0227,
+              "expected_uncontested_fk_ev": 0.0031,
+              "mean_hold_angle_deg": 107.24,
+              "angular_concentration_r": 0.997
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0114,
+          "Force_3900_Bonus": 0.0229,
+          "FullBuy_5200_Fresh": 0.9319,
+          "Carryover_Op_Survived": 0.1301
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Ascent",
+          "budget_credits": 650,
+          "total_cost_credits": 500,
+          "baseline_uncontested_fk_ev": 0.3267,
+          "suppressed_fk_ev": 0.3069,
+          "residual_fk_ev": 0.0198,
+          "sightline_denial_pct": 93.93,
+          "expected_round_winprob_lift": 0.135,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "ASC_MID_ARCH": 0.9399,
+            "ASC_B_LOGS": 0.9922,
+            "ASC_A_RAFTERS": 0.0,
+            "ASC_A_TREE": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "ASC_U1",
+              "name": "Mid Market/Arch Deep Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                53.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+6s",
+              "util_id": "ASC_U7",
+              "name": "B Logs Corner Clear Molly",
+              "util_type": "MOLLY",
+              "agent_archetype": "Brimstone / KAY/O",
+              "center_xy": [
+                30.5,
+                33.0
+              ],
+              "effect_radius": 7.0,
+              "cost_credits": 200
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Ascent",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.3267,
+          "suppressed_fk_ev": 0.3,
+          "residual_fk_ev": 0.0267,
+          "sightline_denial_pct": 91.82,
+          "expected_round_winprob_lift": 0.132,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "ASC_MID_ARCH": 0.9399,
+            "ASC_B_LOGS": 0.9397,
+            "ASC_A_RAFTERS": 0.0,
+            "ASC_A_TREE": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "ASC_U1",
+              "name": "Mid Market/Arch Deep Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                53.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            78.0,
+            24.0
+          ],
+          "Mid Courtyard": [
+            50.0,
+            50.0
+          ],
+          "B Site": [
+            20.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Cloud9 VCT | Ascent DEF] Primary Sniper Corridor: Def Mid Arch -> Top Mid / Catwalk (Posterior Share 40.5%, Early <=15s Peek Hazard 75.8%). Execute 3-piece denial (T+2s -> Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s -> B Market Door Deny Smoke (Omen / Astra) | T+6s -> B Logs Corner Clear Molly (Brimstone / KAY/O)) for 93.9% sightline suppression (+13.50% Round WinProb)."
+      },
+      "Haven": {
+        "profile": {
+          "team_name": "Cloud9 VCT",
+          "map_name": "Haven",
+          "side": "DEF",
+          "total_side_rounds": 36,
+          "total_op_rounds": 23,
+          "empirical_op_rate": 0.6389,
+          "early_15s_peek_hazard": 0.8261,
+          "median_first_contact_sec": 9.91,
+          "corridors": [
+            {
+              "corridor_id": "HAV_C_LONG",
+              "callout_from": "C Site Back Plat",
+              "callout_to": "C Long Cubby",
+              "anchor_xy": [
+                16.07,
+                19.63
+              ],
+              "target_xy": [
+                16.0,
+                76.0
+              ],
+              "sample_op_rounds": 8,
+              "posterior_presence_share": 0.3333,
+              "opening_kill_conversion": 0.4426,
+              "expected_uncontested_fk_ev": 0.1475,
+              "mean_hold_angle_deg": 92.0,
+              "angular_concentration_r": 0.996
+            },
+            {
+              "corridor_id": "HAV_MID_WIN",
+              "callout_from": "B Site / Gonge",
+              "callout_to": "Mid Window",
+              "anchor_xy": [
+                50.45,
+                35.86
+              ],
+              "target_xy": [
+                50.0,
+                68.0
+              ],
+              "sample_op_rounds": 7,
+              "posterior_presence_share": 0.2963,
+              "opening_kill_conversion": 0.4876,
+              "expected_uncontested_fk_ev": 0.1445,
+              "mean_hold_angle_deg": 90.64,
+              "angular_concentration_r": 0.9958
+            },
+            {
+              "corridor_id": "HAV_A_TOWER",
+              "callout_from": "A Heaven Tower",
+              "callout_to": "A Long Ramp",
+              "anchor_xy": [
+                84.78,
+                18.86
+              ],
+              "target_xy": [
+                84.0,
+                70.0
+              ],
+              "sample_op_rounds": 4,
+              "posterior_presence_share": 0.1852,
+              "opening_kill_conversion": 0.5782,
+              "expected_uncontested_fk_ev": 0.1071,
+              "mean_hold_angle_deg": 91.68,
+              "angular_concentration_r": 0.9991
+            },
+            {
+              "corridor_id": "HAV_GARAGE",
+              "callout_from": "C Link Window",
+              "callout_to": "Garage Doors",
+              "anchor_xy": [
+                32.06,
+                37.72
+              ],
+              "target_xy": [
+                35.0,
+                64.0
+              ],
+              "sample_op_rounds": 4,
+              "posterior_presence_share": 0.1852,
+              "opening_kill_conversion": 0.5691,
+              "expected_uncontested_fk_ev": 0.1054,
+              "mean_hold_angle_deg": 83.45,
+              "angular_concentration_r": 0.9975
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0106,
+          "Force_3900_Bonus": 0.019,
+          "FullBuy_5200_Fresh": 0.9158,
+          "Carryover_Op_Survived": 0.111
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Haven",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.5045,
+          "suppressed_fk_ev": 0.3748,
+          "residual_fk_ev": 0.1297,
+          "sightline_denial_pct": 74.3,
+          "expected_round_winprob_lift": 0.1649,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "HAV_C_LONG": 0.9381,
+            "HAV_MID_WIN": 0.9398,
+            "HAV_A_TOWER": 0.9399,
+            "HAV_GARAGE": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+1s",
+              "util_id": "HAV_U3",
+              "name": "Mid Window Denial Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                56.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "HAV_U1",
+              "name": "C Site Front Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                15.5,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "HAV_U2",
+              "name": "A Tower Sightline Block Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                84.5,
+                30.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Haven",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.5045,
+          "suppressed_fk_ev": 0.2742,
+          "residual_fk_ev": 0.2303,
+          "sightline_denial_pct": 54.35,
+          "expected_round_winprob_lift": 0.1206,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "HAV_C_LONG": 0.9381,
+            "HAV_MID_WIN": 0.9398,
+            "HAV_A_TOWER": 0.0,
+            "HAV_GARAGE": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+1s",
+              "util_id": "HAV_U3",
+              "name": "Mid Window Denial Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                56.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "HAV_U1",
+              "name": "C Site Front Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                15.5,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            84.0,
+            24.0
+          ],
+          "B Site": [
+            50.0,
+            32.0
+          ],
+          "C Site": [
+            16.0,
+            24.0
+          ]
+        },
+        "coach_server_room_brief": "[Cloud9 VCT | Haven DEF] Primary Sniper Corridor: C Site Back Plat -> C Long Cubby (Posterior Share 33.3%, Early <=15s Peek Hazard 82.6%). Execute 3-piece denial (T+1s -> Mid Window Denial Smoke (Omen / Clove) | T+3s -> C Site Front Cross Smoke (Omen / Astra) | T+4s -> A Tower Sightline Block Smoke (Omen / Clove)) for 74.3% sightline suppression (+16.49% Round WinProb)."
+      },
+      "Lotus": {
+        "profile": {
+          "team_name": "Cloud9 VCT",
+          "map_name": "Lotus",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 19,
+          "empirical_op_rate": 0.3958,
+          "early_15s_peek_hazard": 0.5789,
+          "median_first_contact_sec": 13.04,
+          "corridors": [
+            {
+              "corridor_id": "LOT_A_ROOT",
+              "callout_from": "A Stairs / Top",
+              "callout_to": "A Root Long",
+              "anchor_xy": [
+                81.61,
+                32.37
+              ],
+              "target_xy": [
+                83.0,
+                76.0
+              ],
+              "sample_op_rounds": 6,
+              "posterior_presence_share": 0.3182,
+              "opening_kill_conversion": 0.426,
+              "expected_uncontested_fk_ev": 0.1355,
+              "mean_hold_angle_deg": 86.92,
+              "angular_concentration_r": 0.9926
+            },
+            {
+              "corridor_id": "LOT_B_PILLAR",
+              "callout_from": "B Upper Link",
+              "callout_to": "B Main Pillar",
+              "anchor_xy": [
+                51.94,
+                33.3
+              ],
+              "target_xy": [
+                50.0,
+                66.0
+              ],
+              "sample_op_rounds": 4,
+              "posterior_presence_share": 0.2273,
+              "opening_kill_conversion": 0.2064,
+              "expected_uncontested_fk_ev": 0.0469,
+              "mean_hold_angle_deg": 93.79,
+              "angular_concentration_r": 0.9894
+            },
+            {
+              "corridor_id": "LOT_C_MOUND",
+              "callout_from": "C Bend / Waterfall",
+              "callout_to": "C Mound Choke",
+              "anchor_xy": [
+                19.55,
+                32.12
+              ],
+              "target_xy": [
+                19.0,
+                72.0
+              ],
+              "sample_op_rounds": 9,
+              "posterior_presence_share": 0.4545,
+              "opening_kill_conversion": 0.0167,
+              "expected_uncontested_fk_ev": 0.0076,
+              "mean_hold_angle_deg": 94.33,
+              "angular_concentration_r": 0.9985
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0045,
+          "Force_3900_Bonus": 0.0089,
+          "FullBuy_5200_Fresh": 0.844,
+          "Carryover_Op_Survived": 0.0536
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Lotus",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.19,
+          "suppressed_fk_ev": 0.1776,
+          "residual_fk_ev": 0.0124,
+          "sightline_denial_pct": 93.5,
+          "expected_round_winprob_lift": 0.0782,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "LOT_A_ROOT": 0.9342,
+            "LOT_B_PILLAR": 0.9364,
+            "LOT_C_MOUND": 0.9399
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "LOT_U1",
+              "name": "A Stairs Deep Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Viper",
+              "center_xy": [
+                81.0,
+                44.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "LOT_U2",
+              "name": "C Waterfall Choke Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                19.5,
+                43.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "LOT_U6",
+              "name": "B Upper Link Cutoff Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                50.5,
+                45.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Lotus",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.19,
+          "suppressed_fk_ev": 0.1705,
+          "residual_fk_ev": 0.0195,
+          "sightline_denial_pct": 89.74,
+          "expected_round_winprob_lift": 0.075,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "LOT_A_ROOT": 0.9342,
+            "LOT_B_PILLAR": 0.9364,
+            "LOT_C_MOUND": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "LOT_U1",
+              "name": "A Stairs Deep Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Viper",
+              "center_xy": [
+                81.0,
+                44.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "LOT_U6",
+              "name": "B Upper Link Cutoff Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                50.5,
+                45.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            82.0,
+            26.0
+          ],
+          "B Site": [
+            50.0,
+            36.0
+          ],
+          "C Site": [
+            18.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Cloud9 VCT | Lotus DEF] Primary Sniper Corridor: A Stairs / Top -> A Root Long (Posterior Share 31.8%, Early <=15s Peek Hazard 57.9%). Execute 3-piece denial (T+2s -> A Stairs Deep Sightline Smoke (Omen / Viper) | T+3s -> C Waterfall Choke Smoke (Omen / Astra) | T+4s -> B Upper Link Cutoff Smoke (Omen / Astra)) for 93.5% sightline suppression (+7.82% Round WinProb)."
+      },
+      "Bind": {
+        "profile": {
+          "team_name": "Cloud9 VCT",
+          "map_name": "Bind",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 27,
+          "empirical_op_rate": 0.5625,
+          "early_15s_peek_hazard": 0.6296,
+          "median_first_contact_sec": 11.72,
+          "corridors": [
+            {
+              "corridor_id": "BND_B_LONG",
+              "callout_from": "B Elbow / Back",
+              "callout_to": "B Long Fountain",
+              "anchor_xy": [
+                21.34,
+                21.35
+              ],
+              "target_xy": [
+                18.0,
+                74.0
+              ],
+              "sample_op_rounds": 10,
+              "posterior_presence_share": 0.3667,
+              "opening_kill_conversion": 0.4509,
+              "expected_uncontested_fk_ev": 0.1653,
+              "mean_hold_angle_deg": 94.03,
+              "angular_concentration_r": 0.998
+            },
+            {
+              "corridor_id": "BND_A_LAMPS",
+              "callout_from": "A Heaven / Lamps",
+              "callout_to": "A Short Market",
+              "anchor_xy": [
+                74.18,
+                20.09
+              ],
+              "target_xy": [
+                70.0,
+                64.0
+              ],
+              "sample_op_rounds": 10,
+              "posterior_presence_share": 0.3667,
+              "opening_kill_conversion": 0.2761,
+              "expected_uncontested_fk_ev": 0.1012,
+              "mean_hold_angle_deg": 95.21,
+              "angular_concentration_r": 0.9969
+            },
+            {
+              "corridor_id": "BND_SHOWERS",
+              "callout_from": "A Triple Box",
+              "callout_to": "A Showers Exit",
+              "anchor_xy": [
+                81.81,
+                28.14
+              ],
+              "target_xy": [
+                88.0,
+                58.0
+              ],
+              "sample_op_rounds": 7,
+              "posterior_presence_share": 0.2667,
+              "opening_kill_conversion": 0.3706,
+              "expected_uncontested_fk_ev": 0.0988,
+              "mean_hold_angle_deg": 79.15,
+              "angular_concentration_r": 0.9977
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.007,
+          "Force_3900_Bonus": 0.0143,
+          "FullBuy_5200_Fresh": 0.89,
+          "Carryover_Op_Survived": 0.0861
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Bind",
+          "budget_credits": 650,
+          "total_cost_credits": 550,
+          "baseline_uncontested_fk_ev": 0.3653,
+          "suppressed_fk_ev": 0.3116,
+          "residual_fk_ev": 0.0537,
+          "sightline_denial_pct": 85.29,
+          "expected_round_winprob_lift": 0.1371,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "BND_B_LONG": 0.9399,
+            "BND_A_LAMPS": 0.9382,
+            "BND_SHOWERS": 0.62
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "BND_U2",
+              "name": "B Back-Site Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone",
+              "center_xy": [
+                20.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "BND_U1",
+              "name": "A Heaven Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone / Viper",
+              "center_xy": [
+                73.0,
+                27.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+5s",
+              "util_id": "BND_U5",
+              "name": "A Showers Exit Flash",
+              "util_type": "FLASH",
+              "agent_archetype": "Skye / Gekko",
+              "center_xy": [
+                85.5,
+                46.0
+              ],
+              "effect_radius": 9.5,
+              "cost_credits": 250
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Bind",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.3653,
+          "suppressed_fk_ev": 0.2503,
+          "residual_fk_ev": 0.115,
+          "sightline_denial_pct": 68.52,
+          "expected_round_winprob_lift": 0.1101,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "BND_B_LONG": 0.9399,
+            "BND_A_LAMPS": 0.9382,
+            "BND_SHOWERS": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "BND_U2",
+              "name": "B Back-Site Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone",
+              "center_xy": [
+                20.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "BND_U1",
+              "name": "A Heaven Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone / Viper",
+              "center_xy": [
+                73.0,
+                27.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            76.0,
+            26.0
+          ],
+          "B Site": [
+            24.0,
+            24.0
+          ]
+        },
+        "coach_server_room_brief": "[Cloud9 VCT | Bind DEF] Primary Sniper Corridor: B Elbow / Back -> B Long Fountain (Posterior Share 36.7%, Early <=15s Peek Hazard 63.0%). Execute 3-piece denial (T+3s -> B Back-Site Cross Smoke (Brimstone) | T+3s -> A Heaven Sightline Smoke (Brimstone / Viper) | T+5s -> A Showers Exit Flash (Skye / Gekko)) for 85.3% sightline suppression (+13.71% Round WinProb)."
+      },
+      "Sunset": {
+        "profile": {
+          "team_name": "Cloud9 VCT",
+          "map_name": "Sunset",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 34,
+          "empirical_op_rate": 0.7083,
+          "early_15s_peek_hazard": 0.7647,
+          "median_first_contact_sec": 9.53,
+          "corridors": [
+            {
+              "corridor_id": "SUN_B_MAIN",
+              "callout_from": "B Back Boba",
+              "callout_to": "B Main Stall",
+              "anchor_xy": [
+                18.65,
+                19.55
+              ],
+              "target_xy": [
+                20.0,
+                68.0
+              ],
+              "sample_op_rounds": 15,
+              "posterior_presence_share": 0.4324,
+              "opening_kill_conversion": 0.3742,
+              "expected_uncontested_fk_ev": 0.1618,
+              "mean_hold_angle_deg": 87.36,
+              "angular_concentration_r": 0.9982
+            },
+            {
+              "corridor_id": "SUN_MID_TOP",
+              "callout_from": "Mid Top / Tiles",
+              "callout_to": "Mid Bottom",
+              "anchor_xy": [
+                50.23,
+                27.84
+              ],
+              "target_xy": [
+                50.0,
+                72.0
+              ],
+              "sample_op_rounds": 10,
+              "posterior_presence_share": 0.2973,
+              "opening_kill_conversion": 0.3648,
+              "expected_uncontested_fk_ev": 0.1084,
+              "mean_hold_angle_deg": 91.07,
+              "angular_concentration_r": 0.9983
+            },
+            {
+              "corridor_id": "SUN_A_ELBOW",
+              "callout_from": "A Alley / Back",
+              "callout_to": "A Main / Elbow",
+              "anchor_xy": [
+                80.8,
+                22.0
+              ],
+              "target_xy": [
+                79.0,
+                66.0
+              ],
+              "sample_op_rounds": 9,
+              "posterior_presence_share": 0.2703,
+              "opening_kill_conversion": 0.3005,
+              "expected_uncontested_fk_ev": 0.0812,
+              "mean_hold_angle_deg": 93.72,
+              "angular_concentration_r": 0.9965
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0071,
+          "Force_3900_Bonus": 0.0147,
+          "FullBuy_5200_Fresh": 0.9002,
+          "Carryover_Op_Survived": 0.0886
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Sunset",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.3514,
+          "suppressed_fk_ev": 0.33,
+          "residual_fk_ev": 0.0214,
+          "sightline_denial_pct": 93.91,
+          "expected_round_winprob_lift": 0.1452,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "SUN_B_MAIN": 0.9382,
+            "SUN_MID_TOP": 0.9398,
+            "SUN_A_ELBOW": 0.9399
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "SUN_U1",
+              "name": "Mid Top Arch Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U2",
+              "name": "B Boba Backline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Cypher",
+              "center_xy": [
+                19.5,
+                31.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U3",
+              "name": "A Alley Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen",
+              "center_xy": [
+                80.5,
+                32.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Sunset",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.3514,
+          "suppressed_fk_ev": 0.2537,
+          "residual_fk_ev": 0.0977,
+          "sightline_denial_pct": 72.19,
+          "expected_round_winprob_lift": 0.1116,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "SUN_B_MAIN": 0.9382,
+            "SUN_MID_TOP": 0.9398,
+            "SUN_A_ELBOW": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "SUN_U1",
+              "name": "Mid Top Arch Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U2",
+              "name": "B Boba Backline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Cypher",
+              "center_xy": [
+                19.5,
+                31.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            80.0,
+            26.0
+          ],
+          "Mid Courtyard": [
+            50.0,
+            48.0
+          ],
+          "B Site": [
+            20.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Cloud9 VCT | Sunset DEF] Primary Sniper Corridor: B Back Boba -> B Main Stall (Posterior Share 43.2%, Early <=15s Peek Hazard 76.5%). Execute 3-piece denial (T+2s -> Mid Top Arch Smoke (Omen / Clove) | T+4s -> B Boba Backline Smoke (Omen / Cypher) | T+4s -> A Alley Sightline Smoke (Omen)) for 93.9% sightline suppression (+14.52% Round WinProb)."
+      }
+    },
+    "Cloud9 White GC": {
+      "Ascent": {
+        "profile": {
+          "team_name": "Cloud9 White GC",
+          "map_name": "Ascent",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 39,
+          "empirical_op_rate": 0.8125,
+          "early_15s_peek_hazard": 0.7436,
+          "median_first_contact_sec": 10.07,
+          "corridors": [
+            {
+              "corridor_id": "ASC_A_TREE",
+              "callout_from": "A Tree Door",
+              "callout_to": "Mid Catwalk",
+              "anchor_xy": [
+                66.87,
+                35.97
+              ],
+              "target_xy": [
+                62.0,
+                58.0
+              ],
+              "sample_op_rounds": 10,
+              "posterior_presence_share": 0.2558,
+              "opening_kill_conversion": 0.4457,
+              "expected_uncontested_fk_ev": 0.114,
+              "mean_hold_angle_deg": 103.74,
+              "angular_concentration_r": 0.9942
+            },
+            {
+              "corridor_id": "ASC_MID_ARCH",
+              "callout_from": "Def Mid Arch",
+              "callout_to": "Top Mid / Catwalk",
+              "anchor_xy": [
+                52.97,
+                26.5
+              ],
+              "target_xy": [
+                58.0,
+                68.0
+              ],
+              "sample_op_rounds": 12,
+              "posterior_presence_share": 0.3023,
+              "opening_kill_conversion": 0.3104,
+              "expected_uncontested_fk_ev": 0.0938,
+              "mean_hold_angle_deg": 82.79,
+              "angular_concentration_r": 0.9977
+            },
+            {
+              "corridor_id": "ASC_B_LOGS",
+              "callout_from": "B Market / Logs",
+              "callout_to": "B Main Exit",
+              "anchor_xy": [
+                31.81,
+                31.32
+              ],
+              "target_xy": [
+                18.0,
+                64.0
+              ],
+              "sample_op_rounds": 9,
+              "posterior_presence_share": 0.2326,
+              "opening_kill_conversion": 0.3005,
+              "expected_uncontested_fk_ev": 0.0699,
+              "mean_hold_angle_deg": 111.97,
+              "angular_concentration_r": 0.9993
+            },
+            {
+              "corridor_id": "ASC_A_RAFTERS",
+              "callout_from": "A Heaven Rafters",
+              "callout_to": "A Main Choke",
+              "anchor_xy": [
+                81.29,
+                17.42
+              ],
+              "target_xy": [
+                82.0,
+                62.0
+              ],
+              "sample_op_rounds": 8,
+              "posterior_presence_share": 0.2093,
+              "opening_kill_conversion": 0.3337,
+              "expected_uncontested_fk_ev": 0.0698,
+              "mean_hold_angle_deg": 89.67,
+              "angular_concentration_r": 0.9981
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0114,
+          "Force_3900_Bonus": 0.0229,
+          "FullBuy_5200_Fresh": 0.9319,
+          "Carryover_Op_Survived": 0.1301
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Ascent",
+          "budget_credits": 650,
+          "total_cost_credits": 550,
+          "baseline_uncontested_fk_ev": 0.3475,
+          "suppressed_fk_ev": 0.2243,
+          "residual_fk_ev": 0.1232,
+          "sightline_denial_pct": 64.55,
+          "expected_round_winprob_lift": 0.0987,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "ASC_A_TREE": 0.62,
+            "ASC_MID_ARCH": 0.9375,
+            "ASC_B_LOGS": 0.94,
+            "ASC_A_RAFTERS": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "ASC_U1",
+              "name": "Mid Market/Arch Deep Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                53.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+7s",
+              "util_id": "ASC_U6",
+              "name": "A Tree Door Pop-Flash",
+              "util_type": "FLASH",
+              "agent_archetype": "KAY/O / Skye",
+              "center_xy": [
+                65.0,
+                44.0
+              ],
+              "effect_radius": 9.5,
+              "cost_credits": 250
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Ascent",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.3475,
+          "suppressed_fk_ev": 0.1536,
+          "residual_fk_ev": 0.1939,
+          "sightline_denial_pct": 44.21,
+          "expected_round_winprob_lift": 0.0676,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "ASC_A_TREE": 0.0,
+            "ASC_MID_ARCH": 0.9375,
+            "ASC_B_LOGS": 0.94,
+            "ASC_A_RAFTERS": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "ASC_U1",
+              "name": "Mid Market/Arch Deep Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                53.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            78.0,
+            24.0
+          ],
+          "Mid Courtyard": [
+            50.0,
+            50.0
+          ],
+          "B Site": [
+            20.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Cloud9 White GC | Ascent DEF] Primary Sniper Corridor: A Tree Door -> Mid Catwalk (Posterior Share 25.6%, Early <=15s Peek Hazard 74.4%). Execute 3-piece denial (T+2s -> Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s -> B Market Door Deny Smoke (Omen / Astra) | T+7s -> A Tree Door Pop-Flash (KAY/O / Skye)) for 64.5% sightline suppression (+9.87% Round WinProb)."
+      },
+      "Haven": {
+        "profile": {
+          "team_name": "Cloud9 White GC",
+          "map_name": "Haven",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 35,
+          "empirical_op_rate": 0.7292,
+          "early_15s_peek_hazard": 0.5714,
+          "median_first_contact_sec": 14.66,
+          "corridors": [
+            {
+              "corridor_id": "HAV_C_LONG",
+              "callout_from": "C Site Back Plat",
+              "callout_to": "C Long Cubby",
+              "anchor_xy": [
+                14.87,
+                20.42
+              ],
+              "target_xy": [
+                16.0,
+                76.0
+              ],
+              "sample_op_rounds": 15,
+              "posterior_presence_share": 0.4103,
+              "opening_kill_conversion": 0.4973,
+              "expected_uncontested_fk_ev": 0.204,
+              "mean_hold_angle_deg": 87.89,
+              "angular_concentration_r": 0.9948
+            },
+            {
+              "corridor_id": "HAV_A_TOWER",
+              "callout_from": "A Heaven Tower",
+              "callout_to": "A Long Ramp",
+              "anchor_xy": [
+                85.11,
+                18.39
+              ],
+              "target_xy": [
+                84.0,
+                70.0
+              ],
+              "sample_op_rounds": 7,
+              "posterior_presence_share": 0.2051,
+              "opening_kill_conversion": 0.3741,
+              "expected_uncontested_fk_ev": 0.0767,
+              "mean_hold_angle_deg": 91.62,
+              "angular_concentration_r": 0.995
+            },
+            {
+              "corridor_id": "HAV_GARAGE",
+              "callout_from": "C Link Window",
+              "callout_to": "Garage Doors",
+              "anchor_xy": [
+                33.32,
+                38.11
+              ],
+              "target_xy": [
+                35.0,
+                64.0
+              ],
+              "sample_op_rounds": 8,
+              "posterior_presence_share": 0.2308,
+              "opening_kill_conversion": 0.2242,
+              "expected_uncontested_fk_ev": 0.0517,
+              "mean_hold_angle_deg": 86.62,
+              "angular_concentration_r": 0.9953
+            },
+            {
+              "corridor_id": "HAV_MID_WIN",
+              "callout_from": "B Site / Gonge",
+              "callout_to": "Mid Window",
+              "anchor_xy": [
+                51.02,
+                34.21
+              ],
+              "target_xy": [
+                50.0,
+                68.0
+              ],
+              "sample_op_rounds": 5,
+              "posterior_presence_share": 0.1538,
+              "opening_kill_conversion": 0.33,
+              "expected_uncontested_fk_ev": 0.0508,
+              "mean_hold_angle_deg": 91.98,
+              "angular_concentration_r": 0.9978
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0106,
+          "Force_3900_Bonus": 0.019,
+          "FullBuy_5200_Fresh": 0.9158,
+          "Carryover_Op_Survived": 0.111
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Haven",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.3832,
+          "suppressed_fk_ev": 0.3114,
+          "residual_fk_ev": 0.0718,
+          "sightline_denial_pct": 81.26,
+          "expected_round_winprob_lift": 0.137,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "HAV_C_LONG": 0.9395,
+            "HAV_A_TOWER": 0.9392,
+            "HAV_GARAGE": 0.0,
+            "HAV_MID_WIN": 0.9391
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+1s",
+              "util_id": "HAV_U3",
+              "name": "Mid Window Denial Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                56.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "HAV_U1",
+              "name": "C Site Front Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                15.5,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "HAV_U2",
+              "name": "A Tower Sightline Block Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                84.5,
+                30.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Haven",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.3832,
+          "suppressed_fk_ev": 0.2637,
+          "residual_fk_ev": 0.1195,
+          "sightline_denial_pct": 68.81,
+          "expected_round_winprob_lift": 0.116,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "HAV_C_LONG": 0.9395,
+            "HAV_A_TOWER": 0.9392,
+            "HAV_GARAGE": 0.0,
+            "HAV_MID_WIN": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "HAV_U1",
+              "name": "C Site Front Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                15.5,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "HAV_U2",
+              "name": "A Tower Sightline Block Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                84.5,
+                30.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            84.0,
+            24.0
+          ],
+          "B Site": [
+            50.0,
+            32.0
+          ],
+          "C Site": [
+            16.0,
+            24.0
+          ]
+        },
+        "coach_server_room_brief": "[Cloud9 White GC | Haven DEF] Primary Sniper Corridor: C Site Back Plat -> C Long Cubby (Posterior Share 41.0%, Early <=15s Peek Hazard 57.1%). Execute 3-piece denial (T+1s -> Mid Window Denial Smoke (Omen / Clove) | T+3s -> C Site Front Cross Smoke (Omen / Astra) | T+4s -> A Tower Sightline Block Smoke (Omen / Clove)) for 81.3% sightline suppression (+13.70% Round WinProb)."
+      },
+      "Lotus": {
+        "profile": {
+          "team_name": "Cloud9 White GC",
+          "map_name": "Lotus",
+          "side": "DEF",
+          "total_side_rounds": 36,
+          "total_op_rounds": 16,
+          "empirical_op_rate": 0.4444,
+          "early_15s_peek_hazard": 1.0,
+          "median_first_contact_sec": 9.6,
+          "corridors": [
+            {
+              "corridor_id": "LOT_A_ROOT",
+              "callout_from": "A Stairs / Top",
+              "callout_to": "A Root Long",
+              "anchor_xy": [
+                80.17,
+                31.66
+              ],
+              "target_xy": [
+                83.0,
+                76.0
+              ],
+              "sample_op_rounds": 7,
+              "posterior_presence_share": 0.4211,
+              "opening_kill_conversion": 0.2582,
+              "expected_uncontested_fk_ev": 0.1087,
+              "mean_hold_angle_deg": 88.73,
+              "angular_concentration_r": 0.9979
+            },
+            {
+              "corridor_id": "LOT_B_PILLAR",
+              "callout_from": "B Upper Link",
+              "callout_to": "B Main Pillar",
+              "anchor_xy": [
+                51.68,
+                34.49
+              ],
+              "target_xy": [
+                50.0,
+                66.0
+              ],
+              "sample_op_rounds": 6,
+              "posterior_presence_share": 0.3684,
+              "opening_kill_conversion": 0.1513,
+              "expected_uncontested_fk_ev": 0.0558,
+              "mean_hold_angle_deg": 93.85,
+              "angular_concentration_r": 0.9984
+            },
+            {
+              "corridor_id": "LOT_C_MOUND",
+              "callout_from": "C Bend / Waterfall",
+              "callout_to": "C Mound Choke",
+              "anchor_xy": [
+                19.08,
+                30.32
+              ],
+              "target_xy": [
+                19.0,
+                72.0
+              ],
+              "sample_op_rounds": 3,
+              "posterior_presence_share": 0.2105,
+              "opening_kill_conversion": 0.2611,
+              "expected_uncontested_fk_ev": 0.055,
+              "mean_hold_angle_deg": 86.05,
+              "angular_concentration_r": 0.9984
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0045,
+          "Force_3900_Bonus": 0.0089,
+          "FullBuy_5200_Fresh": 0.844,
+          "Carryover_Op_Survived": 0.0536
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Lotus",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.2195,
+          "suppressed_fk_ev": 0.2061,
+          "residual_fk_ev": 0.0134,
+          "sightline_denial_pct": 93.91,
+          "expected_round_winprob_lift": 0.0907,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "LOT_A_ROOT": 0.94,
+            "LOT_B_PILLAR": 0.9375,
+            "LOT_C_MOUND": 0.9388
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "LOT_U1",
+              "name": "A Stairs Deep Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Viper",
+              "center_xy": [
+                81.0,
+                44.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "LOT_U2",
+              "name": "C Waterfall Choke Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                19.5,
+                43.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "LOT_U6",
+              "name": "B Upper Link Cutoff Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                50.5,
+                45.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Lotus",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.2195,
+          "suppressed_fk_ev": 0.1545,
+          "residual_fk_ev": 0.065,
+          "sightline_denial_pct": 70.38,
+          "expected_round_winprob_lift": 0.068,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "LOT_A_ROOT": 0.94,
+            "LOT_B_PILLAR": 0.9375,
+            "LOT_C_MOUND": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "LOT_U1",
+              "name": "A Stairs Deep Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Viper",
+              "center_xy": [
+                81.0,
+                44.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "LOT_U6",
+              "name": "B Upper Link Cutoff Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                50.5,
+                45.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            82.0,
+            26.0
+          ],
+          "B Site": [
+            50.0,
+            36.0
+          ],
+          "C Site": [
+            18.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Cloud9 White GC | Lotus DEF] Primary Sniper Corridor: A Stairs / Top -> A Root Long (Posterior Share 42.1%, Early <=15s Peek Hazard 100.0%). Execute 3-piece denial (T+2s -> A Stairs Deep Sightline Smoke (Omen / Viper) | T+3s -> C Waterfall Choke Smoke (Omen / Astra) | T+4s -> B Upper Link Cutoff Smoke (Omen / Astra)) for 93.9% sightline suppression (+9.07% Round WinProb)."
+      },
+      "Bind": {
+        "profile": {
+          "team_name": "Cloud9 White GC",
+          "map_name": "Bind",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 28,
+          "empirical_op_rate": 0.5833,
+          "early_15s_peek_hazard": 0.8214,
+          "median_first_contact_sec": 8.74,
+          "corridors": [
+            {
+              "corridor_id": "BND_SHOWERS",
+              "callout_from": "A Triple Box",
+              "callout_to": "A Showers Exit",
+              "anchor_xy": [
+                82.8,
+                27.48
+              ],
+              "target_xy": [
+                88.0,
+                58.0
+              ],
+              "sample_op_rounds": 9,
+              "posterior_presence_share": 0.3226,
+              "opening_kill_conversion": 0.681,
+              "expected_uncontested_fk_ev": 0.2197,
+              "mean_hold_angle_deg": 81.35,
+              "angular_concentration_r": 0.9983
+            },
+            {
+              "corridor_id": "BND_A_LAMPS",
+              "callout_from": "A Heaven / Lamps",
+              "callout_to": "A Short Market",
+              "anchor_xy": [
+                73.87,
+                19.91
+              ],
+              "target_xy": [
+                70.0,
+                64.0
+              ],
+              "sample_op_rounds": 11,
+              "posterior_presence_share": 0.3871,
+              "opening_kill_conversion": 0.494,
+              "expected_uncontested_fk_ev": 0.1912,
+              "mean_hold_angle_deg": 93.18,
+              "angular_concentration_r": 0.9957
+            },
+            {
+              "corridor_id": "BND_B_LONG",
+              "callout_from": "B Elbow / Back",
+              "callout_to": "B Long Fountain",
+              "anchor_xy": [
+                22.91,
+                22.41
+              ],
+              "target_xy": [
+                18.0,
+                74.0
+              ],
+              "sample_op_rounds": 8,
+              "posterior_presence_share": 0.2903,
+              "opening_kill_conversion": 0.4405,
+              "expected_uncontested_fk_ev": 0.1279,
+              "mean_hold_angle_deg": 95.42,
+              "angular_concentration_r": 0.9989
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.007,
+          "Force_3900_Bonus": 0.0143,
+          "FullBuy_5200_Fresh": 0.89,
+          "Carryover_Op_Survived": 0.0861
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Bind",
+          "budget_credits": 650,
+          "total_cost_credits": 550,
+          "baseline_uncontested_fk_ev": 0.5388,
+          "suppressed_fk_ev": 0.4349,
+          "residual_fk_ev": 0.1039,
+          "sightline_denial_pct": 80.72,
+          "expected_round_winprob_lift": 0.1914,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "BND_SHOWERS": 0.6193,
+            "BND_A_LAMPS": 0.9396,
+            "BND_B_LONG": 0.9319
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "BND_U1",
+              "name": "A Heaven Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone / Viper",
+              "center_xy": [
+                73.0,
+                27.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "BND_U2",
+              "name": "B Back-Site Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone",
+              "center_xy": [
+                20.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+5s",
+              "util_id": "BND_U5",
+              "name": "A Showers Exit Flash",
+              "util_type": "FLASH",
+              "agent_archetype": "Skye / Gekko",
+              "center_xy": [
+                85.5,
+                46.0
+              ],
+              "effect_radius": 9.5,
+              "cost_credits": 250
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Bind",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.5388,
+          "suppressed_fk_ev": 0.2988,
+          "residual_fk_ev": 0.24,
+          "sightline_denial_pct": 55.46,
+          "expected_round_winprob_lift": 0.1315,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "BND_SHOWERS": 0.0,
+            "BND_A_LAMPS": 0.9396,
+            "BND_B_LONG": 0.9319
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "BND_U1",
+              "name": "A Heaven Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone / Viper",
+              "center_xy": [
+                73.0,
+                27.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "BND_U2",
+              "name": "B Back-Site Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone",
+              "center_xy": [
+                20.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            76.0,
+            26.0
+          ],
+          "B Site": [
+            24.0,
+            24.0
+          ]
+        },
+        "coach_server_room_brief": "[Cloud9 White GC | Bind DEF] Primary Sniper Corridor: A Triple Box -> A Showers Exit (Posterior Share 32.3%, Early <=15s Peek Hazard 82.1%). Execute 3-piece denial (T+3s -> A Heaven Sightline Smoke (Brimstone / Viper) | T+3s -> B Back-Site Cross Smoke (Brimstone) | T+5s -> A Showers Exit Flash (Skye / Gekko)) for 80.7% sightline suppression (+19.14% Round WinProb)."
+      },
+      "Sunset": {
+        "profile": {
+          "team_name": "Cloud9 White GC",
+          "map_name": "Sunset",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 31,
+          "empirical_op_rate": 0.6458,
+          "early_15s_peek_hazard": 0.7419,
+          "median_first_contact_sec": 9.53,
+          "corridors": [
+            {
+              "corridor_id": "SUN_MID_TOP",
+              "callout_from": "Mid Top / Tiles",
+              "callout_to": "Mid Bottom",
+              "anchor_xy": [
+                49.94,
+                28.91
+              ],
+              "target_xy": [
+                50.0,
+                72.0
+              ],
+              "sample_op_rounds": 16,
+              "posterior_presence_share": 0.5,
+              "opening_kill_conversion": 0.4111,
+              "expected_uncontested_fk_ev": 0.2056,
+              "mean_hold_angle_deg": 87.72,
+              "angular_concentration_r": 0.9963
+            },
+            {
+              "corridor_id": "SUN_A_ELBOW",
+              "callout_from": "A Alley / Back",
+              "callout_to": "A Main / Elbow",
+              "anchor_xy": [
+                80.86,
+                21.89
+              ],
+              "target_xy": [
+                79.0,
+                66.0
+              ],
+              "sample_op_rounds": 9,
+              "posterior_presence_share": 0.2941,
+              "opening_kill_conversion": 0.2052,
+              "expected_uncontested_fk_ev": 0.0604,
+              "mean_hold_angle_deg": 91.19,
+              "angular_concentration_r": 0.9987
+            },
+            {
+              "corridor_id": "SUN_B_MAIN",
+              "callout_from": "B Back Boba",
+              "callout_to": "B Main Stall",
+              "anchor_xy": [
+                18.08,
+                19.61
+              ],
+              "target_xy": [
+                20.0,
+                68.0
+              ],
+              "sample_op_rounds": 6,
+              "posterior_presence_share": 0.2059,
+              "opening_kill_conversion": 0.29,
+              "expected_uncontested_fk_ev": 0.0597,
+              "mean_hold_angle_deg": 85.99,
+              "angular_concentration_r": 0.9963
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0071,
+          "Force_3900_Bonus": 0.0147,
+          "FullBuy_5200_Fresh": 0.9002,
+          "Carryover_Op_Survived": 0.0886
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Sunset",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.3257,
+          "suppressed_fk_ev": 0.3058,
+          "residual_fk_ev": 0.0199,
+          "sightline_denial_pct": 93.89,
+          "expected_round_winprob_lift": 0.1345,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "SUN_MID_TOP": 0.94,
+            "SUN_A_ELBOW": 0.94,
+            "SUN_B_MAIN": 0.9339
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "SUN_U1",
+              "name": "Mid Top Arch Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U3",
+              "name": "A Alley Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen",
+              "center_xy": [
+                80.5,
+                32.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U2",
+              "name": "B Boba Backline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Cypher",
+              "center_xy": [
+                19.5,
+                31.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Sunset",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.3257,
+          "suppressed_fk_ev": 0.25,
+          "residual_fk_ev": 0.0757,
+          "sightline_denial_pct": 76.77,
+          "expected_round_winprob_lift": 0.11,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "SUN_MID_TOP": 0.94,
+            "SUN_A_ELBOW": 0.94,
+            "SUN_B_MAIN": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "SUN_U1",
+              "name": "Mid Top Arch Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U3",
+              "name": "A Alley Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen",
+              "center_xy": [
+                80.5,
+                32.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            80.0,
+            26.0
+          ],
+          "Mid Courtyard": [
+            50.0,
+            48.0
+          ],
+          "B Site": [
+            20.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Cloud9 White GC | Sunset DEF] Primary Sniper Corridor: Mid Top / Tiles -> Mid Bottom (Posterior Share 50.0%, Early <=15s Peek Hazard 74.2%). Execute 3-piece denial (T+2s -> Mid Top Arch Smoke (Omen / Clove) | T+4s -> A Alley Sightline Smoke (Omen) | T+4s -> B Boba Backline Smoke (Omen / Cypher)) for 93.9% sightline suppression (+13.45% Round WinProb)."
+      }
+    },
+    "Sentinel Anchor Guild": {
+      "Ascent": {
+        "profile": {
+          "team_name": "Sentinel Anchor Guild",
+          "map_name": "Ascent",
+          "side": "DEF",
+          "total_side_rounds": 36,
+          "total_op_rounds": 20,
+          "empirical_op_rate": 0.5556,
+          "early_15s_peek_hazard": 0.7,
+          "median_first_contact_sec": 13.64,
+          "corridors": [
+            {
+              "corridor_id": "ASC_B_LOGS",
+              "callout_from": "B Market / Logs",
+              "callout_to": "B Main Exit",
+              "anchor_xy": [
+                30.28,
+                31.21
+              ],
+              "target_xy": [
+                18.0,
+                64.0
+              ],
+              "sample_op_rounds": 7,
+              "posterior_presence_share": 0.3333,
+              "opening_kill_conversion": 0.6065,
+              "expected_uncontested_fk_ev": 0.2022,
+              "mean_hold_angle_deg": 110.85,
+              "angular_concentration_r": 0.9981
+            },
+            {
+              "corridor_id": "ASC_A_RAFTERS",
+              "callout_from": "A Heaven Rafters",
+              "callout_to": "A Main Choke",
+              "anchor_xy": [
+                80.73,
+                17.95
+              ],
+              "target_xy": [
+                82.0,
+                62.0
+              ],
+              "sample_op_rounds": 5,
+              "posterior_presence_share": 0.25,
+              "opening_kill_conversion": 0.4877,
+              "expected_uncontested_fk_ev": 0.1219,
+              "mean_hold_angle_deg": 90.1,
+              "angular_concentration_r": 0.9974
+            },
+            {
+              "corridor_id": "ASC_A_TREE",
+              "callout_from": "A Tree Door",
+              "callout_to": "Mid Catwalk",
+              "anchor_xy": [
+                67.66,
+                36.19
+              ],
+              "target_xy": [
+                62.0,
+                58.0
+              ],
+              "sample_op_rounds": 4,
+              "posterior_presence_share": 0.2083,
+              "opening_kill_conversion": 0.3864,
+              "expected_uncontested_fk_ev": 0.0805,
+              "mean_hold_angle_deg": 103.53,
+              "angular_concentration_r": 0.9883
+            },
+            {
+              "corridor_id": "ASC_MID_ARCH",
+              "callout_from": "Def Mid Arch",
+              "callout_to": "Top Mid / Catwalk",
+              "anchor_xy": [
+                50.69,
+                26.36
+              ],
+              "target_xy": [
+                58.0,
+                68.0
+              ],
+              "sample_op_rounds": 4,
+              "posterior_presence_share": 0.2083,
+              "opening_kill_conversion": 0.0345,
+              "expected_uncontested_fk_ev": 0.0072,
+              "mean_hold_angle_deg": 81.21,
+              "angular_concentration_r": 0.9977
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0114,
+          "Force_3900_Bonus": 0.0229,
+          "FullBuy_5200_Fresh": 0.9319,
+          "Carryover_Op_Survived": 0.1301
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Ascent",
+          "budget_credits": 650,
+          "total_cost_credits": 550,
+          "baseline_uncontested_fk_ev": 0.4118,
+          "suppressed_fk_ev": 0.3529,
+          "residual_fk_ev": 0.0589,
+          "sightline_denial_pct": 85.7,
+          "expected_round_winprob_lift": 0.1553,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "ASC_B_LOGS": 0.9326,
+            "ASC_A_RAFTERS": 0.9397,
+            "ASC_A_TREE": 0.6187,
+            "ASC_MID_ARCH": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "ASC_U2",
+              "name": "A Heaven Rafters Flush Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                81.2,
+                26.5
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+7s",
+              "util_id": "ASC_U6",
+              "name": "A Tree Door Pop-Flash",
+              "util_type": "FLASH",
+              "agent_archetype": "KAY/O / Skye",
+              "center_xy": [
+                65.0,
+                44.0
+              ],
+              "effect_radius": 9.5,
+              "cost_credits": 250
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Ascent",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.4118,
+          "suppressed_fk_ev": 0.3031,
+          "residual_fk_ev": 0.1087,
+          "sightline_denial_pct": 73.61,
+          "expected_round_winprob_lift": 0.1334,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "ASC_B_LOGS": 0.9326,
+            "ASC_A_RAFTERS": 0.9397,
+            "ASC_A_TREE": 0.0,
+            "ASC_MID_ARCH": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "ASC_U2",
+              "name": "A Heaven Rafters Flush Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                81.2,
+                26.5
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            78.0,
+            24.0
+          ],
+          "Mid Courtyard": [
+            50.0,
+            50.0
+          ],
+          "B Site": [
+            20.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Sentinel Anchor Guild | Ascent DEF] Primary Sniper Corridor: B Market / Logs -> B Main Exit (Posterior Share 33.3%, Early <=15s Peek Hazard 70.0%). Execute 3-piece denial (T+3s -> B Market Door Deny Smoke (Omen / Astra) | T+4s -> A Heaven Rafters Flush Smoke (Omen / Clove) | T+7s -> A Tree Door Pop-Flash (KAY/O / Skye)) for 85.7% sightline suppression (+15.53% Round WinProb)."
+      },
+      "Haven": {
+        "profile": {
+          "team_name": "Sentinel Anchor Guild",
+          "map_name": "Haven",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 37,
+          "empirical_op_rate": 0.7708,
+          "early_15s_peek_hazard": 0.4595,
+          "median_first_contact_sec": 16.16,
+          "corridors": [
+            {
+              "corridor_id": "HAV_C_LONG",
+              "callout_from": "C Site Back Plat",
+              "callout_to": "C Long Cubby",
+              "anchor_xy": [
+                15.12,
+                19.25
+              ],
+              "target_xy": [
+                16.0,
+                76.0
+              ],
+              "sample_op_rounds": 11,
+              "posterior_presence_share": 0.2927,
+              "opening_kill_conversion": 0.4164,
+              "expected_uncontested_fk_ev": 0.1219,
+              "mean_hold_angle_deg": 88.2,
+              "angular_concentration_r": 0.9952
+            },
+            {
+              "corridor_id": "HAV_MID_WIN",
+              "callout_from": "B Site / Gonge",
+              "callout_to": "Mid Window",
+              "anchor_xy": [
+                49.42,
+                35.03
+              ],
+              "target_xy": [
+                50.0,
+                68.0
+              ],
+              "sample_op_rounds": 8,
+              "posterior_presence_share": 0.2195,
+              "opening_kill_conversion": 0.4363,
+              "expected_uncontested_fk_ev": 0.0958,
+              "mean_hold_angle_deg": 88.05,
+              "angular_concentration_r": 0.9977
+            },
+            {
+              "corridor_id": "HAV_A_TOWER",
+              "callout_from": "A Heaven Tower",
+              "callout_to": "A Long Ramp",
+              "anchor_xy": [
+                84.71,
+                18.1
+              ],
+              "target_xy": [
+                84.0,
+                70.0
+              ],
+              "sample_op_rounds": 10,
+              "posterior_presence_share": 0.2683,
+              "opening_kill_conversion": 0.1026,
+              "expected_uncontested_fk_ev": 0.0275,
+              "mean_hold_angle_deg": 90.32,
+              "angular_concentration_r": 0.9988
+            },
+            {
+              "corridor_id": "HAV_GARAGE",
+              "callout_from": "C Link Window",
+              "callout_to": "Garage Doors",
+              "anchor_xy": [
+                33.43,
+                38.18
+              ],
+              "target_xy": [
+                35.0,
+                64.0
+              ],
+              "sample_op_rounds": 8,
+              "posterior_presence_share": 0.2195,
+              "opening_kill_conversion": 0.0137,
+              "expected_uncontested_fk_ev": 0.003,
+              "mean_hold_angle_deg": 87.0,
+              "angular_concentration_r": 0.9893
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0106,
+          "Force_3900_Bonus": 0.019,
+          "FullBuy_5200_Fresh": 0.9158,
+          "Carryover_Op_Survived": 0.111
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Haven",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.2482,
+          "suppressed_fk_ev": 0.2304,
+          "residual_fk_ev": 0.0178,
+          "sightline_denial_pct": 92.85,
+          "expected_round_winprob_lift": 0.1014,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "HAV_C_LONG": 0.9399,
+            "HAV_MID_WIN": 0.9397,
+            "HAV_A_TOWER": 0.94,
+            "HAV_GARAGE": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+1s",
+              "util_id": "HAV_U3",
+              "name": "Mid Window Denial Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                56.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "HAV_U1",
+              "name": "C Site Front Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                15.5,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "HAV_U2",
+              "name": "A Tower Sightline Block Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                84.5,
+                30.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Haven",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.2482,
+          "suppressed_fk_ev": 0.2046,
+          "residual_fk_ev": 0.0436,
+          "sightline_denial_pct": 82.43,
+          "expected_round_winprob_lift": 0.09,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "HAV_C_LONG": 0.9399,
+            "HAV_MID_WIN": 0.9397,
+            "HAV_A_TOWER": 0.0,
+            "HAV_GARAGE": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+1s",
+              "util_id": "HAV_U3",
+              "name": "Mid Window Denial Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                56.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "HAV_U1",
+              "name": "C Site Front Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                15.5,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            84.0,
+            24.0
+          ],
+          "B Site": [
+            50.0,
+            32.0
+          ],
+          "C Site": [
+            16.0,
+            24.0
+          ]
+        },
+        "coach_server_room_brief": "[Sentinel Anchor Guild | Haven DEF] Primary Sniper Corridor: C Site Back Plat -> C Long Cubby (Posterior Share 29.3%, Early <=15s Peek Hazard 46.0%). Execute 3-piece denial (T+1s -> Mid Window Denial Smoke (Omen / Clove) | T+3s -> C Site Front Cross Smoke (Omen / Astra) | T+4s -> A Tower Sightline Block Smoke (Omen / Clove)) for 92.8% sightline suppression (+10.14% Round WinProb)."
+      },
+      "Lotus": {
+        "profile": {
+          "team_name": "Sentinel Anchor Guild",
+          "map_name": "Lotus",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 37,
+          "empirical_op_rate": 0.7708,
+          "early_15s_peek_hazard": 0.5676,
+          "median_first_contact_sec": 13.2,
+          "corridors": [
+            {
+              "corridor_id": "LOT_A_ROOT",
+              "callout_from": "A Stairs / Top",
+              "callout_to": "A Root Long",
+              "anchor_xy": [
+                79.94,
+                31.87
+              ],
+              "target_xy": [
+                83.0,
+                76.0
+              ],
+              "sample_op_rounds": 16,
+              "posterior_presence_share": 0.425,
+              "opening_kill_conversion": 0.5254,
+              "expected_uncontested_fk_ev": 0.2233,
+              "mean_hold_angle_deg": 86.47,
+              "angular_concentration_r": 0.9978
+            },
+            {
+              "corridor_id": "LOT_C_MOUND",
+              "callout_from": "C Bend / Waterfall",
+              "callout_to": "C Mound Choke",
+              "anchor_xy": [
+                19.7,
+                31.85
+              ],
+              "target_xy": [
+                19.0,
+                72.0
+              ],
+              "sample_op_rounds": 9,
+              "posterior_presence_share": 0.25,
+              "opening_kill_conversion": 0.4929,
+              "expected_uncontested_fk_ev": 0.1232,
+              "mean_hold_angle_deg": 89.63,
+              "angular_concentration_r": 0.9989
+            },
+            {
+              "corridor_id": "LOT_B_PILLAR",
+              "callout_from": "B Upper Link",
+              "callout_to": "B Main Pillar",
+              "anchor_xy": [
+                51.81,
+                34.19
+              ],
+              "target_xy": [
+                50.0,
+                66.0
+              ],
+              "sample_op_rounds": 12,
+              "posterior_presence_share": 0.325,
+              "opening_kill_conversion": 0.2322,
+              "expected_uncontested_fk_ev": 0.0755,
+              "mean_hold_angle_deg": 92.24,
+              "angular_concentration_r": 0.9991
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0045,
+          "Force_3900_Bonus": 0.0089,
+          "FullBuy_5200_Fresh": 0.844,
+          "Carryover_Op_Survived": 0.0536
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Lotus",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.422,
+          "suppressed_fk_ev": 0.3964,
+          "residual_fk_ev": 0.0256,
+          "sightline_denial_pct": 93.93,
+          "expected_round_winprob_lift": 0.1744,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "LOT_A_ROOT": 0.9397,
+            "LOT_C_MOUND": 0.94,
+            "LOT_B_PILLAR": 0.9369
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "LOT_U1",
+              "name": "A Stairs Deep Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Viper",
+              "center_xy": [
+                81.0,
+                44.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "LOT_U2",
+              "name": "C Waterfall Choke Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                19.5,
+                43.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "LOT_U6",
+              "name": "B Upper Link Cutoff Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                50.5,
+                45.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Lotus",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.422,
+          "suppressed_fk_ev": 0.3256,
+          "residual_fk_ev": 0.0964,
+          "sightline_denial_pct": 77.17,
+          "expected_round_winprob_lift": 0.1433,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "LOT_A_ROOT": 0.9397,
+            "LOT_C_MOUND": 0.94,
+            "LOT_B_PILLAR": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "LOT_U1",
+              "name": "A Stairs Deep Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Viper",
+              "center_xy": [
+                81.0,
+                44.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "LOT_U2",
+              "name": "C Waterfall Choke Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                19.5,
+                43.0
+              ],
+              "effect_radius": 8.8,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            82.0,
+            26.0
+          ],
+          "B Site": [
+            50.0,
+            36.0
+          ],
+          "C Site": [
+            18.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Sentinel Anchor Guild | Lotus DEF] Primary Sniper Corridor: A Stairs / Top -> A Root Long (Posterior Share 42.5%, Early <=15s Peek Hazard 56.8%). Execute 3-piece denial (T+2s -> A Stairs Deep Sightline Smoke (Omen / Viper) | T+3s -> C Waterfall Choke Smoke (Omen / Astra) | T+4s -> B Upper Link Cutoff Smoke (Omen / Astra)) for 93.9% sightline suppression (+17.44% Round WinProb)."
+      },
+      "Bind": {
+        "profile": {
+          "team_name": "Sentinel Anchor Guild",
+          "map_name": "Bind",
+          "side": "DEF",
+          "total_side_rounds": 48,
+          "total_op_rounds": 27,
+          "empirical_op_rate": 0.5625,
+          "early_15s_peek_hazard": 0.4444,
+          "median_first_contact_sec": 15.57,
+          "corridors": [
+            {
+              "corridor_id": "BND_B_LONG",
+              "callout_from": "B Elbow / Back",
+              "callout_to": "B Long Fountain",
+              "anchor_xy": [
+                22.18,
+                21.78
+              ],
+              "target_xy": [
+                18.0,
+                74.0
+              ],
+              "sample_op_rounds": 10,
+              "posterior_presence_share": 0.3667,
+              "opening_kill_conversion": 0.5378,
+              "expected_uncontested_fk_ev": 0.1972,
+              "mean_hold_angle_deg": 94.29,
+              "angular_concentration_r": 0.999
+            },
+            {
+              "corridor_id": "BND_A_LAMPS",
+              "callout_from": "A Heaven / Lamps",
+              "callout_to": "A Short Market",
+              "anchor_xy": [
+                73.79,
+                20.2
+              ],
+              "target_xy": [
+                70.0,
+                64.0
+              ],
+              "sample_op_rounds": 8,
+              "posterior_presence_share": 0.3,
+              "opening_kill_conversion": 0.4395,
+              "expected_uncontested_fk_ev": 0.1318,
+              "mean_hold_angle_deg": 97.2,
+              "angular_concentration_r": 0.9977
+            },
+            {
+              "corridor_id": "BND_SHOWERS",
+              "callout_from": "A Triple Box",
+              "callout_to": "A Showers Exit",
+              "anchor_xy": [
+                80.78,
+                27.37
+              ],
+              "target_xy": [
+                88.0,
+                58.0
+              ],
+              "sample_op_rounds": 9,
+              "posterior_presence_share": 0.3333,
+              "opening_kill_conversion": 0.2048,
+              "expected_uncontested_fk_ev": 0.0683,
+              "mean_hold_angle_deg": 78.28,
+              "angular_concentration_r": 0.9977
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.007,
+          "Force_3900_Bonus": 0.0143,
+          "FullBuy_5200_Fresh": 0.89,
+          "Carryover_Op_Survived": 0.0861
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Bind",
+          "budget_credits": 650,
+          "total_cost_credits": 550,
+          "baseline_uncontested_fk_ev": 0.3973,
+          "suppressed_fk_ev": 0.3512,
+          "residual_fk_ev": 0.0461,
+          "sightline_denial_pct": 88.39,
+          "expected_round_winprob_lift": 0.1545,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "BND_B_LONG": 0.9381,
+            "BND_A_LAMPS": 0.9397,
+            "BND_SHOWERS": 0.6196
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "BND_U2",
+              "name": "B Back-Site Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone",
+              "center_xy": [
+                20.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "BND_U1",
+              "name": "A Heaven Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone / Viper",
+              "center_xy": [
+                73.0,
+                27.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+5s",
+              "util_id": "BND_U5",
+              "name": "A Showers Exit Flash",
+              "util_type": "FLASH",
+              "agent_archetype": "Skye / Gekko",
+              "center_xy": [
+                85.5,
+                46.0
+              ],
+              "effect_radius": 9.5,
+              "cost_credits": 250
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Bind",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.3973,
+          "suppressed_fk_ev": 0.3088,
+          "residual_fk_ev": 0.0885,
+          "sightline_denial_pct": 77.74,
+          "expected_round_winprob_lift": 0.1359,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "BND_B_LONG": 0.9381,
+            "BND_A_LAMPS": 0.9397,
+            "BND_SHOWERS": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+3s",
+              "util_id": "BND_U2",
+              "name": "B Back-Site Cross Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone",
+              "center_xy": [
+                20.5,
+                36.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "util_id": "BND_U1",
+              "name": "A Heaven Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone / Viper",
+              "center_xy": [
+                73.0,
+                27.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            76.0,
+            26.0
+          ],
+          "B Site": [
+            24.0,
+            24.0
+          ]
+        },
+        "coach_server_room_brief": "[Sentinel Anchor Guild | Bind DEF] Primary Sniper Corridor: B Elbow / Back -> B Long Fountain (Posterior Share 36.7%, Early <=15s Peek Hazard 44.4%). Execute 3-piece denial (T+3s -> B Back-Site Cross Smoke (Brimstone) | T+3s -> A Heaven Sightline Smoke (Brimstone / Viper) | T+5s -> A Showers Exit Flash (Skye / Gekko)) for 88.4% sightline suppression (+15.45% Round WinProb)."
+      },
+      "Sunset": {
+        "profile": {
+          "team_name": "Sentinel Anchor Guild",
+          "map_name": "Sunset",
+          "side": "DEF",
+          "total_side_rounds": 36,
+          "total_op_rounds": 24,
+          "empirical_op_rate": 0.6667,
+          "early_15s_peek_hazard": 0.4167,
+          "median_first_contact_sec": 16.92,
+          "corridors": [
+            {
+              "corridor_id": "SUN_B_MAIN",
+              "callout_from": "B Back Boba",
+              "callout_to": "B Main Stall",
+              "anchor_xy": [
+                17.37,
+                20.43
+              ],
+              "target_xy": [
+                20.0,
+                68.0
+              ],
+              "sample_op_rounds": 9,
+              "posterior_presence_share": 0.3704,
+              "opening_kill_conversion": 0.4929,
+              "expected_uncontested_fk_ev": 0.1825,
+              "mean_hold_angle_deg": 85.35,
+              "angular_concentration_r": 0.9936
+            },
+            {
+              "corridor_id": "SUN_MID_TOP",
+              "callout_from": "Mid Top / Tiles",
+              "callout_to": "Mid Bottom",
+              "anchor_xy": [
+                49.34,
+                26.67
+              ],
+              "target_xy": [
+                50.0,
+                72.0
+              ],
+              "sample_op_rounds": 11,
+              "posterior_presence_share": 0.4444,
+              "opening_kill_conversion": 0.2556,
+              "expected_uncontested_fk_ev": 0.1136,
+              "mean_hold_angle_deg": 87.14,
+              "angular_concentration_r": 0.9955
+            },
+            {
+              "corridor_id": "SUN_A_ELBOW",
+              "callout_from": "A Alley / Back",
+              "callout_to": "A Main / Elbow",
+              "anchor_xy": [
+                83.05,
+                20.71
+              ],
+              "target_xy": [
+                79.0,
+                66.0
+              ],
+              "sample_op_rounds": 4,
+              "posterior_presence_share": 0.1852,
+              "opening_kill_conversion": 0.3918,
+              "expected_uncontested_fk_ev": 0.0726,
+              "mean_hold_angle_deg": 96.48,
+              "angular_concentration_r": 0.9964
+            }
+          ]
+        },
+        "economy_triggers": {
+          "Pistol_800": 0.0071,
+          "Force_3900_Bonus": 0.0147,
+          "FullBuy_5200_Fresh": 0.9002,
+          "Carryover_Op_Survived": 0.0886
+        },
+        "optimal_full_buy_package": {
+          "map_name": "Sunset",
+          "budget_credits": 650,
+          "total_cost_credits": 450,
+          "baseline_uncontested_fk_ev": 0.3687,
+          "suppressed_fk_ev": 0.3424,
+          "residual_fk_ev": 0.0263,
+          "sightline_denial_pct": 92.88,
+          "expected_round_winprob_lift": 0.1507,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "SUN_B_MAIN": 0.9244,
+            "SUN_MID_TOP": 0.9384,
+            "SUN_A_ELBOW": 0.9246
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "SUN_U1",
+              "name": "Mid Top Arch Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U2",
+              "name": "B Boba Backline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Cypher",
+              "center_xy": [
+                19.5,
+                31.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 3,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U3",
+              "name": "A Alley Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen",
+              "center_xy": [
+                80.5,
+                32.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "optimal_low_budget_package": {
+          "map_name": "Sunset",
+          "budget_credits": 350,
+          "total_cost_credits": 300,
+          "baseline_uncontested_fk_ev": 0.3687,
+          "suppressed_fk_ev": 0.2753,
+          "residual_fk_ev": 0.0934,
+          "sightline_denial_pct": 74.67,
+          "expected_round_winprob_lift": 0.1211,
+          "greedy_vs_exact_ratio": 1.0,
+          "per_corridor_denial": {
+            "SUN_B_MAIN": 0.9244,
+            "SUN_MID_TOP": 0.9384,
+            "SUN_A_ELBOW": 0.0
+          },
+          "execution_timeline": [
+            {
+              "step": 1,
+              "timestamp": "T+2s",
+              "util_id": "SUN_U1",
+              "name": "Mid Top Arch Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                38.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
+              "timestamp": "T+4s",
+              "util_id": "SUN_U2",
+              "name": "B Boba Backline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Cypher",
+              "center_xy": [
+                19.5,
+                31.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
+            }
+          ]
+        },
+        "sites": {
+          "A Site": [
+            80.0,
+            26.0
+          ],
+          "Mid Courtyard": [
+            50.0,
+            48.0
+          ],
+          "B Site": [
+            20.0,
+            26.0
+          ]
+        },
+        "coach_server_room_brief": "[Sentinel Anchor Guild | Sunset DEF] Primary Sniper Corridor: B Back Boba -> B Main Stall (Posterior Share 37.0%, Early <=15s Peek Hazard 41.7%). Execute 3-piece denial (T+2s -> Mid Top Arch Smoke (Omen / Clove) | T+4s -> B Boba Backline Smoke (Omen / Cypher) | T+4s -> A Alley Sightline Smoke (Omen)) for 92.9% sightline suppression (+15.07% Round WinProb)."
+      }
+    }
+  }
+}
