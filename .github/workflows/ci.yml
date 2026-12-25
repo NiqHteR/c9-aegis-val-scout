@@ -1,4 +1,4 @@
-name: C9 AEGIS — 27 Unit Tests & MIT Zero-GRID-Leak CI
+name: C9 AEGIS — 28 Unit Tests & MIT Zero-GRID-Leak CI
 
 on:
   push:
@@ -27,7 +27,7 @@ jobs:
       - name: Run Zero-GRID-Leak & JetBrains Evidence Compliance Audit
         run: python scripts/check_license_clean.py
 
-      - name: Run 27-Test Unit & Game-Theory Verification Suite
+      - name: Run 28-Test Unit & Game-Theory Verification Suite
         run: PYTHONPATH=src python -m unittest discover -s tests -v
 
       - name: Verify Zero-Backend HTML5 War-Room Bundle Build

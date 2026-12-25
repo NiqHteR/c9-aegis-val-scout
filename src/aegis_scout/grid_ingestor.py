@@ -67,17 +67,45 @@ def load_valid_grid_game_ids(grid_dir: Path) -> Tuple[List[str], int]:
     return valid_ids, dropped_invalid
 
 
-def _iter_jsonl_lines(feed_path: Path) -> Iterable[str]:
-    if feed_path.suffix == ".zst":
-        import zstandard as zstd
+def is_git_lfs_pointer(feed_path: Path) -> bool:
+    try:
+        if not feed_path.is_file() or feed_path.stat().st_size >= 256:
+            return False
+        return b"git-lfs.github.com" in feed_path.read_bytes()[:96]
+    except OSError:
+        return False
 
-        with feed_path.open("rb") as raw:
-            dctx = zstd.ZstdDecompressor()
-            with dctx.stream_reader(raw) as reader:
-                text_stream = io.TextIOWrapper(reader, encoding="utf-8", errors="replace")
-                for line in text_stream:
+
+def _iter_jsonl_lines(feed_path: Path) -> Iterable[str]:
+    if is_git_lfs_pointer(feed_path):
+        return
+    if feed_path.suffix == ".zst":
+        try:
+            import zstandard as zstd
+
+            with feed_path.open("rb") as raw:
+                dctx = zstd.ZstdDecompressor()
+                with dctx.stream_reader(raw) as reader:
+                    text_stream = io.TextIOWrapper(reader, encoding="utf-8", errors="replace")
+                    for line in text_stream:
+                        if line.strip():
+                            yield line
+            return
+        except ImportError:
+            import shutil as _sh, subprocess as _sp
+            zstd_bin = _sh.which("zstd")
+            if not zstd_bin:
+                return
+            proc = _sp.Popen([zstd_bin, "-dc", str(feed_path)], stdout=_sp.PIPE, stderr=_sp.DEVNULL, text=True, encoding="utf-8", errors="replace")
+            assert proc.stdout is not None
+            try:
+                for line in proc.stdout:
                     if line.strip():
                         yield line
+            finally:
+                proc.stdout.close()
+                proc.wait()
+            return
     elif feed_path.suffix == ".gz":
         with gzip.open(feed_path, "rt", encoding="utf-8", errors="replace") as fh:
             for line in fh:
@@ -173,7 +201,10 @@ def parse_grid_envelope_line(raw_obj: Dict[str, object], valid_set: set) -> List
 def ingest_grid_directory(grid_dir: Path, max_events: int = 25000) -> Tuple[List[RoundTelemetry], Dict[str, object]]:
     valid_ids, dropped_invalid = load_valid_grid_game_ids(grid_dir)
     valid_set = set(valid_ids)
-    candidate_feeds = sorted({*grid_dir.rglob("*val*.jsonl*"), *grid_dir.rglob("events_*_grid*.jsonl*")})
+    candidate_feeds = sorted(
+        fp for fp in grid_dir.rglob("*.jsonl*")
+        if fp.is_file() and "lol" not in fp.as_posix().lower() and not is_git_lfs_pointer(fp)
+    )
     records: List[RoundTelemetry] = []
     parsed_events = 0
 

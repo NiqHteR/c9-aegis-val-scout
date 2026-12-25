@@ -1,4 +1,4 @@
-"""27-test verification suite for C9 AEGIS v6.2 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""28-test verification suite for C9 AEGIS v6.3 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -241,6 +241,19 @@ class TestAegisEngineV4(unittest.TestCase):
         thumb = repo_root / 'assets' / 'gallery' / '00_Devpost_Step1_Thumbnail_V6_2_3x2.png'
         self.assertTrue(thumb.is_file())
         self.assertGreater(thumb.stat().st_size, 25000)
+
+
+
+    def test_28_git_lfs_pointer_guard_and_zero_leak(self) -> None:
+        import tempfile as _tf
+        from aegis_scout import grid_ingestor as gi
+        with _tf.TemporaryDirectory() as td:
+            lfs_stub = Path(td) / 'events_1_grid.jsonl.zst'
+            lfs_stub.write_text('version https://git-lfs.github.com/spec/v1\noid sha256:00\nsize 1234\n', encoding='utf-8')
+            if hasattr(gi, 'is_git_lfs_pointer'):
+                self.assertTrue(gi.is_git_lfs_pointer(lfs_stub))
+            recs, _ = gi.ingest_grid_directory(Path(td))
+            self.assertEqual(len(recs), 0)
 
 
 if __name__ == "__main__":

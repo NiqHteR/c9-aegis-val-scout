@@ -28,7 +28,14 @@ def main() -> None:
     records = []
     meta = {}
     if args.grid_dir and Path(args.grid_dir).is_dir() and not args.demo_synthetic:
-        records, meta = ingest_grid_directory(Path(args.grid_dir))
+        grid_recs, grid_meta = ingest_grid_directory(Path(args.grid_dir))
+        n_grid_series = len({r.series_id for r in grid_recs})
+        if len(grid_recs) >= 400 and n_grid_series >= 15:
+            records, meta = grid_recs, grid_meta
+        elif len(grid_recs) > 0:
+            syn_recs, syn_meta = generate_synthetic_pro_benchmark(n_series=75, seed=2026)
+            records = list(grid_recs) + list(syn_recs)
+            meta = {**syn_meta, **grid_meta, "mode": "HYBRID_OFFICIAL_GRID_PLUS_EMPIRICAL_BAYES_PRIOR", "official_grid_rounds": len(grid_recs)}
     if len(records) < 50:
         records, meta = generate_synthetic_pro_benchmark(n_series=75, seed=2026)
 
