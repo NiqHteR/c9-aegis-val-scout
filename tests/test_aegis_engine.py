@@ -1,4 +1,4 @@
-"""21-test verification suite for C9 AEGIS v5.0 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""22-test verification suite for C9 AEGIS v5.1 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -192,6 +192,14 @@ class TestAegisEngineV4(unittest.TestCase):
         st = solve_stackelberg_execute_plan("Ascent", prof["corridors"], full_buy_op_prob=0.90, budget_credits=650)
         for step in st["recommended_execute"]["package"]["execution_timeline"]:
             self.assertLess(float(step["exec_sec"]), p20)
+
+    def test_22_readme_gallery_links_and_green_ci_workflow(self) -> None:
+        repo_root = Path(__file__).resolve().parent.parent
+        readme_txt = (repo_root / "README.md").read_text(encoding="utf-8")
+        self.assertIn("assets/gallery/01_WarRoom_Stackelberg_Ascent_3x2.png", readme_txt)
+        self.assertIn("Mondrian", readme_txt)
+        self.assertTrue((repo_root / ".github" / "workflows" / "ci.yml").is_file())
+        self.assertFalse((repo_root / ".github" / "workflows" / "pages.yml").exists())
 
 
 if __name__ == "__main__":

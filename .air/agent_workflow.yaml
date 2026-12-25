@@ -1,4 +1,4 @@
-version: "2026.5"
+version: "2026.5.1"
 ide: "JetBrains PyCharm Professional + JetBrains Air"
 project: "c9-aegis-val-scout"
 hackathon: "Cloud9 x JetBrains: Sky's The Limit 2026"
@@ -15,5 +15,5 @@ agents:
     verification: "PYTHONPATH=src python -m unittest discover -s tests -v"
   - id: "live-simulator-war-room-and-pages-track"
     engine: "Junie"
-    scope: ["src/aegis_scout/counter_strat.py", "scripts/build_demo_bundle.py", ".github/workflows/pages.yml"]
+    scope: ["src/aegis_scout/counter_strat.py", "scripts/build_demo_bundle.py", ".github/workflows/ci.yml"]
     verification: "python scripts/build_demo_bundle.py --demo-synthetic"
