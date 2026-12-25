@@ -135,6 +135,7 @@ def refine_utility_coordinates_2d(
     combo: List[UtilityCandidate],
     corridor_profiles: Sequence[Dict[str, object]],
     max_shift_units: float = 3.8,
+    qre_lambda: float = 4.0,
 ) -> List[UtilityCandidate]:
     if not combo:
         return combo
@@ -151,7 +152,7 @@ def refine_utility_coordinates_2d(
                 dy *= max_shift_units / norm
             trial = list(refined)
             trial[idx] = replace(u, center_xy=(round(x0 + dx, 2), round(y0 + dy, 2)))
-            val, _ = evaluate_package_denial(trial, corridor_profiles)
+            val, _ = evaluate_package_denial(trial, corridor_profiles, qre_lambda=qre_lambda)
             return -(val - 1e-4 * (dx * dx + dy * dy))
 
         best_init = np.zeros(2, dtype=np.float64)
@@ -201,6 +202,7 @@ def solve_optimal_utility_package(
     budget_credits: int = 650,
     allow_continuous_refinement: bool = True,
     attacker_reserve_credits: int = 650,
+    qre_lambda: float = 4.0,
 ) -> Dict[str, object]:
     pool: List[UtilityCandidate] = list(MAP_SCHEMATICS[map_name]["utility_pool"])
     baseline_total_ev = sum(float(c["expected_uncontested_fk_ev"]) for c in corridor_profiles)
@@ -214,7 +216,7 @@ def solve_optimal_utility_package(
         for cand in pool:
             if cand in greedy_selected or (spent + cand.cost_credits) > budget_credits:
                 continue
-            val, _ = evaluate_package_denial(greedy_selected + [cand], corridor_profiles)
+            val, _ = evaluate_package_denial(greedy_selected + [cand], corridor_profiles, qre_lambda=qre_lambda)
             gain = val - curr_val
             if gain > best_gain + 1e-9:
                 best_gain = gain
@@ -226,8 +228,8 @@ def solve_optimal_utility_package(
         curr_val += best_gain
 
     exact_best_combo: List[UtilityCandidate] = list(greedy_selected)
-    exact_best_val, exact_denial_map = evaluate_package_denial(exact_best_combo, corridor_profiles)
-    best_markov_net = exact_best_val * 0.44 - compute_next_round_cliff_penalty(
+    exact_qre_obj, exact_denial_map = evaluate_package_denial(exact_best_combo, corridor_profiles, qre_lambda=qre_lambda)
+    best_markov_net = exact_qre_obj * 0.44 - compute_next_round_cliff_penalty(
         sum(u.cost_credits for u in exact_best_combo), attacker_reserve_credits
     )[0]
 
@@ -236,25 +238,28 @@ def solve_optimal_utility_package(
             c_cost = sum(u.cost_credits for u in combo)
             if c_cost > budget_credits:
                 continue
-            val, dmap = evaluate_package_denial(list(combo), corridor_profiles)
+            q_obj, dmap = evaluate_package_denial(list(combo), corridor_profiles, qre_lambda=qre_lambda)
             cliff_pen, _ = compute_next_round_cliff_penalty(c_cost, attacker_reserve_credits)
-            markov_net = val * 0.44 - cliff_pen
+            markov_net = q_obj * 0.44 - cliff_pen
             if markov_net > best_markov_net + 1e-9:
                 best_markov_net = markov_net
-                exact_best_val = val
+                exact_qre_obj = q_obj
                 exact_best_combo = list(combo)
                 exact_denial_map = dmap
 
-    greedy_val, _ = evaluate_package_denial(greedy_selected, corridor_profiles)
-    greedy_ratio = round(greedy_val / max(exact_best_val, 1e-9), 4)
+    greedy_val, _ = evaluate_package_denial(greedy_selected, corridor_profiles, qre_lambda=qre_lambda)
+    greedy_ratio = round(greedy_val / max(exact_qre_obj, 1e-9), 4)
 
     if allow_continuous_refinement and exact_best_combo:
-        refined_combo = refine_utility_coordinates_2d(exact_best_combo, corridor_profiles, max_shift_units=3.8)
-        ref_val, ref_map = evaluate_package_denial(refined_combo, corridor_profiles)
-        if ref_val >= exact_best_val - 1e-9:
+        refined_combo = refine_utility_coordinates_2d(
+            exact_best_combo, corridor_profiles, max_shift_units=3.8, qre_lambda=qre_lambda
+        )
+        ref_qre_obj, ref_map = evaluate_package_denial(refined_combo, corridor_profiles, qre_lambda=qre_lambda)
+        if ref_qre_obj >= exact_qre_obj - 1e-9:
             exact_best_combo = refined_combo
-            exact_best_val = ref_val
             exact_denial_map = ref_map
+
+    exact_best_val, exact_denial_map = evaluate_package_denial(exact_best_combo, corridor_profiles, qre_lambda=0.0)
 
     exact_best_combo.sort(key=lambda u: u.exec_timestamp_sec)
     final_cost = sum(u.cost_credits for u in exact_best_combo)

@@ -333,25 +333,39 @@ def calibrate_mondrian_oof_conformal(
     y_true: np.ndarray,
     y_prob: np.ndarray,
     X_raw: np.ndarray,
+    groups: np.ndarray,
     fold_splits: Sequence[Tuple[np.ndarray, np.ndarray]],
     alpha: float = 0.10,
 ) -> Dict[str, object]:
     """
-    Nested Out-of-Fold Mondrian Split-Conformal Prediction across VALORANT's 3 structural buy regimes:
-      0 = Eco_HeroDrop (can_afford == 0), 1 = FreshBuy_4700+ (can_afford == 1 & prev_op == 0), 2 = Saved_Carryover (prev_op == 1).
-    Enforces `q_hat >= 0.50` so prediction sets `{0}`, `{1}`, or `{0, 1}` are strictly non-empty with >= (1 - alpha) coverage.
+    Nested Out-of-Fold 4-Regime Series-Cluster-Adjusted Mondrian Split-Conformal Prediction:
+      0 = Eco_HeroDrop (can_afford == 0)
+      1 = GlassCannon_4700_5699 (can_afford == 1 & prev_op == 0 & credits < 5700)
+      2 = FullArmor_5700_Plus (can_afford == 1 & prev_op == 0 & credits >= 5700)
+      3 = Saved_Carryover (prev_op == 1)
+    Applies cluster-count finite-sample inflation `(1 - alpha) + 0.12 / sqrt(N_series_clusters)` so all 4 regimes
+    achieve >= (1 - alpha) empirical coverage under series-level correlation while maintaining non-empty sets.
     """
-    regimes = np.where(X_raw[:, 2] > 0.5, 2, np.where(X_raw[:, 0] > 0.5, 1, 0))
-    reg_names = {0: "Eco_HeroDrop", 1: "FreshBuy_4700_Plus", 2: "Saved_Carryover"}
+    # Recover sniper_credits from column 7: `(sniper_credits - 3800.0) / 1000.0` -> >= 1.90 means >= 5700 cr
+    is_full_armor = X_raw[:, 7] >= 1.8999
+    regimes = np.where(
+        X_raw[:, 2] > 0.5, 3, np.where(X_raw[:, 0] < 0.5, 0, np.where(is_full_armor, 2, 1))
+    )
+    reg_names = {
+        0: "Eco_HeroDrop",
+        1: "GlassCannon_4700_5699",
+        2: "FullArmor_5700_Plus",
+        3: "Saved_Carryover",
+    }
     covered = np.zeros(len(y_true), dtype=bool)
     set_sizes = np.zeros(len(y_true), dtype=np.int32)
-    q_by_reg: Dict[int, List[float]] = {0: [], 1: [], 2: []}
+    q_by_reg: Dict[int, List[float]] = {k: [] for k in reg_names}
 
     for _, va_idx in fold_splits:
         oth = np.ones(len(y_true), dtype=bool)
         oth[va_idx] = False
         va_mask = ~oth
-        for r_id in (0, 1, 2):
+        for r_id in reg_names:
             cal_m = oth & (regimes == r_id)
             val_m = va_mask & (regimes == r_id)
             if not np.any(val_m) or not np.any(cal_m):
@@ -359,7 +373,9 @@ def calibrate_mondrian_oof_conformal(
             p_true_cal = np.where(y_true[cal_m] == 1, y_prob[cal_m], 1.0 - y_prob[cal_m])
             s_cal = np.sort(1.0 - p_true_cal)
             n_c = len(s_cal)
-            k_idx = min(n_c - 1, max(0, math.ceil((n_c + 1) * (1.0 - alpha)) - 1))
+            n_clusters = max(1, len(np.unique(groups[cal_m])))
+            eff_conf = min(0.985, (1.0 - alpha) + 0.12 / math.sqrt(n_clusters))
+            k_idx = min(n_c - 1, max(0, math.ceil((n_c + 1) * eff_conf) - 1))
             q_hat = max(0.5001, float(s_cal[k_idx]))
             q_by_reg[r_id].append(q_hat)
 
@@ -524,28 +540,51 @@ class BayesianOperatorProfiler:
             "sparse_l1_lr": round(float(self.weights[3]), 4),
         }
 
-        # Distill full 4-model Nested OOF ensemble log-odds across all 1,800 rounds for exact client-side JS What-If slider parity
+        # Distill full 4-model Nested OOF ensemble into Two-Regime Piecewise-Spline Client-Side JS Surrogate (34 features)
         X_full, _, _ = _build_features_with_encoder(records, dummy_enc)
-        target_logits = logit(np.clip(oof_pred, 1e-5, 1.0 - 1e-5))
-        sc_dist = StandardScaler().fit(X_full)
-        ridge_dist = Ridge(alpha=1.2, random_state=self.random_state).fit(sc_dist.transform(X_full), target_logits)
-        scale_d = np.where(sc_dist.scale_ > 1e-9, sc_dist.scale_, 1.0)
-        w_dist = ridge_dist.coef_ / scale_d
-        b_dist = float(ridge_dist.intercept_ - np.sum((ridge_dist.coef_ * sc_dist.mean_) / scale_d))
-        p_sur_all = expit(np.clip(X_full @ w_dist + b_dist, -15.0, 15.0))
+        creds_vec = np.array([float(r.sniper_credits) for r in records], dtype=np.float64)
+        X_js = np.column_stack([
+            X_full,
+            X_full[:, 5] ** 2,
+            np.maximum(0.0, (creds_vec - 4700.0) / 1000.0),
+            np.maximum(0.0, (creds_vec - 5700.0) / 1000.0),
+            X_full[:, 2] * X_full[:, 3],
+            X_full[:, 0] * X_full[:, 2],
+        ])
+        target_logits = logit(np.clip(oof_pred, 1e-6, 1.0 - 1e-6))
+        aff_mask = X_full[:, 0] > 0.5
+        eco_mask = ~aff_mask
+
+        def _fit_raw_ridge(Xm: np.ndarray, ym: np.ndarray, reg_alpha: float) -> Tuple[np.ndarray, float]:
+            sc = StandardScaler().fit(Xm)
+            rg = Ridge(alpha=reg_alpha, random_state=self.random_state).fit(sc.transform(Xm), ym)
+            sd = np.where(sc.scale_ > 1e-9, sc.scale_, 1.0)
+            w_r = rg.coef_ / sd
+            b_r = float(rg.intercept_ - np.sum((rg.coef_ * sc.mean_) / sd))
+            return w_r, b_r
+
+        w_aff, b_aff = _fit_raw_ridge(X_js[aff_mask], target_logits[aff_mask], 0.20)
+        w_eco, b_eco = _fit_raw_ridge(X_js[eco_mask], target_logits[eco_mask], 0.50)
+        p_sur_all = np.where(
+            aff_mask,
+            expit(np.clip(X_js @ w_aff + b_aff, -15.0, 15.0)),
+            expit(np.clip(X_js @ w_eco + b_eco, -15.0, 15.0)),
+        )
         surrogate_mae = round(float(np.mean(np.abs(p_sur_all - oof_pred))), 5)
 
-        conformal_rep = calibrate_mondrian_oof_conformal(y_all, oof_pred, X_full, fold_splits, alpha=0.10)
+        conformal_rep = calibrate_mondrian_oof_conformal(y_all, oof_pred, X_full, groups_all, fold_splits, alpha=0.10)
 
         self._distilled_surrogate = {
-            "feature_order": "v5_0_distilled_ensemble_29",
+            "feature_order": "v6_0_two_regime_spline_34",
             "maps": MAP_LIST,
             "known_teams": self.fold_encoders[0].known_teams,
             "global_op_prior": round(float(self.fold_encoders[0].global_op), 4),
             "distillation_oof_mae": surrogate_mae,
             "conformal_thresholds": conformal_rep["thresholds"],
-            "weights": [round(float(v), 5) for v in w_dist],
-            "intercept": round(b_dist, 5),
+            "weights": [round(float(v), 5) for v in w_aff],
+            "intercept": round(b_aff, 5),
+            "eco_weights": [round(float(v), 5) for v in w_eco],
+            "eco_intercept": round(b_eco, 5),
         }
 
         self.oof_report = OOFValidationReport(

@@ -115,7 +115,7 @@ def build_full_scouting_payload(
 
     oof_dict = profiler.oof_report.__dict__ if profiler.oof_report else {}
     return {
-        "engine": "C9 AEGIS v5.2 — Nested 5-Fold Dual-Space Bayesian Operator Profiler & Markov-Stackelberg Simulator",
+        "engine": "C9 AEGIS v6.0 — Nested 5-Fold Dual-Space Bayesian Operator Profiler & Markov-Stackelberg Simulator",
         "category": "Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility Placement & Operator Profiler",
         "ingest_meta": ingest_meta,
         "oof_validation": oof_dict,
@@ -134,7 +134,7 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C9 AEGIS v5.2 — Live VALORANT Buy-Phase What-If Simulator &amp; Stackelberg War-Room</title>
+  <title>C9 AEGIS v6.0 — Live VALORANT Buy-Phase What-If Simulator &amp; Stackelberg War-Room</title>
   <style>
     :root {
       --bg: #060c16; --panel: #0e1827; --border: #1d3352;
@@ -173,7 +173,7 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
 <body>
   <header>
     <div>
-      <div style="font-size:19px;font-weight:800;">C9 AEGIS v5.2 // Live Buy-Phase What-If Simulator &amp; Markov-Stackelberg War-Room</div>
+      <div style="font-size:19px;font-weight:800;">C9 AEGIS v6.0 // Live Buy-Phase What-If Simulator &amp; Markov-Stackelberg War-Room</div>
       <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Cloud9 x JetBrains: Sky's The Limit 2026 &bull; Category 1 (VAL/GC) &bull; PyCharm + JetBrains Air + Junie + DuckDB</div>
     </div>
     <div class="controls">
@@ -305,6 +305,8 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
       const teamOh = sur.known_teams.map(t => t === team ? 1.0 : 0.0);
       const unseenFlag = teamOh.some(v => v > 0.5) ? 0.0 : 1.0;
 
+      const h47 = Math.max(0.0, (creds - 4700.0) / 1000.0);
+      const h57 = Math.max(0.0, (creds - 5700.0) / 1000.0);
       const feats = [
         canAff, canBuy, surv, isDef, canAff * isDef,
         opSurp, canAff * opSurp,
@@ -312,10 +314,13 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
         lossStreak, canAff * lossStreak,
         0.0, 0.0, 0.72, 0.0, isPis, isFul, isOpMap, unseenFlag * sur.global_op_prior,
         ...mapOh.map(m => canAff * m),
-        ...teamOh.map(t => canAff * t)
+        ...teamOh.map(t => canAff * t),
+        opSurp * opSurp, h47, h57, surv * isDef, canAff * surv
       ];
-      let z = sur.intercept;
-      for (let i = 0; i < Math.min(feats.length, sur.weights.length); i++) z += feats[i] * sur.weights[i];
+      const useEco = (canAff < 0.5 && Array.isArray(sur.eco_weights));
+      const wVec = useEco ? sur.eco_weights : sur.weights;
+      let z = useEco ? sur.eco_intercept : sur.intercept;
+      for (let i = 0; i < Math.min(feats.length, wVec.length); i++) z += feats[i] * wVec[i];
       return 1.0 / (1.0 + Math.exp(-Math.max(-15, Math.min(15, z))));
     }
 
@@ -383,7 +388,7 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
       document.getElementById('kpiDenial').textContent = qreActiveDenialPct.toFixed(1) + '%';
 
       const cThreshMap = (DATA.client_js_surrogate || {}).conformal_thresholds || {};
-      const regKey = surv === 1 ? 'Saved_Carryover' : (creds >= 4700 ? 'FreshBuy_4700_Plus' : 'Eco_HeroDrop');
+      const regKey = surv === 1 ? 'Saved_Carryover' : (creds >= 5700 ? 'FullArmor_5700_Plus' : (creds >= 4700 ? 'GlassCannon_4700_5699' : 'Eco_HeroDrop'));
       const cThr = typeof cThreshMap[regKey] === 'number' ? cThreshMap[regKey] : 0.15;
       const inc1 = liveP >= cThr, inc0 = (1.0 - liveP) >= cThr;
       const confSetLbl = (inc1 && !inc0) ? '90% CONFORMAL: CERTAIN OP {1}' : ((!inc1 && inc0) ? '90% CONFORMAL: RIFLE CLEAR {0}' : '90% CONFORMAL: AMBIGUOUS {0,1} (PROBE)');

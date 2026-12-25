@@ -1,5 +1,5 @@
 {
-  "engine": "C9 AEGIS v5.2 — Nested 5-Fold Dual-Space Bayesian Operator Profiler & Markov-Stackelberg Simulator",
+  "engine": "C9 AEGIS v6.0 — Nested 5-Fold Dual-Space Bayesian Operator Profiler & Markov-Stackelberg Simulator",
   "category": "Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility Placement & Operator Profiler",
   "ingest_meta": {
     "mode": "DETERMINISTIC_SYNTHETIC_VCT_GC",
@@ -95,11 +95,12 @@
     ],
     "mondrian_conformal": {
       "target_confidence": 0.9,
-      "overall_empirical_coverage": 0.9628,
-      "overall_singleton_rate": 0.9289,
+      "overall_empirical_coverage": 0.9711,
+      "overall_singleton_rate": 0.9094,
       "thresholds": {
         "Eco_HeroDrop": 0.4999,
-        "FreshBuy_4700_Plus": 0.2923,
+        "GlassCannon_4700_5699": 0.259,
+        "FullArmor_5700_Plus": 0.2337,
         "Saved_Carryover": 0.4999
       },
       "regimes": {
@@ -109,11 +110,17 @@
           "singleton_certainty_rate": 1.0,
           "inclusion_prob_threshold": 0.4999
         },
-        "FreshBuy_4700_Plus": {
-          "rounds": 593,
-          "empirical_coverage": 0.8954,
-          "singleton_certainty_rate": 0.7841,
-          "inclusion_prob_threshold": 0.2923
+        "GlassCannon_4700_5699": {
+          "rounds": 215,
+          "empirical_coverage": 0.9163,
+          "singleton_certainty_rate": 0.4837,
+          "inclusion_prob_threshold": 0.259
+        },
+        "FullArmor_5700_Plus": {
+          "rounds": 378,
+          "empirical_coverage": 0.9233,
+          "singleton_certainty_rate": 0.8624,
+          "inclusion_prob_threshold": 0.2337
         },
         "Saved_Carryover": {
           "rounds": 561,
@@ -125,7 +132,7 @@
     }
   },
   "client_js_surrogate": {
-    "feature_order": "v5_0_distilled_ensemble_29",
+    "feature_order": "v6_0_two_regime_spline_34",
     "maps": [
       "Ascent",
       "Haven",
@@ -140,44 +147,87 @@
       "Sentinel Anchor Guild"
     ],
     "global_op_prior": 0.5861,
-    "distillation_oof_mae": 0.0087,
+    "distillation_oof_mae": 0.00854,
     "conformal_thresholds": {
       "Eco_HeroDrop": 0.4999,
-      "FreshBuy_4700_Plus": 0.2923,
+      "GlassCannon_4700_5699": 0.259,
+      "FullArmor_5700_Plus": 0.2337,
       "Saved_Carryover": 0.4999
     },
     "weights": [
-      1.64447,
-      1.64447,
-      1.93572,
-      0.06295,
-      1.37294,
-      0.19328,
-      0.33481,
-      0.03923,
-      -0.02028,
-      0.0395,
-      -0.00486,
-      -0.01077,
-      0.02689,
-      0.03386,
-      -0.31136,
-      0.03679,
-      -0.0114,
-      -0.08959,
-      0.33901,
       0.0,
-      0.85792,
-      0.65746,
-      0.38951,
-      0.81134,
-      0.64235,
-      0.93828,
-      0.608,
-      0.58592,
-      0.68356
+      0.0,
+      1.00755,
+      0.75337,
+      0.75337,
+      0.1345,
+      0.1345,
+      0.1345,
+      0.0043,
+      0.0043,
+      -0.00732,
+      -0.00732,
+      0.03035,
+      0.03035,
+      -0.23932,
+      0.03054,
+      0.0,
+      0.00723,
+      0.20052,
+      0.0,
+      0.2358,
+      0.03199,
+      -0.36952,
+      0.04846,
+      0.02059,
+      0.21637,
+      -0.09644,
+      -0.11933,
+      0.00293,
+      -0.00442,
+      0.1345,
+      0.06869,
+      -0.14085,
+      1.00755
     ],
-    "intercept": -4.65623
+    "intercept": 0.01124,
+    "eco_weights": [
+      0.0,
+      0.0,
+      0.0,
+      0.0612,
+      0.0,
+      0.0809,
+      0.0,
+      0.03837,
+      -0.01001,
+      0.0,
+      -0.00397,
+      0.0,
+      0.02691,
+      0.0,
+      -0.32667,
+      0.0481,
+      0.00075,
+      -0.09773,
+      0.33572,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.07706,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "eco_intercept": -4.63135
   },
   "sql_warehouse": {
     "sql_engine": "DuckDB v2.0.1 (:memory:)",
@@ -606,7 +656,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.1011,
-                "greedy_vs_exact_ratio": 1.0296,
+                "greedy_vs_exact_ratio": 1.0285,
                 "per_corridor_denial": {
                   "ASC_A_RAFTERS": 0.9398,
                   "ASC_MID_ARCH": 0.9089,
@@ -857,14 +907,14 @@
                 "ASC_MID_ARCH"
               ],
               "bypassed_sniper_share_pct": 22.5,
-              "active_split_denial_pct": 94.97,
-              "effective_map_neutralization_pct": 96.81,
+              "active_split_denial_pct": 94.98,
+              "effective_map_neutralization_pct": 96.84,
               "signature_recon_probe": "T+3s A Main Back-Wall Recon Bolt (Sova / Fade, 0cr)",
               "recon_spot_probability": 0.2603,
               "recon_evoi_winprob_lift": 0.0198,
               "markov_cliff_penalty": 0.015,
               "projected_next_round_loss_bank": 3550,
-              "total_expected_winprob_lift": 0.1733,
+              "total_expected_winprob_lift": 0.1734,
               "branch_if_recon_hit": "Cancel A-Main dry swing; double-swing Tree Door behind Catwalk smoke & isolate Heaven Op.",
               "branch_if_recon_clear": "Fast 5-man A-Site crunch saving Molly for Gen/Dice post-plant.",
               "package": {
@@ -872,15 +922,15 @@
                 "budget_credits": 650,
                 "total_cost_credits": 450,
                 "baseline_uncontested_fk_ev": 0.2498,
-                "suppressed_fk_ev": 0.2372,
-                "residual_fk_ev": 0.0126,
+                "suppressed_fk_ev": 0.2373,
+                "residual_fk_ev": 0.0125,
                 "qre_adaptive_residual_fk_ev": 0.0128,
-                "sightline_denial_pct": 94.97,
+                "sightline_denial_pct": 94.98,
                 "qre_robust_denial_pct": 94.88,
                 "qre_corridor_shift": {
                   "ASC_A_RAFTERS": 0.3627,
-                  "ASC_MID_ARCH": 0.3706,
-                  "ASC_A_TREE": 0.2667
+                  "ASC_MID_ARCH": 0.3708,
+                  "ASC_A_TREE": 0.2664
                 },
                 "expected_round_winprob_lift": 0.1044,
                 "markov_next_round_cliff_penalty": 0.015,
@@ -889,8 +939,8 @@
                 "greedy_vs_exact_ratio": 1.0,
                 "per_corridor_denial": {
                   "ASC_A_RAFTERS": 0.9398,
-                  "ASC_MID_ARCH": 0.9785,
-                  "ASC_A_TREE": 0.9331
+                  "ASC_MID_ARCH": 0.9781,
+                  "ASC_A_TREE": 0.9339
                 },
                 "execution_timeline": [
                   {
@@ -917,7 +967,7 @@
                     "util_type": "SMOKE",
                     "agent_archetype": "Omen / Astra",
                     "center_xy": [
-                      62.06,
+                      62.13,
                       52.56
                     ],
                     "effect_radius": 9.0,
@@ -1098,8 +1148,8 @@
           "qre_corridor_shift": {
             "ASC_B_LOGS": 0.2303,
             "ASC_A_RAFTERS": 0.2613,
-            "ASC_MID_ARCH": 0.2991,
-            "ASC_A_TREE": 0.2092
+            "ASC_MID_ARCH": 0.2998,
+            "ASC_A_TREE": 0.2085
           },
           "expected_round_winprob_lift": 0.1589,
           "markov_next_round_cliff_penalty": 0.0097,
@@ -1109,8 +1159,8 @@
           "per_corridor_denial": {
             "ASC_B_LOGS": 0.9376,
             "ASC_A_RAFTERS": 0.9398,
-            "ASC_MID_ARCH": 0.8676,
-            "ASC_A_TREE": 0.8753
+            "ASC_MID_ARCH": 0.8651,
+            "ASC_A_TREE": 0.8778
           },
           "execution_timeline": [
             {
@@ -1137,8 +1187,8 @@
               "util_type": "SMOKE",
               "agent_archetype": "Omen / Astra",
               "center_xy": [
-                59.37,
-                54.63
+                59.43,
+                54.65
               ],
               "effect_radius": 9.0,
               "cost_credits": 150
@@ -1240,27 +1290,27 @@
           "budget_credits": 350,
           "total_cost_credits": 300,
           "baseline_uncontested_fk_ev": 0.3956,
-          "suppressed_fk_ev": 0.2675,
-          "residual_fk_ev": 0.1281,
-          "qre_adaptive_residual_fk_ev": 0.2269,
-          "sightline_denial_pct": 67.62,
-          "qre_robust_denial_pct": 42.64,
+          "suppressed_fk_ev": 0.2672,
+          "residual_fk_ev": 0.1284,
+          "qre_adaptive_residual_fk_ev": 0.227,
+          "sightline_denial_pct": 67.54,
+          "qre_robust_denial_pct": 42.62,
           "qre_corridor_shift": {
-            "ASC_B_LOGS": 0.1309,
-            "ASC_A_RAFTERS": 0.5803,
-            "ASC_MID_ARCH": 0.1699,
-            "ASC_A_TREE": 0.1189
+            "ASC_B_LOGS": 0.1308,
+            "ASC_A_RAFTERS": 0.5799,
+            "ASC_MID_ARCH": 0.1702,
+            "ASC_A_TREE": 0.1191
           },
-          "expected_round_winprob_lift": 0.1177,
+          "expected_round_winprob_lift": 0.1176,
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
-          "two_round_markov_net_lift": 0.1177,
+          "two_round_markov_net_lift": 0.1176,
           "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
             "ASC_B_LOGS": 0.9376,
             "ASC_A_RAFTERS": 0.0,
-            "ASC_MID_ARCH": 0.8676,
-            "ASC_A_TREE": 0.8753
+            "ASC_MID_ARCH": 0.8653,
+            "ASC_A_TREE": 0.8734
           },
           "execution_timeline": [
             {
@@ -1287,8 +1337,8 @@
               "util_type": "SMOKE",
               "agent_archetype": "Omen / Astra",
               "center_xy": [
-                59.37,
-                54.63
+                59.38,
+                54.37
               ],
               "effect_radius": 9.0,
               "cost_credits": 150
@@ -1445,7 +1495,7 @@
               "markov_next_round_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
               "two_round_markov_net_lift": 0.0656,
-              "greedy_vs_exact_ratio": 1.0064,
+              "greedy_vs_exact_ratio": 1.0063,
               "per_corridor_denial": {
                 "HAV_A_TOWER": 0.9799,
                 "HAV_MID_WIN": 0.9391
@@ -1537,7 +1587,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0656,
-                "greedy_vs_exact_ratio": 1.0064,
+                "greedy_vs_exact_ratio": 1.0063,
                 "per_corridor_denial": {
                   "HAV_A_TOWER": 0.9799,
                   "HAV_MID_WIN": 0.9391
@@ -1725,7 +1775,7 @@
               "markov_next_round_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
               "two_round_markov_net_lift": 0.0532,
-              "greedy_vs_exact_ratio": 1.0064,
+              "greedy_vs_exact_ratio": 1.0063,
               "per_corridor_denial": {
                 "HAV_A_TOWER": 0.9799,
                 "HAV_MID_WIN": 0.9391
@@ -1817,7 +1867,7 @@
                 "markov_next_round_cliff_penalty": 0.0124,
                 "projected_next_round_loss_bank": 3650,
                 "two_round_markov_net_lift": 0.0532,
-                "greedy_vs_exact_ratio": 1.0064,
+                "greedy_vs_exact_ratio": 1.0063,
                 "per_corridor_denial": {
                   "HAV_A_TOWER": 0.9799,
                   "HAV_MID_WIN": 0.9391
@@ -1985,7 +2035,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.0656,
-          "greedy_vs_exact_ratio": 1.0064,
+          "greedy_vs_exact_ratio": 1.0063,
           "per_corridor_denial": {
             "HAV_A_TOWER": 0.9799,
             "HAV_MID_WIN": 0.9391
@@ -2056,7 +2106,7 @@
           "markov_next_round_cliff_penalty": 0.0124,
           "projected_next_round_loss_bank": 3650,
           "two_round_markov_net_lift": 0.0532,
-          "greedy_vs_exact_ratio": 1.0064,
+          "greedy_vs_exact_ratio": 1.0063,
           "per_corridor_denial": {
             "HAV_A_TOWER": 0.9799,
             "HAV_MID_WIN": 0.9391
@@ -2633,7 +2683,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0831,
-                "greedy_vs_exact_ratio": 1.0387,
+                "greedy_vs_exact_ratio": 1.039,
                 "per_corridor_denial": {
                   "LOT_C_MOUND": 0.9392,
                   "LOT_B_PILLAR": 0.9398
@@ -4336,7 +4386,7 @@
               "markov_next_round_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
               "two_round_markov_net_lift": 0.1174,
-              "greedy_vs_exact_ratio": 1.0048,
+              "greedy_vs_exact_ratio": 1.0045,
               "per_corridor_denial": {
                 "SUN_MID_TOP": 0.9389,
                 "SUN_B_MAIN": 0.9769
@@ -4428,7 +4478,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.1174,
-                "greedy_vs_exact_ratio": 1.0048,
+                "greedy_vs_exact_ratio": 1.0045,
                 "per_corridor_denial": {
                   "SUN_MID_TOP": 0.9389,
                   "SUN_B_MAIN": 0.9769
@@ -4519,7 +4569,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0701,
-                "greedy_vs_exact_ratio": 1.0441,
+                "greedy_vs_exact_ratio": 1.0443,
                 "per_corridor_denial": {
                   "SUN_MID_TOP": 0.9389,
                   "SUN_A_ELBOW": 0.9396
@@ -4598,7 +4648,7 @@
               "markov_next_round_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
               "two_round_markov_net_lift": 0.105,
-              "greedy_vs_exact_ratio": 1.0048,
+              "greedy_vs_exact_ratio": 1.0045,
               "per_corridor_denial": {
                 "SUN_MID_TOP": 0.9389,
                 "SUN_B_MAIN": 0.9769
@@ -4690,7 +4740,7 @@
                 "markov_next_round_cliff_penalty": 0.0124,
                 "projected_next_round_loss_bank": 3650,
                 "two_round_markov_net_lift": 0.105,
-                "greedy_vs_exact_ratio": 1.0048,
+                "greedy_vs_exact_ratio": 1.0045,
                 "per_corridor_denial": {
                   "SUN_MID_TOP": 0.9389,
                   "SUN_B_MAIN": 0.9769
@@ -4855,7 +4905,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.1174,
-          "greedy_vs_exact_ratio": 1.0048,
+          "greedy_vs_exact_ratio": 1.0045,
           "per_corridor_denial": {
             "SUN_MID_TOP": 0.9389,
             "SUN_B_MAIN": 0.9769
@@ -4926,7 +4976,7 @@
           "markov_next_round_cliff_penalty": 0.0124,
           "projected_next_round_loss_bank": 3650,
           "two_round_markov_net_lift": 0.105,
-          "greedy_vs_exact_ratio": 1.0048,
+          "greedy_vs_exact_ratio": 1.0045,
           "per_corridor_denial": {
             "SUN_MID_TOP": 0.9389,
             "SUN_B_MAIN": 0.9769
@@ -5360,21 +5410,6 @@
                   "step": 2,
                   "timestamp": "T+3s",
                   "exec_sec": 3,
-                  "util_id": "ASC_U4",
-                  "name": "B Market Door Deny Smoke",
-                  "util_type": "SMOKE",
-                  "agent_archetype": "Omen / Astra",
-                  "center_xy": [
-                    28.5,
-                    39.0
-                  ],
-                  "effect_radius": 8.5,
-                  "cost_credits": 150
-                },
-                {
-                  "step": 3,
-                  "timestamp": "T+3s",
-                  "exec_sec": 3,
                   "util_id": "ASC_U8",
                   "name": "Mid-Market High Recon Dart",
                   "util_type": "RECON",
@@ -5385,6 +5420,21 @@
                   ],
                   "effect_radius": 14.5,
                   "cost_credits": 0
+                },
+                {
+                  "step": 3,
+                  "timestamp": "T+3s",
+                  "exec_sec": 3,
+                  "util_id": "ASC_U4",
+                  "name": "B Market Door Deny Smoke",
+                  "util_type": "SMOKE",
+                  "agent_archetype": "Omen / Astra",
+                  "center_xy": [
+                    28.5,
+                    39.0
+                  ],
+                  "effect_radius": 8.5,
+                  "cost_credits": 150
                 }
               ]
             }
@@ -5452,21 +5502,6 @@
                     "step": 2,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
-                    "util_id": "ASC_U4",
-                    "name": "B Market Door Deny Smoke",
-                    "util_type": "SMOKE",
-                    "agent_archetype": "Omen / Astra",
-                    "center_xy": [
-                      28.5,
-                      39.0
-                    ],
-                    "effect_radius": 8.5,
-                    "cost_credits": 150
-                  },
-                  {
-                    "step": 3,
-                    "timestamp": "T+3s",
-                    "exec_sec": 3,
                     "util_id": "ASC_U8",
                     "name": "Mid-Market High Recon Dart",
                     "util_type": "RECON",
@@ -5477,6 +5512,21 @@
                     ],
                     "effect_radius": 14.5,
                     "cost_credits": 0
+                  },
+                  {
+                    "step": 3,
+                    "timestamp": "T+3s",
+                    "exec_sec": 3,
+                    "util_id": "ASC_U4",
+                    "name": "B Market Door Deny Smoke",
+                    "util_type": "SMOKE",
+                    "agent_archetype": "Omen / Astra",
+                    "center_xy": [
+                      28.5,
+                      39.0
+                    ],
+                    "effect_radius": 8.5,
+                    "cost_credits": 150
                   }
                 ]
               }
@@ -5520,7 +5570,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0845,
-                "greedy_vs_exact_ratio": 1.0072,
+                "greedy_vs_exact_ratio": 1.0071,
                 "per_corridor_denial": {
                   "ASC_MID_ARCH": 0.9931,
                   "ASC_A_RAFTERS": 0.6286,
@@ -5829,21 +5879,6 @@
                     "step": 2,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
-                    "util_id": "ASC_U4",
-                    "name": "B Market Door Deny Smoke",
-                    "util_type": "SMOKE",
-                    "agent_archetype": "Omen / Astra",
-                    "center_xy": [
-                      28.5,
-                      39.0
-                    ],
-                    "effect_radius": 8.5,
-                    "cost_credits": 150
-                  },
-                  {
-                    "step": 3,
-                    "timestamp": "T+3s",
-                    "exec_sec": 3,
                     "util_id": "ASC_U8",
                     "name": "Mid-Market High Recon Dart",
                     "util_type": "RECON",
@@ -5854,6 +5889,21 @@
                     ],
                     "effect_radius": 14.5,
                     "cost_credits": 0
+                  },
+                  {
+                    "step": 3,
+                    "timestamp": "T+3s",
+                    "exec_sec": 3,
+                    "util_id": "ASC_U4",
+                    "name": "B Market Door Deny Smoke",
+                    "util_type": "SMOKE",
+                    "agent_archetype": "Omen / Astra",
+                    "center_xy": [
+                      28.5,
+                      39.0
+                    ],
+                    "effect_radius": 8.5,
+                    "cost_credits": 150
                   }
                 ]
               }
@@ -5903,21 +5953,6 @@
               "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "ASC_U4",
-              "name": "B Market Door Deny Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Omen / Astra",
-              "center_xy": [
-                28.5,
-                39.0
-              ],
-              "effect_radius": 8.5,
-              "cost_credits": 150
-            },
-            {
-              "step": 3,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
               "util_id": "ASC_U8",
               "name": "Mid-Market High Recon Dart",
               "util_type": "RECON",
@@ -5928,6 +5963,21 @@
               ],
               "effect_radius": 14.5,
               "cost_credits": 0
+            },
+            {
+              "step": 3,
+              "timestamp": "T+3s",
+              "exec_sec": 3,
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
             }
           ]
         },
@@ -6024,7 +6074,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.1364,
-          "greedy_vs_exact_ratio": 1.0054,
+          "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
             "ASC_MID_ARCH": 0.9724,
             "ASC_B_LOGS": 0.97,
@@ -6051,21 +6101,6 @@
               "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "ASC_U4",
-              "name": "B Market Door Deny Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Omen / Astra",
-              "center_xy": [
-                28.5,
-                39.0
-              ],
-              "effect_radius": 8.5,
-              "cost_credits": 150
-            },
-            {
-              "step": 3,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
               "util_id": "ASC_U8",
               "name": "Mid-Market High Recon Dart",
               "util_type": "RECON",
@@ -6076,6 +6111,21 @@
               ],
               "effect_radius": 14.5,
               "cost_credits": 0
+            },
+            {
+              "step": 3,
+              "timestamp": "T+3s",
+              "exec_sec": 3,
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
             }
           ]
         },
@@ -6099,7 +6149,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.1364,
-          "greedy_vs_exact_ratio": 1.0054,
+          "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
             "ASC_MID_ARCH": 0.9724,
             "ASC_B_LOGS": 0.97,
@@ -6126,21 +6176,6 @@
               "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "ASC_U4",
-              "name": "B Market Door Deny Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Omen / Astra",
-              "center_xy": [
-                28.5,
-                39.0
-              ],
-              "effect_radius": 8.5,
-              "cost_credits": 150
-            },
-            {
-              "step": 3,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
               "util_id": "ASC_U8",
               "name": "Mid-Market High Recon Dart",
               "util_type": "RECON",
@@ -6151,6 +6186,21 @@
               ],
               "effect_radius": 14.5,
               "cost_credits": 0
+            },
+            {
+              "step": 3,
+              "timestamp": "T+3s",
+              "exec_sec": 3,
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
             }
           ]
         },
@@ -6174,7 +6224,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.132,
-          "greedy_vs_exact_ratio": 1.0,
+          "greedy_vs_exact_ratio": 0.7112,
           "per_corridor_denial": {
             "ASC_MID_ARCH": 0.9399,
             "ASC_B_LOGS": 0.9397,
@@ -6228,7 +6278,7 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 VCT | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 37.8% off-site Op mass; Active Split Denial 97.1%; Map-Wide Neutralization 97.2%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s B Market Door Deny Smoke (Omen / Astra) | T+3s Mid-Market High Recon Dart (Sova). Modeled Net Round Lift: +16.29% (incl. +2.32% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 VCT | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 37.8% off-site Op mass; Active Split Denial 97.1%; Map-Wide Neutralization 97.2%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s Mid-Market High Recon Dart (Sova) | T+3s B Market Door Deny Smoke (Omen / Astra). Modeled Net Round Lift: +16.29% (incl. +2.32% T+3s Recon EVOI)."
       },
       "Haven": {
         "profile": {
@@ -6364,7 +6414,7 @@
               "markov_next_round_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
               "two_round_markov_net_lift": 0.1059,
-              "greedy_vs_exact_ratio": 1.0053,
+              "greedy_vs_exact_ratio": 1.0051,
               "per_corridor_denial": {
                 "HAV_MID_WIN": 0.9398,
                 "HAV_A_TOWER": 0.9797
@@ -6456,7 +6506,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.1059,
-                "greedy_vs_exact_ratio": 1.0053,
+                "greedy_vs_exact_ratio": 1.0051,
                 "per_corridor_denial": {
                   "HAV_MID_WIN": 0.9398,
                   "HAV_A_TOWER": 0.9797
@@ -6575,13 +6625,13 @@
                     "step": 2,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
-                    "util_id": "HAV_U1",
-                    "name": "C Site Front Cross Smoke",
+                    "util_id": "HAV_U6",
+                    "name": "Garage Window Cutoff Smoke",
                     "util_type": "SMOKE",
                     "agent_archetype": "Omen / Astra",
                     "center_xy": [
-                      15.5,
-                      38.0
+                      34.0,
+                      48.0
                     ],
                     "effect_radius": 8.6,
                     "cost_credits": 150
@@ -6590,13 +6640,13 @@
                     "step": 3,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
-                    "util_id": "HAV_U6",
-                    "name": "Garage Window Cutoff Smoke",
+                    "util_id": "HAV_U1",
+                    "name": "C Site Front Cross Smoke",
                     "util_type": "SMOKE",
                     "agent_archetype": "Omen / Astra",
                     "center_xy": [
-                      34.0,
-                      48.0
+                      15.5,
+                      38.0
                     ],
                     "effect_radius": 8.6,
                     "cost_credits": 150
@@ -6644,7 +6694,7 @@
               "markov_next_round_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
               "two_round_markov_net_lift": 0.0936,
-              "greedy_vs_exact_ratio": 1.0053,
+              "greedy_vs_exact_ratio": 1.0051,
               "per_corridor_denial": {
                 "HAV_MID_WIN": 0.9398,
                 "HAV_A_TOWER": 0.9797
@@ -6736,7 +6786,7 @@
                 "markov_next_round_cliff_penalty": 0.0124,
                 "projected_next_round_loss_bank": 3650,
                 "two_round_markov_net_lift": 0.0936,
-                "greedy_vs_exact_ratio": 1.0053,
+                "greedy_vs_exact_ratio": 1.0051,
                 "per_corridor_denial": {
                   "HAV_MID_WIN": 0.9398,
                   "HAV_A_TOWER": 0.9797
@@ -6855,13 +6905,13 @@
                     "step": 2,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
-                    "util_id": "HAV_U1",
-                    "name": "C Site Front Cross Smoke",
+                    "util_id": "HAV_U6",
+                    "name": "Garage Window Cutoff Smoke",
                     "util_type": "SMOKE",
                     "agent_archetype": "Omen / Astra",
                     "center_xy": [
-                      15.5,
-                      38.0
+                      34.0,
+                      48.0
                     ],
                     "effect_radius": 8.6,
                     "cost_credits": 150
@@ -6870,13 +6920,13 @@
                     "step": 3,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
-                    "util_id": "HAV_U6",
-                    "name": "Garage Window Cutoff Smoke",
+                    "util_id": "HAV_U1",
+                    "name": "C Site Front Cross Smoke",
                     "util_type": "SMOKE",
                     "agent_archetype": "Omen / Astra",
                     "center_xy": [
-                      34.0,
-                      48.0
+                      15.5,
+                      38.0
                     ],
                     "effect_radius": 8.6,
                     "cost_credits": 150
@@ -6904,7 +6954,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.1059,
-          "greedy_vs_exact_ratio": 1.0053,
+          "greedy_vs_exact_ratio": 1.0051,
           "per_corridor_denial": {
             "HAV_MID_WIN": 0.9398,
             "HAV_A_TOWER": 0.9797
@@ -6975,7 +7025,7 @@
           "markov_next_round_cliff_penalty": 0.0124,
           "projected_next_round_loss_bank": 3650,
           "two_round_markov_net_lift": 0.0936,
-          "greedy_vs_exact_ratio": 1.0053,
+          "greedy_vs_exact_ratio": 1.0051,
           "per_corridor_denial": {
             "HAV_MID_WIN": 0.9398,
             "HAV_A_TOWER": 0.9797
@@ -7031,29 +7081,29 @@
         "optimal_full_buy_package": {
           "map_name": "Haven",
           "budget_credits": 650,
-          "total_cost_credits": 450,
+          "total_cost_credits": 300,
           "baseline_uncontested_fk_ev": 0.5045,
-          "suppressed_fk_ev": 0.3748,
-          "residual_fk_ev": 0.1297,
-          "qre_adaptive_residual_fk_ev": 0.3872,
-          "sightline_denial_pct": 74.3,
-          "qre_robust_denial_pct": 23.25,
+          "suppressed_fk_ev": 0.3055,
+          "residual_fk_ev": 0.199,
+          "qre_adaptive_residual_fk_ev": 0.331,
+          "sightline_denial_pct": 60.55,
+          "qre_robust_denial_pct": 34.39,
           "qre_corridor_shift": {
-            "HAV_C_LONG": 0.1366,
-            "HAV_MID_WIN": 0.1224,
-            "HAV_A_TOWER": 0.0782,
-            "HAV_GARAGE": 0.6628
+            "HAV_C_LONG": 0.673,
+            "HAV_MID_WIN": 0.1146,
+            "HAV_A_TOWER": 0.1388,
+            "HAV_GARAGE": 0.0736
           },
-          "expected_round_winprob_lift": 0.1649,
-          "markov_next_round_cliff_penalty": 0.0097,
-          "projected_next_round_loss_bank": 3750,
-          "two_round_markov_net_lift": 0.1552,
-          "greedy_vs_exact_ratio": 1.0,
+          "expected_round_winprob_lift": 0.1344,
+          "markov_next_round_cliff_penalty": 0.0,
+          "projected_next_round_loss_bank": 3900,
+          "two_round_markov_net_lift": 0.1344,
+          "greedy_vs_exact_ratio": 1.0682,
           "per_corridor_denial": {
-            "HAV_C_LONG": 0.9381,
+            "HAV_C_LONG": 0.0,
             "HAV_MID_WIN": 0.9398,
-            "HAV_A_TOWER": 0.9399,
-            "HAV_GARAGE": 0.0
+            "HAV_A_TOWER": 0.6629,
+            "HAV_GARAGE": 0.9361
           },
           "execution_timeline": [
             {
@@ -7075,60 +7125,60 @@
               "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "HAV_U1",
-              "name": "C Site Front Cross Smoke",
+              "util_id": "HAV_U6",
+              "name": "Garage Window Cutoff Smoke",
               "util_type": "SMOKE",
               "agent_archetype": "Omen / Astra",
               "center_xy": [
-                15.5,
-                38.0
+                34.0,
+                48.0
               ],
               "effect_radius": 8.6,
               "cost_credits": 150
             },
             {
               "step": 3,
-              "timestamp": "T+4s",
-              "exec_sec": 4,
-              "util_id": "HAV_U2",
-              "name": "A Tower Sightline Block Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Omen / Clove",
+              "timestamp": "T+3s",
+              "exec_sec": 3,
+              "util_id": "HAV_U7",
+              "name": "A Back-Tower Recon Bolt",
+              "util_type": "RECON",
+              "agent_archetype": "Sova",
               "center_xy": [
                 84.5,
-                30.0
+                20.0
               ],
-              "effect_radius": 8.6,
-              "cost_credits": 150
+              "effect_radius": 14.0,
+              "cost_credits": 0
             }
           ]
         },
         "v1_discrete_global_package": {
           "map_name": "Haven",
           "budget_credits": 650,
-          "total_cost_credits": 450,
+          "total_cost_credits": 300,
           "baseline_uncontested_fk_ev": 0.5045,
-          "suppressed_fk_ev": 0.3748,
-          "residual_fk_ev": 0.1297,
-          "qre_adaptive_residual_fk_ev": 0.3872,
-          "sightline_denial_pct": 74.3,
-          "qre_robust_denial_pct": 23.25,
+          "suppressed_fk_ev": 0.3055,
+          "residual_fk_ev": 0.199,
+          "qre_adaptive_residual_fk_ev": 0.331,
+          "sightline_denial_pct": 60.55,
+          "qre_robust_denial_pct": 34.39,
           "qre_corridor_shift": {
-            "HAV_C_LONG": 0.1366,
-            "HAV_MID_WIN": 0.1224,
-            "HAV_A_TOWER": 0.0782,
-            "HAV_GARAGE": 0.6628
+            "HAV_C_LONG": 0.673,
+            "HAV_MID_WIN": 0.1146,
+            "HAV_A_TOWER": 0.1388,
+            "HAV_GARAGE": 0.0736
           },
-          "expected_round_winprob_lift": 0.1649,
-          "markov_next_round_cliff_penalty": 0.0097,
-          "projected_next_round_loss_bank": 3750,
-          "two_round_markov_net_lift": 0.1552,
-          "greedy_vs_exact_ratio": 1.0,
+          "expected_round_winprob_lift": 0.1344,
+          "markov_next_round_cliff_penalty": 0.0,
+          "projected_next_round_loss_bank": 3900,
+          "two_round_markov_net_lift": 0.1344,
+          "greedy_vs_exact_ratio": 1.0682,
           "per_corridor_denial": {
-            "HAV_C_LONG": 0.9381,
+            "HAV_C_LONG": 0.0,
             "HAV_MID_WIN": 0.9398,
-            "HAV_A_TOWER": 0.9399,
-            "HAV_GARAGE": 0.0
+            "HAV_A_TOWER": 0.6629,
+            "HAV_GARAGE": 0.9361
           },
           "execution_timeline": [
             {
@@ -7150,31 +7200,31 @@
               "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "HAV_U1",
-              "name": "C Site Front Cross Smoke",
+              "util_id": "HAV_U6",
+              "name": "Garage Window Cutoff Smoke",
               "util_type": "SMOKE",
               "agent_archetype": "Omen / Astra",
               "center_xy": [
-                15.5,
-                38.0
+                34.0,
+                48.0
               ],
               "effect_radius": 8.6,
               "cost_credits": 150
             },
             {
               "step": 3,
-              "timestamp": "T+4s",
-              "exec_sec": 4,
-              "util_id": "HAV_U2",
-              "name": "A Tower Sightline Block Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Omen / Clove",
+              "timestamp": "T+3s",
+              "exec_sec": 3,
+              "util_id": "HAV_U7",
+              "name": "A Back-Tower Recon Bolt",
+              "util_type": "RECON",
+              "agent_archetype": "Sova",
               "center_xy": [
                 84.5,
-                30.0
+                20.0
               ],
-              "effect_radius": 8.6,
-              "cost_credits": 150
+              "effect_radius": 14.0,
+              "cost_credits": 0
             }
           ]
         },
@@ -7183,26 +7233,26 @@
           "budget_credits": 350,
           "total_cost_credits": 300,
           "baseline_uncontested_fk_ev": 0.5045,
-          "suppressed_fk_ev": 0.2742,
-          "residual_fk_ev": 0.2303,
-          "qre_adaptive_residual_fk_ev": 0.4859,
-          "sightline_denial_pct": 54.35,
-          "qre_robust_denial_pct": 3.69,
+          "suppressed_fk_ev": 0.2365,
+          "residual_fk_ev": 0.268,
+          "qre_adaptive_residual_fk_ev": 0.4435,
+          "sightline_denial_pct": 46.87,
+          "qre_robust_denial_pct": 12.09,
           "qre_corridor_shift": {
-            "HAV_C_LONG": 0.0849,
-            "HAV_MID_WIN": 0.0761,
-            "HAV_A_TOWER": 0.4271,
-            "HAV_GARAGE": 0.4119
+            "HAV_C_LONG": 0.4544,
+            "HAV_MID_WIN": 0.0774,
+            "HAV_A_TOWER": 0.0494,
+            "HAV_GARAGE": 0.4188
           },
-          "expected_round_winprob_lift": 0.1206,
+          "expected_round_winprob_lift": 0.104,
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
-          "two_round_markov_net_lift": 0.1206,
+          "two_round_markov_net_lift": 0.104,
           "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
-            "HAV_C_LONG": 0.9381,
+            "HAV_C_LONG": 0.0,
             "HAV_MID_WIN": 0.9398,
-            "HAV_A_TOWER": 0.0,
+            "HAV_A_TOWER": 0.9399,
             "HAV_GARAGE": 0.0
           },
           "execution_timeline": [
@@ -7223,15 +7273,15 @@
             },
             {
               "step": 2,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
-              "util_id": "HAV_U1",
-              "name": "C Site Front Cross Smoke",
+              "timestamp": "T+4s",
+              "exec_sec": 4,
+              "util_id": "HAV_U2",
+              "name": "A Tower Sightline Block Smoke",
               "util_type": "SMOKE",
-              "agent_archetype": "Omen / Astra",
+              "agent_archetype": "Omen / Clove",
               "center_xy": [
-                15.5,
-                38.0
+                84.5,
+                30.0
               ],
               "effect_radius": 8.6,
               "cost_credits": 150
@@ -7369,7 +7419,7 @@
               "markov_next_round_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
               "two_round_markov_net_lift": 0.0225,
-              "greedy_vs_exact_ratio": 1.0075,
+              "greedy_vs_exact_ratio": 1.0074,
               "per_corridor_denial": {
                 "LOT_B_PILLAR": 0.9365,
                 "LOT_C_MOUND": 0.9399
@@ -7446,7 +7496,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0225,
-                "greedy_vs_exact_ratio": 1.0075,
+                "greedy_vs_exact_ratio": 1.0074,
                 "per_corridor_denial": {
                   "LOT_B_PILLAR": 0.9365,
                   "LOT_C_MOUND": 0.9399
@@ -7616,7 +7666,7 @@
               "markov_next_round_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
               "two_round_markov_net_lift": 0.0109,
-              "greedy_vs_exact_ratio": 1.1714,
+              "greedy_vs_exact_ratio": 1.1701,
               "per_corridor_denial": {
                 "LOT_B_PILLAR": 0.9365,
                 "LOT_C_MOUND": 0.0
@@ -7678,7 +7728,7 @@
                 "markov_next_round_cliff_penalty": 0.0084,
                 "projected_next_round_loss_bank": 3800,
                 "two_round_markov_net_lift": 0.0109,
-                "greedy_vs_exact_ratio": 1.1714,
+                "greedy_vs_exact_ratio": 1.1701,
                 "per_corridor_denial": {
                   "LOT_B_PILLAR": 0.9365,
                   "LOT_C_MOUND": 0.0
@@ -7813,7 +7863,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.0225,
-          "greedy_vs_exact_ratio": 1.0075,
+          "greedy_vs_exact_ratio": 1.0074,
           "per_corridor_denial": {
             "LOT_B_PILLAR": 0.9365,
             "LOT_C_MOUND": 0.9399
@@ -7869,7 +7919,7 @@
           "markov_next_round_cliff_penalty": 0.0084,
           "projected_next_round_loss_bank": 3800,
           "two_round_markov_net_lift": 0.0109,
-          "greedy_vs_exact_ratio": 1.1714,
+          "greedy_vs_exact_ratio": 1.1701,
           "per_corridor_denial": {
             "LOT_B_PILLAR": 0.9365,
             "LOT_C_MOUND": 0.0
@@ -7911,7 +7961,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.0776,
-          "greedy_vs_exact_ratio": 1.0079,
+          "greedy_vs_exact_ratio": 1.0064,
           "per_corridor_denial": {
             "LOT_A_ROOT": 0.9766,
             "LOT_B_PILLAR": 0.9365,
@@ -7984,7 +8034,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.0776,
-          "greedy_vs_exact_ratio": 1.0079,
+          "greedy_vs_exact_ratio": 1.0064,
           "per_corridor_denial": {
             "LOT_A_ROOT": 0.9766,
             "LOT_B_PILLAR": 0.9365,
@@ -8833,7 +8883,7 @@
           "markov_next_round_cliff_penalty": 0.0097,
           "projected_next_round_loss_bank": 3750,
           "two_round_markov_net_lift": 0.1413,
-          "greedy_vs_exact_ratio": 0.9221,
+          "greedy_vs_exact_ratio": 0.9132,
           "per_corridor_denial": {
             "BND_B_LONG": 0.9399,
             "BND_A_LAMPS": 0.9383,
@@ -8906,7 +8956,7 @@
           "markov_next_round_cliff_penalty": 0.0097,
           "projected_next_round_loss_bank": 3750,
           "two_round_markov_net_lift": 0.1413,
-          "greedy_vs_exact_ratio": 0.9221,
+          "greedy_vs_exact_ratio": 0.9132,
           "per_corridor_denial": {
             "BND_B_LONG": 0.9399,
             "BND_A_LAMPS": 0.9383,
@@ -8965,15 +9015,15 @@
           "budget_credits": 350,
           "total_cost_credits": 150,
           "baseline_uncontested_fk_ev": 0.3653,
-          "suppressed_fk_ev": 0.2753,
-          "residual_fk_ev": 0.09,
-          "qre_adaptive_residual_fk_ev": 0.1018,
-          "sightline_denial_pct": 75.36,
-          "qre_robust_denial_pct": 72.13,
+          "suppressed_fk_ev": 0.2752,
+          "residual_fk_ev": 0.0901,
+          "qre_adaptive_residual_fk_ev": 0.1002,
+          "sightline_denial_pct": 75.34,
+          "qre_robust_denial_pct": 72.57,
           "qre_corridor_shift": {
-            "BND_B_LONG": 0.2784,
-            "BND_A_LAMPS": 0.3711,
-            "BND_SHOWERS": 0.3505
+            "BND_B_LONG": 0.2792,
+            "BND_A_LAMPS": 0.3857,
+            "BND_SHOWERS": 0.3351
           },
           "expected_round_winprob_lift": 0.1211,
           "markov_next_round_cliff_penalty": 0.0,
@@ -8982,8 +9032,8 @@
           "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
             "BND_B_LONG": 0.9399,
-            "BND_A_LAMPS": 0.6416,
-            "BND_SHOWERS": 0.5568
+            "BND_A_LAMPS": 0.6094,
+            "BND_SHOWERS": 0.589
           },
           "execution_timeline": [
             {
@@ -9010,8 +9060,8 @@
               "util_type": "RECON",
               "agent_archetype": "Fade",
               "center_xy": [
-                76.0,
-                22.0
+                77.56,
+                23.56
               ],
               "effect_radius": 14.0,
               "cost_credits": 0
@@ -9328,7 +9378,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0784,
-                "greedy_vs_exact_ratio": 1.0304,
+                "greedy_vs_exact_ratio": 1.0302,
                 "per_corridor_denial": {
                   "SUN_MID_TOP": 0.9398,
                   "SUN_A_ELBOW": 0.9399
@@ -9590,7 +9640,7 @@
                 "markov_next_round_cliff_penalty": 0.0124,
                 "projected_next_round_loss_bank": 3650,
                 "two_round_markov_net_lift": 0.066,
-                "greedy_vs_exact_ratio": 1.0304,
+                "greedy_vs_exact_ratio": 1.0302,
                 "per_corridor_denial": {
                   "SUN_MID_TOP": 0.9398,
                   "SUN_A_ELBOW": 0.9399
@@ -10154,21 +10204,6 @@
                   "step": 2,
                   "timestamp": "T+3s",
                   "exec_sec": 3,
-                  "util_id": "ASC_U4",
-                  "name": "B Market Door Deny Smoke",
-                  "util_type": "SMOKE",
-                  "agent_archetype": "Omen / Astra",
-                  "center_xy": [
-                    28.5,
-                    39.0
-                  ],
-                  "effect_radius": 8.5,
-                  "cost_credits": 150
-                },
-                {
-                  "step": 3,
-                  "timestamp": "T+3s",
-                  "exec_sec": 3,
                   "util_id": "ASC_U8",
                   "name": "Mid-Market High Recon Dart",
                   "util_type": "RECON",
@@ -10179,6 +10214,21 @@
                   ],
                   "effect_radius": 14.5,
                   "cost_credits": 0
+                },
+                {
+                  "step": 3,
+                  "timestamp": "T+3s",
+                  "exec_sec": 3,
+                  "util_id": "ASC_U4",
+                  "name": "B Market Door Deny Smoke",
+                  "util_type": "SMOKE",
+                  "agent_archetype": "Omen / Astra",
+                  "center_xy": [
+                    28.5,
+                    39.0
+                  ],
+                  "effect_radius": 8.5,
+                  "cost_credits": 150
                 }
               ]
             }
@@ -10246,21 +10296,6 @@
                     "step": 2,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
-                    "util_id": "ASC_U4",
-                    "name": "B Market Door Deny Smoke",
-                    "util_type": "SMOKE",
-                    "agent_archetype": "Omen / Astra",
-                    "center_xy": [
-                      28.5,
-                      39.0
-                    ],
-                    "effect_radius": 8.5,
-                    "cost_credits": 150
-                  },
-                  {
-                    "step": 3,
-                    "timestamp": "T+3s",
-                    "exec_sec": 3,
                     "util_id": "ASC_U8",
                     "name": "Mid-Market High Recon Dart",
                     "util_type": "RECON",
@@ -10271,6 +10306,21 @@
                     ],
                     "effect_radius": 14.5,
                     "cost_credits": 0
+                  },
+                  {
+                    "step": 3,
+                    "timestamp": "T+3s",
+                    "exec_sec": 3,
+                    "util_id": "ASC_U4",
+                    "name": "B Market Door Deny Smoke",
+                    "util_type": "SMOKE",
+                    "agent_archetype": "Omen / Astra",
+                    "center_xy": [
+                      28.5,
+                      39.0
+                    ],
+                    "effect_radius": 8.5,
+                    "cost_credits": 150
                   }
                 ]
               }
@@ -10314,7 +10364,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.1121,
-                "greedy_vs_exact_ratio": 1.0283,
+                "greedy_vs_exact_ratio": 1.0269,
                 "per_corridor_denial": {
                   "ASC_A_TREE": 0.9037,
                   "ASC_MID_ARCH": 0.9197,
@@ -10434,21 +10484,6 @@
                   "step": 2,
                   "timestamp": "T+3s",
                   "exec_sec": 3,
-                  "util_id": "ASC_U4",
-                  "name": "B Market Door Deny Smoke",
-                  "util_type": "SMOKE",
-                  "agent_archetype": "Omen / Astra",
-                  "center_xy": [
-                    28.5,
-                    39.0
-                  ],
-                  "effect_radius": 8.5,
-                  "cost_credits": 150
-                },
-                {
-                  "step": 3,
-                  "timestamp": "T+3s",
-                  "exec_sec": 3,
                   "util_id": "ASC_U8",
                   "name": "Mid-Market High Recon Dart",
                   "util_type": "RECON",
@@ -10459,6 +10494,21 @@
                   ],
                   "effect_radius": 14.5,
                   "cost_credits": 0
+                },
+                {
+                  "step": 3,
+                  "timestamp": "T+3s",
+                  "exec_sec": 3,
+                  "util_id": "ASC_U4",
+                  "name": "B Market Door Deny Smoke",
+                  "util_type": "SMOKE",
+                  "agent_archetype": "Omen / Astra",
+                  "center_xy": [
+                    28.5,
+                    39.0
+                  ],
+                  "effect_radius": 8.5,
+                  "cost_credits": 150
                 }
               ]
             }
@@ -10526,21 +10576,6 @@
                     "step": 2,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
-                    "util_id": "ASC_U4",
-                    "name": "B Market Door Deny Smoke",
-                    "util_type": "SMOKE",
-                    "agent_archetype": "Omen / Astra",
-                    "center_xy": [
-                      28.5,
-                      39.0
-                    ],
-                    "effect_radius": 8.5,
-                    "cost_credits": 150
-                  },
-                  {
-                    "step": 3,
-                    "timestamp": "T+3s",
-                    "exec_sec": 3,
                     "util_id": "ASC_U8",
                     "name": "Mid-Market High Recon Dart",
                     "util_type": "RECON",
@@ -10551,6 +10586,21 @@
                     ],
                     "effect_radius": 14.5,
                     "cost_credits": 0
+                  },
+                  {
+                    "step": 3,
+                    "timestamp": "T+3s",
+                    "exec_sec": 3,
+                    "util_id": "ASC_U4",
+                    "name": "B Market Door Deny Smoke",
+                    "util_type": "SMOKE",
+                    "agent_archetype": "Omen / Astra",
+                    "center_xy": [
+                      28.5,
+                      39.0
+                    ],
+                    "effect_radius": 8.5,
+                    "cost_credits": 150
                   }
                 ]
               }
@@ -10694,21 +10744,6 @@
               "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "ASC_U4",
-              "name": "B Market Door Deny Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Omen / Astra",
-              "center_xy": [
-                28.5,
-                39.0
-              ],
-              "effect_radius": 8.5,
-              "cost_credits": 150
-            },
-            {
-              "step": 3,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
               "util_id": "ASC_U8",
               "name": "Mid-Market High Recon Dart",
               "util_type": "RECON",
@@ -10719,6 +10754,21 @@
               ],
               "effect_radius": 14.5,
               "cost_credits": 0
+            },
+            {
+              "step": 3,
+              "timestamp": "T+3s",
+              "exec_sec": 3,
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
             }
           ]
         },
@@ -10765,21 +10815,6 @@
               "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "ASC_U4",
-              "name": "B Market Door Deny Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Omen / Astra",
-              "center_xy": [
-                28.5,
-                39.0
-              ],
-              "effect_radius": 8.5,
-              "cost_credits": 150
-            },
-            {
-              "step": 3,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
               "util_id": "ASC_U8",
               "name": "Mid-Market High Recon Dart",
               "util_type": "RECON",
@@ -10790,34 +10825,49 @@
               ],
               "effect_radius": 14.5,
               "cost_credits": 0
+            },
+            {
+              "step": 3,
+              "timestamp": "T+3s",
+              "exec_sec": 3,
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
+              "center_xy": [
+                28.5,
+                39.0
+              ],
+              "effect_radius": 8.5,
+              "cost_credits": 150
             }
           ]
         },
         "optimal_full_buy_package": {
           "map_name": "Ascent",
           "budget_credits": 650,
-          "total_cost_credits": 300,
+          "total_cost_credits": 450,
           "baseline_uncontested_fk_ev": 0.3475,
-          "suppressed_fk_ev": 0.2931,
-          "residual_fk_ev": 0.0544,
-          "qre_adaptive_residual_fk_ev": 0.0632,
-          "sightline_denial_pct": 84.34,
-          "qre_robust_denial_pct": 81.81,
+          "suppressed_fk_ev": 0.314,
+          "residual_fk_ev": 0.0335,
+          "qre_adaptive_residual_fk_ev": 0.0343,
+          "sightline_denial_pct": 90.35,
+          "qre_robust_denial_pct": 90.13,
           "qre_corridor_shift": {
-            "ASC_A_TREE": 0.2402,
-            "ASC_MID_ARCH": 0.2659,
-            "ASC_B_LOGS": 0.3145,
-            "ASC_A_RAFTERS": 0.1794
+            "ASC_A_TREE": 0.261,
+            "ASC_MID_ARCH": 0.3226,
+            "ASC_B_LOGS": 0.2183,
+            "ASC_A_RAFTERS": 0.1981
           },
-          "expected_round_winprob_lift": 0.129,
-          "markov_next_round_cliff_penalty": 0.0,
-          "projected_next_round_loss_bank": 3900,
-          "two_round_markov_net_lift": 0.129,
-          "greedy_vs_exact_ratio": 1.0689,
+          "expected_round_winprob_lift": 0.1381,
+          "markov_next_round_cliff_penalty": 0.0097,
+          "projected_next_round_loss_bank": 3750,
+          "two_round_markov_net_lift": 0.1284,
+          "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
-            "ASC_A_TREE": 0.9037,
-            "ASC_MID_ARCH": 0.9144,
-            "ASC_B_LOGS": 0.5537,
+            "ASC_A_TREE": 0.9126,
+            "ASC_MID_ARCH": 0.8384,
+            "ASC_B_LOGS": 0.94,
             "ASC_A_RAFTERS": 0.9396
           },
           "execution_timeline": [
@@ -10831,7 +10881,7 @@
               "agent_archetype": "Omen / Astra",
               "center_xy": [
                 60.5,
-                53.31
+                54.8
               ],
               "effect_radius": 9.0,
               "cost_credits": 150
@@ -10840,16 +10890,16 @@
               "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "ASC_U8",
-              "name": "Mid-Market High Recon Dart",
-              "util_type": "RECON",
-              "agent_archetype": "Sova",
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
               "center_xy": [
-                40.69,
-                30.0
+                28.5,
+                39.0
               ],
-              "effect_radius": 14.5,
-              "cost_credits": 0
+              "effect_radius": 8.5,
+              "cost_credits": 150
             },
             {
               "step": 3,
@@ -10871,28 +10921,28 @@
         "v1_discrete_global_package": {
           "map_name": "Ascent",
           "budget_credits": 650,
-          "total_cost_credits": 300,
+          "total_cost_credits": 450,
           "baseline_uncontested_fk_ev": 0.3475,
-          "suppressed_fk_ev": 0.2887,
-          "residual_fk_ev": 0.0588,
-          "qre_adaptive_residual_fk_ev": 0.0689,
-          "sightline_denial_pct": 83.08,
-          "qre_robust_denial_pct": 80.17,
+          "suppressed_fk_ev": 0.3086,
+          "residual_fk_ev": 0.0389,
+          "qre_adaptive_residual_fk_ev": 0.0402,
+          "sightline_denial_pct": 88.81,
+          "qre_robust_denial_pct": 88.43,
           "qre_corridor_shift": {
-            "ASC_A_TREE": 0.2425,
-            "ASC_MID_ARCH": 0.2613,
-            "ASC_B_LOGS": 0.3204,
-            "ASC_A_RAFTERS": 0.1758
+            "ASC_A_TREE": 0.2671,
+            "ASC_MID_ARCH": 0.3258,
+            "ASC_B_LOGS": 0.2134,
+            "ASC_A_RAFTERS": 0.1937
           },
-          "expected_round_winprob_lift": 0.127,
-          "markov_next_round_cliff_penalty": 0.0,
-          "projected_next_round_loss_bank": 3900,
-          "two_round_markov_net_lift": 0.127,
-          "greedy_vs_exact_ratio": 1.0689,
+          "expected_round_winprob_lift": 0.1358,
+          "markov_next_round_cliff_penalty": 0.0097,
+          "projected_next_round_loss_bank": 3750,
+          "two_round_markov_net_lift": 0.1261,
+          "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
             "ASC_A_TREE": 0.8871,
-            "ASC_MID_ARCH": 0.9121,
-            "ASC_B_LOGS": 0.5215,
+            "ASC_MID_ARCH": 0.8124,
+            "ASC_B_LOGS": 0.94,
             "ASC_A_RAFTERS": 0.9396
           },
           "execution_timeline": [
@@ -10915,16 +10965,16 @@
               "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "ASC_U8",
-              "name": "Mid-Market High Recon Dart",
-              "util_type": "RECON",
-              "agent_archetype": "Sova",
+              "util_id": "ASC_U4",
+              "name": "B Market Door Deny Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Astra",
               "center_xy": [
-                43.0,
-                30.0
+                28.5,
+                39.0
               ],
-              "effect_radius": 14.5,
-              "cost_credits": 0
+              "effect_radius": 8.5,
+              "cost_credits": 150
             },
             {
               "step": 3,
@@ -10948,16 +10998,16 @@
           "budget_credits": 350,
           "total_cost_credits": 300,
           "baseline_uncontested_fk_ev": 0.3475,
-          "suppressed_fk_ev": 0.2465,
-          "residual_fk_ev": 0.101,
-          "qre_adaptive_residual_fk_ev": 0.1757,
-          "sightline_denial_pct": 70.92,
-          "qre_robust_denial_pct": 49.44,
+          "suppressed_fk_ev": 0.2463,
+          "residual_fk_ev": 0.1012,
+          "qre_adaptive_residual_fk_ev": 0.1609,
+          "sightline_denial_pct": 70.89,
+          "qre_robust_denial_pct": 53.7,
           "qre_corridor_shift": {
-            "ASC_A_TREE": 0.1763,
-            "ASC_MID_ARCH": 0.2171,
-            "ASC_B_LOGS": 0.1451,
-            "ASC_A_RAFTERS": 0.4615
+            "ASC_A_TREE": 0.181,
+            "ASC_MID_ARCH": 0.2228,
+            "ASC_B_LOGS": 0.461,
+            "ASC_A_RAFTERS": 0.1352
           },
           "expected_round_winprob_lift": 0.1084,
           "markov_next_round_cliff_penalty": 0.0,
@@ -10967,8 +11017,8 @@
           "per_corridor_denial": {
             "ASC_A_TREE": 0.9037,
             "ASC_MID_ARCH": 0.8286,
-            "ASC_B_LOGS": 0.94,
-            "ASC_A_RAFTERS": 0.0
+            "ASC_B_LOGS": 0.0,
+            "ASC_A_RAFTERS": 0.9396
           },
           "execution_timeline": [
             {
@@ -10988,15 +11038,15 @@
             },
             {
               "step": 2,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
-              "util_id": "ASC_U4",
-              "name": "B Market Door Deny Smoke",
+              "timestamp": "T+4s",
+              "exec_sec": 4,
+              "util_id": "ASC_U2",
+              "name": "A Heaven Rafters Flush Smoke",
               "util_type": "SMOKE",
-              "agent_archetype": "Omen / Astra",
+              "agent_archetype": "Omen / Clove",
               "center_xy": [
-                28.5,
-                39.0
+                81.2,
+                26.5
               ],
               "effect_radius": 8.5,
               "cost_credits": 150
@@ -11017,7 +11067,7 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 White GC | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 46.5% off-site Op mass; Active Split Denial 97.1%; Map-Wide Neutralization 98.6%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s B Market Door Deny Smoke (Omen / Astra) | T+3s Mid-Market High Recon Dart (Sova). Modeled Net Round Lift: +17.22% (incl. +2.14% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 White GC | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 46.5% off-site Op mass; Active Split Denial 97.1%; Map-Wide Neutralization 98.6%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s Mid-Market High Recon Dart (Sova) | T+3s B Market Door Deny Smoke (Omen / Astra). Modeled Net Round Lift: +17.22% (incl. +2.14% T+3s Recon EVOI)."
       },
       "Haven": {
         "profile": {
@@ -11153,7 +11203,7 @@
               "markov_next_round_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
               "two_round_markov_net_lift": 0.054,
-              "greedy_vs_exact_ratio": 1.0083,
+              "greedy_vs_exact_ratio": 1.0081,
               "per_corridor_denial": {
                 "HAV_A_TOWER": 0.979,
                 "HAV_MID_WIN": 0.9392
@@ -11245,7 +11295,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.054,
-                "greedy_vs_exact_ratio": 1.0083,
+                "greedy_vs_exact_ratio": 1.0081,
                 "per_corridor_denial": {
                   "HAV_A_TOWER": 0.979,
                   "HAV_MID_WIN": 0.9392
@@ -11433,7 +11483,7 @@
               "markov_next_round_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
               "two_round_markov_net_lift": 0.0417,
-              "greedy_vs_exact_ratio": 1.0083,
+              "greedy_vs_exact_ratio": 1.0081,
               "per_corridor_denial": {
                 "HAV_A_TOWER": 0.979,
                 "HAV_MID_WIN": 0.9392
@@ -11525,7 +11575,7 @@
                 "markov_next_round_cliff_penalty": 0.0124,
                 "projected_next_round_loss_bank": 3650,
                 "two_round_markov_net_lift": 0.0417,
-                "greedy_vs_exact_ratio": 1.0083,
+                "greedy_vs_exact_ratio": 1.0081,
                 "per_corridor_denial": {
                   "HAV_A_TOWER": 0.979,
                   "HAV_MID_WIN": 0.9392
@@ -11693,7 +11743,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.054,
-          "greedy_vs_exact_ratio": 1.0083,
+          "greedy_vs_exact_ratio": 1.0081,
           "per_corridor_denial": {
             "HAV_A_TOWER": 0.979,
             "HAV_MID_WIN": 0.9392
@@ -11764,7 +11814,7 @@
           "markov_next_round_cliff_penalty": 0.0124,
           "projected_next_round_loss_bank": 3650,
           "two_round_markov_net_lift": 0.0417,
-          "greedy_vs_exact_ratio": 1.0083,
+          "greedy_vs_exact_ratio": 1.0081,
           "per_corridor_denial": {
             "HAV_A_TOWER": 0.979,
             "HAV_MID_WIN": 0.9392
@@ -11822,31 +11872,46 @@
           "budget_credits": 650,
           "total_cost_credits": 300,
           "baseline_uncontested_fk_ev": 0.3832,
-          "suppressed_fk_ev": 0.2917,
-          "residual_fk_ev": 0.0915,
-          "qre_adaptive_residual_fk_ev": 0.1536,
-          "sightline_denial_pct": 76.12,
-          "qre_robust_denial_pct": 59.92,
+          "suppressed_fk_ev": 0.2908,
+          "residual_fk_ev": 0.0924,
+          "qre_adaptive_residual_fk_ev": 0.1211,
+          "sightline_denial_pct": 75.9,
+          "qre_robust_denial_pct": 68.4,
           "qre_corridor_shift": {
-            "HAV_C_LONG": 0.2861,
-            "HAV_A_TOWER": 0.2075,
-            "HAV_GARAGE": 0.1506,
-            "HAV_MID_WIN": 0.3559
+            "HAV_C_LONG": 0.3023,
+            "HAV_A_TOWER": 0.2192,
+            "HAV_GARAGE": 0.3697,
+            "HAV_MID_WIN": 0.1089
           },
-          "expected_round_winprob_lift": 0.1283,
+          "expected_round_winprob_lift": 0.128,
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
-          "two_round_markov_net_lift": 0.1283,
-          "greedy_vs_exact_ratio": 1.0751,
+          "two_round_markov_net_lift": 0.128,
+          "greedy_vs_exact_ratio": 1.0712,
           "per_corridor_denial": {
             "HAV_C_LONG": 0.9395,
-            "HAV_A_TOWER": 0.6707,
-            "HAV_GARAGE": 0.94,
-            "HAV_MID_WIN": 0.0
+            "HAV_A_TOWER": 0.6711,
+            "HAV_GARAGE": 0.0,
+            "HAV_MID_WIN": 0.9392
           },
           "execution_timeline": [
             {
               "step": 1,
+              "timestamp": "T+1s",
+              "exec_sec": 1,
+              "util_id": "HAV_U3",
+              "name": "Mid Window Denial Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                56.0
+              ],
+              "effect_radius": 8.6,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
               "util_id": "HAV_U1",
@@ -11856,21 +11921,6 @@
               "center_xy": [
                 15.5,
                 38.0
-              ],
-              "effect_radius": 8.6,
-              "cost_credits": 150
-            },
-            {
-              "step": 2,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
-              "util_id": "HAV_U6",
-              "name": "Garage Window Cutoff Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Omen / Astra",
-              "center_xy": [
-                34.0,
-                48.0
               ],
               "effect_radius": 8.6,
               "cost_credits": 150
@@ -11885,7 +11935,7 @@
               "agent_archetype": "Sova",
               "center_xy": [
                 84.5,
-                18.57
+                18.46
               ],
               "effect_radius": 14.0,
               "cost_credits": 0
@@ -11897,31 +11947,46 @@
           "budget_credits": 650,
           "total_cost_credits": 300,
           "baseline_uncontested_fk_ev": 0.3832,
-          "suppressed_fk_ev": 0.2905,
-          "residual_fk_ev": 0.0927,
-          "qre_adaptive_residual_fk_ev": 0.1547,
-          "sightline_denial_pct": 75.81,
-          "qre_robust_denial_pct": 59.63,
+          "suppressed_fk_ev": 0.2896,
+          "residual_fk_ev": 0.0936,
+          "qre_adaptive_residual_fk_ev": 0.1225,
+          "sightline_denial_pct": 75.57,
+          "qre_robust_denial_pct": 68.03,
           "qre_corridor_shift": {
-            "HAV_C_LONG": 0.2846,
-            "HAV_A_TOWER": 0.2114,
-            "HAV_GARAGE": 0.1498,
-            "HAV_MID_WIN": 0.3541
+            "HAV_C_LONG": 0.3007,
+            "HAV_A_TOWER": 0.2234,
+            "HAV_GARAGE": 0.3677,
+            "HAV_MID_WIN": 0.1083
           },
-          "expected_round_winprob_lift": 0.1278,
+          "expected_round_winprob_lift": 0.1274,
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
-          "two_round_markov_net_lift": 0.1278,
-          "greedy_vs_exact_ratio": 1.0751,
+          "two_round_markov_net_lift": 0.1274,
+          "greedy_vs_exact_ratio": 1.0712,
           "per_corridor_denial": {
             "HAV_C_LONG": 0.9395,
             "HAV_A_TOWER": 0.6549,
-            "HAV_GARAGE": 0.94,
-            "HAV_MID_WIN": 0.0
+            "HAV_GARAGE": 0.0,
+            "HAV_MID_WIN": 0.9392
           },
           "execution_timeline": [
             {
               "step": 1,
+              "timestamp": "T+1s",
+              "exec_sec": 1,
+              "util_id": "HAV_U3",
+              "name": "Mid Window Denial Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Omen / Clove",
+              "center_xy": [
+                50.0,
+                56.0
+              ],
+              "effect_radius": 8.6,
+              "cost_credits": 150
+            },
+            {
+              "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
               "util_id": "HAV_U1",
@@ -11931,21 +11996,6 @@
               "center_xy": [
                 15.5,
                 38.0
-              ],
-              "effect_radius": 8.6,
-              "cost_credits": 150
-            },
-            {
-              "step": 2,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
-              "util_id": "HAV_U6",
-              "name": "Garage Window Cutoff Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Omen / Astra",
-              "center_xy": [
-                34.0,
-                48.0
               ],
               "effect_radius": 8.6,
               "cost_credits": 150
@@ -12341,7 +12391,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0457,
-                "greedy_vs_exact_ratio": 1.0247,
+                "greedy_vs_exact_ratio": 1.0248,
                 "per_corridor_denial": {
                   "LOT_B_PILLAR": 0.9376,
                   "LOT_C_MOUND": 0.9388
@@ -12603,7 +12653,7 @@
                 "markov_next_round_cliff_penalty": 0.0124,
                 "projected_next_round_loss_bank": 3650,
                 "two_round_markov_net_lift": 0.0334,
-                "greedy_vs_exact_ratio": 1.0247,
+                "greedy_vs_exact_ratio": 1.0248,
                 "per_corridor_denial": {
                   "LOT_B_PILLAR": 0.9376,
                   "LOT_C_MOUND": 0.9388
@@ -12937,25 +12987,25 @@
           "budget_credits": 350,
           "total_cost_credits": 300,
           "baseline_uncontested_fk_ev": 0.2195,
-          "suppressed_fk_ev": 0.1545,
-          "residual_fk_ev": 0.065,
-          "qre_adaptive_residual_fk_ev": 0.1167,
-          "sightline_denial_pct": 70.39,
-          "qre_robust_denial_pct": 46.83,
+          "suppressed_fk_ev": 0.1538,
+          "residual_fk_ev": 0.0657,
+          "qre_adaptive_residual_fk_ev": 0.0836,
+          "sightline_denial_pct": 70.07,
+          "qre_robust_denial_pct": 61.91,
           "qre_corridor_shift": {
-            "LOT_A_ROOT": 0.3136,
-            "LOT_B_PILLAR": 0.2678,
-            "LOT_C_MOUND": 0.4187
+            "LOT_A_ROOT": 0.3326,
+            "LOT_B_PILLAR": 0.5009,
+            "LOT_C_MOUND": 0.1666
           },
-          "expected_round_winprob_lift": 0.068,
+          "expected_round_winprob_lift": 0.0677,
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
-          "two_round_markov_net_lift": 0.068,
+          "two_round_markov_net_lift": 0.0677,
           "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
             "LOT_A_ROOT": 0.94,
-            "LOT_B_PILLAR": 0.9376,
-            "LOT_C_MOUND": 0.0
+            "LOT_B_PILLAR": 0.0,
+            "LOT_C_MOUND": 0.9388
           },
           "execution_timeline": [
             {
@@ -12975,17 +13025,17 @@
             },
             {
               "step": 2,
-              "timestamp": "T+4s",
-              "exec_sec": 4,
-              "util_id": "LOT_U6",
-              "name": "B Upper Link Cutoff Smoke",
+              "timestamp": "T+3s",
+              "exec_sec": 3,
+              "util_id": "LOT_U2",
+              "name": "C Waterfall Choke Smoke",
               "util_type": "SMOKE",
               "agent_archetype": "Omen / Astra",
               "center_xy": [
-                50.5,
-                45.0
+                19.5,
+                43.0
               ],
-              "effect_radius": 8.6,
+              "effect_radius": 8.8,
               "cost_credits": 150
             }
           ]
@@ -13727,7 +13777,7 @@
           "markov_next_round_cliff_penalty": 0.0097,
           "projected_next_round_loss_bank": 3750,
           "two_round_markov_net_lift": 0.213,
-          "greedy_vs_exact_ratio": 0.9005,
+          "greedy_vs_exact_ratio": 0.877,
           "per_corridor_denial": {
             "BND_SHOWERS": 0.9391,
             "BND_A_LAMPS": 0.9396,
@@ -13800,7 +13850,7 @@
           "markov_next_round_cliff_penalty": 0.0097,
           "projected_next_round_loss_bank": 3750,
           "two_round_markov_net_lift": 0.2123,
-          "greedy_vs_exact_ratio": 0.9005,
+          "greedy_vs_exact_ratio": 0.877,
           "per_corridor_denial": {
             "BND_SHOWERS": 0.9364,
             "BND_A_LAMPS": 0.9396,
@@ -13857,55 +13907,55 @@
         "optimal_low_budget_package": {
           "map_name": "Bind",
           "budget_credits": 350,
-          "total_cost_credits": 300,
+          "total_cost_credits": 150,
           "baseline_uncontested_fk_ev": 0.5388,
-          "suppressed_fk_ev": 0.386,
-          "residual_fk_ev": 0.1528,
-          "qre_adaptive_residual_fk_ev": 0.3085,
-          "sightline_denial_pct": 71.64,
-          "qre_robust_denial_pct": 42.74,
+          "suppressed_fk_ev": 0.3649,
+          "residual_fk_ev": 0.1739,
+          "qre_adaptive_residual_fk_ev": 0.206,
+          "sightline_denial_pct": 67.73,
+          "qre_robust_denial_pct": 61.77,
           "qre_corridor_shift": {
-            "BND_SHOWERS": 0.1519,
-            "BND_A_LAMPS": 0.1739,
-            "BND_B_LONG": 0.6742
+            "BND_SHOWERS": 0.437,
+            "BND_A_LAMPS": 0.4126,
+            "BND_B_LONG": 0.1505
           },
-          "expected_round_winprob_lift": 0.1698,
+          "expected_round_winprob_lift": 0.1606,
           "markov_next_round_cliff_penalty": 0.0,
-          "projected_next_round_loss_bank": 3900,
-          "two_round_markov_net_lift": 0.1698,
-          "greedy_vs_exact_ratio": 0.9402,
+          "projected_next_round_loss_bank": 4050,
+          "two_round_markov_net_lift": 0.1606,
+          "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
-            "BND_SHOWERS": 0.9391,
-            "BND_A_LAMPS": 0.9396,
-            "BND_B_LONG": 0.0
+            "BND_SHOWERS": 0.6082,
+            "BND_A_LAMPS": 0.5812,
+            "BND_B_LONG": 0.9395
           },
           "execution_timeline": [
             {
               "step": 1,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "BND_U1",
-              "name": "A Heaven Sightline Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Brimstone / Viper",
+              "util_id": "BND_U6",
+              "name": "A Back-Site Haunt Recon",
+              "util_type": "RECON",
+              "agent_archetype": "Fade",
               "center_xy": [
-                73.0,
-                27.0
+                78.99,
+                24.35
               ],
-              "effect_radius": 8.6,
-              "cost_credits": 150
+              "effect_radius": 14.0,
+              "cost_credits": 0
             },
             {
               "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "BND_U5",
-              "name": "A Showers Cross Cutoff Smoke",
+              "util_id": "BND_U2",
+              "name": "B Back-Site Cross Smoke",
               "util_type": "SMOKE",
-              "agent_archetype": "Viper / Brimstone",
+              "agent_archetype": "Brimstone",
               "center_xy": [
-                84.0,
-                36.8
+                22.06,
+                34.44
               ],
               "effect_radius": 8.6,
               "cost_credits": 150
@@ -14222,7 +14272,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.11,
-                "greedy_vs_exact_ratio": 1.0432,
+                "greedy_vs_exact_ratio": 1.0433,
                 "per_corridor_denial": {
                   "SUN_MID_TOP": 0.94,
                   "SUN_A_ELBOW": 0.94
@@ -14701,7 +14751,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.1275,
-          "greedy_vs_exact_ratio": 1.0603,
+          "greedy_vs_exact_ratio": 1.0696,
           "per_corridor_denial": {
             "SUN_MID_TOP": 0.94,
             "SUN_A_ELBOW": 0.94,
@@ -14774,7 +14824,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.1269,
-          "greedy_vs_exact_ratio": 1.0603,
+          "greedy_vs_exact_ratio": 1.0696,
           "per_corridor_denial": {
             "SUN_MID_TOP": 0.94,
             "SUN_A_ELBOW": 0.94,
@@ -14833,25 +14883,25 @@
           "budget_credits": 350,
           "total_cost_credits": 300,
           "baseline_uncontested_fk_ev": 0.3257,
-          "suppressed_fk_ev": 0.25,
-          "residual_fk_ev": 0.0757,
-          "qre_adaptive_residual_fk_ev": 0.137,
-          "sightline_denial_pct": 76.77,
-          "qre_robust_denial_pct": 57.94,
+          "suppressed_fk_ev": 0.249,
+          "residual_fk_ev": 0.0767,
+          "qre_adaptive_residual_fk_ev": 0.1075,
+          "sightline_denial_pct": 76.46,
+          "qre_robust_denial_pct": 66.99,
           "qre_corridor_shift": {
-            "SUN_MID_TOP": 0.3636,
-            "SUN_A_ELBOW": 0.2036,
-            "SUN_B_MAIN": 0.4328
+            "SUN_MID_TOP": 0.3826,
+            "SUN_A_ELBOW": 0.4633,
+            "SUN_B_MAIN": 0.1541
           },
-          "expected_round_winprob_lift": 0.11,
+          "expected_round_winprob_lift": 0.1096,
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
-          "two_round_markov_net_lift": 0.11,
+          "two_round_markov_net_lift": 0.1096,
           "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
             "SUN_MID_TOP": 0.94,
-            "SUN_A_ELBOW": 0.94,
-            "SUN_B_MAIN": 0.0
+            "SUN_A_ELBOW": 0.0,
+            "SUN_B_MAIN": 0.934
           },
           "execution_timeline": [
             {
@@ -14873,13 +14923,13 @@
               "step": 2,
               "timestamp": "T+4s",
               "exec_sec": 4,
-              "util_id": "SUN_U3",
-              "name": "A Alley Sightline Smoke",
+              "util_id": "SUN_U2",
+              "name": "B Boba Backline Smoke",
               "util_type": "SMOKE",
-              "agent_archetype": "Omen",
+              "agent_archetype": "Omen / Cypher",
               "center_xy": [
-                80.5,
-                32.0
+                19.5,
+                31.0
               ],
               "effect_radius": 8.6,
               "cost_credits": 150
@@ -15038,7 +15088,7 @@
               "markov_next_round_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
               "two_round_markov_net_lift": 0.0894,
-              "greedy_vs_exact_ratio": 1.019,
+              "greedy_vs_exact_ratio": 1.0128,
               "per_corridor_denial": {
                 "ASC_B_LOGS": 0.97,
                 "ASC_MID_ARCH": 0.9701
@@ -15130,7 +15180,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0894,
-                "greedy_vs_exact_ratio": 1.019,
+                "greedy_vs_exact_ratio": 1.0128,
                 "per_corridor_denial": {
                   "ASC_B_LOGS": 0.97,
                   "ASC_MID_ARCH": 0.9701
@@ -15223,7 +15273,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0874,
-                "greedy_vs_exact_ratio": 1.008,
+                "greedy_vs_exact_ratio": 1.0076,
                 "per_corridor_denial": {
                   "ASC_A_RAFTERS": 0.9772,
                   "ASC_A_TREE": 0.9303,
@@ -15318,7 +15368,7 @@
               "markov_next_round_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
               "two_round_markov_net_lift": 0.0797,
-              "greedy_vs_exact_ratio": 1.0341,
+              "greedy_vs_exact_ratio": 1.0273,
               "per_corridor_denial": {
                 "ASC_B_LOGS": 0.97,
                 "ASC_MID_ARCH": 0.5603
@@ -15395,7 +15445,7 @@
                 "markov_next_round_cliff_penalty": 0.0084,
                 "projected_next_round_loss_bank": 3800,
                 "two_round_markov_net_lift": 0.0797,
-                "greedy_vs_exact_ratio": 1.0341,
+                "greedy_vs_exact_ratio": 1.0273,
                 "per_corridor_denial": {
                   "ASC_B_LOGS": 0.97,
                   "ASC_MID_ARCH": 0.5603
@@ -15473,7 +15523,7 @@
                 "markov_next_round_cliff_penalty": 0.0124,
                 "projected_next_round_loss_bank": 3650,
                 "two_round_markov_net_lift": 0.075,
-                "greedy_vs_exact_ratio": 1.008,
+                "greedy_vs_exact_ratio": 1.0076,
                 "per_corridor_denial": {
                   "ASC_A_RAFTERS": 0.9772,
                   "ASC_A_TREE": 0.9303,
@@ -15548,7 +15598,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.0894,
-          "greedy_vs_exact_ratio": 1.019,
+          "greedy_vs_exact_ratio": 1.0128,
           "per_corridor_denial": {
             "ASC_B_LOGS": 0.97,
             "ASC_MID_ARCH": 0.9701
@@ -15619,7 +15669,7 @@
           "markov_next_round_cliff_penalty": 0.0084,
           "projected_next_round_loss_bank": 3800,
           "two_round_markov_net_lift": 0.0797,
-          "greedy_vs_exact_ratio": 1.0341,
+          "greedy_vs_exact_ratio": 1.0273,
           "per_corridor_denial": {
             "ASC_B_LOGS": 0.97,
             "ASC_MID_ARCH": 0.5603
@@ -15662,14 +15712,14 @@
           "budget_credits": 650,
           "total_cost_credits": 450,
           "baseline_uncontested_fk_ev": 0.4118,
-          "suppressed_fk_ev": 0.384,
-          "residual_fk_ev": 0.0278,
+          "suppressed_fk_ev": 0.3841,
+          "residual_fk_ev": 0.0277,
           "qre_adaptive_residual_fk_ev": 0.028,
           "sightline_denial_pct": 93.26,
           "qre_robust_denial_pct": 93.2,
           "qre_corridor_shift": {
             "ASC_B_LOGS": 0.3449,
-            "ASC_A_RAFTERS": 0.2515,
+            "ASC_A_RAFTERS": 0.2516,
             "ASC_A_TREE": 0.2075,
             "ASC_MID_ARCH": 0.196
           },
@@ -15679,7 +15729,7 @@
           "two_round_markov_net_lift": 0.1593,
           "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
-            "ASC_B_LOGS": 0.9399,
+            "ASC_B_LOGS": 0.94,
             "ASC_A_RAFTERS": 0.9397,
             "ASC_A_TREE": 0.9303,
             "ASC_MID_ARCH": 0.6327
@@ -15694,7 +15744,7 @@
               "util_type": "SMOKE",
               "agent_archetype": "Omen / Astra",
               "center_xy": [
-                26.94,
+                26.87,
                 40.56
               ],
               "effect_radius": 8.5,
@@ -16017,7 +16067,7 @@
               "markov_next_round_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
               "two_round_markov_net_lift": 0.0515,
-              "greedy_vs_exact_ratio": 1.0029,
+              "greedy_vs_exact_ratio": 1.0028,
               "per_corridor_denial": {
                 "HAV_MID_WIN": 0.9397,
                 "HAV_A_TOWER": 0.9791
@@ -16109,7 +16159,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0515,
-                "greedy_vs_exact_ratio": 1.0029,
+                "greedy_vs_exact_ratio": 1.0028,
                 "per_corridor_denial": {
                   "HAV_MID_WIN": 0.9397,
                   "HAV_A_TOWER": 0.9791
@@ -16297,7 +16347,7 @@
               "markov_next_round_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
               "two_round_markov_net_lift": 0.0394,
-              "greedy_vs_exact_ratio": 1.0865,
+              "greedy_vs_exact_ratio": 1.0853,
               "per_corridor_denial": {
                 "HAV_MID_WIN": 0.9397,
                 "HAV_A_TOWER": 0.6747
@@ -16374,7 +16424,7 @@
                 "markov_next_round_cliff_penalty": 0.0084,
                 "projected_next_round_loss_bank": 3800,
                 "two_round_markov_net_lift": 0.0394,
-                "greedy_vs_exact_ratio": 1.0865,
+                "greedy_vs_exact_ratio": 1.0853,
                 "per_corridor_denial": {
                   "HAV_MID_WIN": 0.9397,
                   "HAV_A_TOWER": 0.6747
@@ -16527,7 +16577,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.0515,
-          "greedy_vs_exact_ratio": 1.0029,
+          "greedy_vs_exact_ratio": 1.0028,
           "per_corridor_denial": {
             "HAV_MID_WIN": 0.9397,
             "HAV_A_TOWER": 0.9791
@@ -16598,7 +16648,7 @@
           "markov_next_round_cliff_penalty": 0.0084,
           "projected_next_round_loss_bank": 3800,
           "two_round_markov_net_lift": 0.0394,
-          "greedy_vs_exact_ratio": 1.0865,
+          "greedy_vs_exact_ratio": 1.0853,
           "per_corridor_denial": {
             "HAV_MID_WIN": 0.9397,
             "HAV_A_TOWER": 0.6747
@@ -16656,7 +16706,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.0982,
-          "greedy_vs_exact_ratio": 1.0356,
+          "greedy_vs_exact_ratio": 1.0355,
           "per_corridor_denial": {
             "HAV_C_LONG": 0.9399,
             "HAV_MID_WIN": 0.9397,
@@ -16731,7 +16781,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.0979,
-          "greedy_vs_exact_ratio": 1.0356,
+          "greedy_vs_exact_ratio": 1.0355,
           "per_corridor_denial": {
             "HAV_C_LONG": 0.9399,
             "HAV_MID_WIN": 0.9397,
@@ -17160,7 +17210,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0821,
-                "greedy_vs_exact_ratio": 1.0329,
+                "greedy_vs_exact_ratio": 1.0332,
                 "per_corridor_denial": {
                   "LOT_C_MOUND": 0.94,
                   "LOT_B_PILLAR": 0.9369
@@ -17965,6 +18015,21 @@
                   "step": 1,
                   "timestamp": "T+3s",
                   "exec_sec": 3,
+                  "util_id": "BND_U6",
+                  "name": "A Back-Site Haunt Recon",
+                  "util_type": "RECON",
+                  "agent_archetype": "Fade",
+                  "center_xy": [
+                    76.0,
+                    22.0
+                  ],
+                  "effect_radius": 14.0,
+                  "cost_credits": 0
+                },
+                {
+                  "step": 2,
+                  "timestamp": "T+3s",
+                  "exec_sec": 3,
                   "util_id": "BND_U1",
                   "name": "A Heaven Sightline Smoke",
                   "util_type": "SMOKE",
@@ -17977,7 +18042,7 @@
                   "cost_credits": 150
                 },
                 {
-                  "step": 2,
+                  "step": 3,
                   "timestamp": "T+3s",
                   "exec_sec": 3,
                   "util_id": "BND_U5",
@@ -17990,21 +18055,6 @@
                   ],
                   "effect_radius": 8.6,
                   "cost_credits": 150
-                },
-                {
-                  "step": 3,
-                  "timestamp": "T+3s",
-                  "exec_sec": 3,
-                  "util_id": "BND_U6",
-                  "name": "A Back-Site Haunt Recon",
-                  "util_type": "RECON",
-                  "agent_archetype": "Fade",
-                  "center_xy": [
-                    76.0,
-                    22.0
-                  ],
-                  "effect_radius": 14.0,
-                  "cost_credits": 0
                 }
               ]
             }
@@ -18057,6 +18107,21 @@
                     "step": 1,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
+                    "util_id": "BND_U6",
+                    "name": "A Back-Site Haunt Recon",
+                    "util_type": "RECON",
+                    "agent_archetype": "Fade",
+                    "center_xy": [
+                      76.0,
+                      22.0
+                    ],
+                    "effect_radius": 14.0,
+                    "cost_credits": 0
+                  },
+                  {
+                    "step": 2,
+                    "timestamp": "T+3s",
+                    "exec_sec": 3,
                     "util_id": "BND_U1",
                     "name": "A Heaven Sightline Smoke",
                     "util_type": "SMOKE",
@@ -18069,7 +18134,7 @@
                     "cost_credits": 150
                   },
                   {
-                    "step": 2,
+                    "step": 3,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
                     "util_id": "BND_U5",
@@ -18082,21 +18147,6 @@
                     ],
                     "effect_radius": 8.6,
                     "cost_credits": 150
-                  },
-                  {
-                    "step": 3,
-                    "timestamp": "T+3s",
-                    "exec_sec": 3,
-                    "util_id": "BND_U6",
-                    "name": "A Back-Site Haunt Recon",
-                    "util_type": "RECON",
-                    "agent_archetype": "Fade",
-                    "center_xy": [
-                      76.0,
-                      22.0
-                    ],
-                    "effect_radius": 14.0,
-                    "cost_credits": 0
                   }
                 ]
               }
@@ -18371,6 +18421,21 @@
                     "step": 1,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
+                    "util_id": "BND_U6",
+                    "name": "A Back-Site Haunt Recon",
+                    "util_type": "RECON",
+                    "agent_archetype": "Fade",
+                    "center_xy": [
+                      76.0,
+                      22.0
+                    ],
+                    "effect_radius": 14.0,
+                    "cost_credits": 0
+                  },
+                  {
+                    "step": 2,
+                    "timestamp": "T+3s",
+                    "exec_sec": 3,
                     "util_id": "BND_U1",
                     "name": "A Heaven Sightline Smoke",
                     "util_type": "SMOKE",
@@ -18383,7 +18448,7 @@
                     "cost_credits": 150
                   },
                   {
-                    "step": 2,
+                    "step": 3,
                     "timestamp": "T+3s",
                     "exec_sec": 3,
                     "util_id": "BND_U5",
@@ -18396,21 +18461,6 @@
                     ],
                     "effect_radius": 8.6,
                     "cost_credits": 150
-                  },
-                  {
-                    "step": 3,
-                    "timestamp": "T+3s",
-                    "exec_sec": 3,
-                    "util_id": "BND_U6",
-                    "name": "A Back-Site Haunt Recon",
-                    "util_type": "RECON",
-                    "agent_archetype": "Fade",
-                    "center_xy": [
-                      76.0,
-                      22.0
-                    ],
-                    "effect_radius": 14.0,
-                    "cost_credits": 0
                   }
                 ]
               }
@@ -18445,6 +18495,21 @@
               "step": 1,
               "timestamp": "T+3s",
               "exec_sec": 3,
+              "util_id": "BND_U6",
+              "name": "A Back-Site Haunt Recon",
+              "util_type": "RECON",
+              "agent_archetype": "Fade",
+              "center_xy": [
+                76.0,
+                22.0
+              ],
+              "effect_radius": 14.0,
+              "cost_credits": 0
+            },
+            {
+              "step": 2,
+              "timestamp": "T+3s",
+              "exec_sec": 3,
               "util_id": "BND_U1",
               "name": "A Heaven Sightline Smoke",
               "util_type": "SMOKE",
@@ -18457,7 +18522,7 @@
               "cost_credits": 150
             },
             {
-              "step": 2,
+              "step": 3,
               "timestamp": "T+3s",
               "exec_sec": 3,
               "util_id": "BND_U5",
@@ -18470,21 +18535,6 @@
               ],
               "effect_radius": 8.6,
               "cost_credits": 150
-            },
-            {
-              "step": 3,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
-              "util_id": "BND_U6",
-              "name": "A Back-Site Haunt Recon",
-              "util_type": "RECON",
-              "agent_archetype": "Fade",
-              "center_xy": [
-                76.0,
-                22.0
-              ],
-              "effect_radius": 14.0,
-              "cost_credits": 0
             }
           ]
         },
@@ -18561,7 +18611,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.1563,
-          "greedy_vs_exact_ratio": 1.0559,
+          "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
             "BND_B_LONG": 0.9381,
             "BND_A_LAMPS": 0.9762,
@@ -18570,21 +18620,6 @@
           "execution_timeline": [
             {
               "step": 1,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
-              "util_id": "BND_U1",
-              "name": "A Heaven Sightline Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Brimstone / Viper",
-              "center_xy": [
-                73.0,
-                27.0
-              ],
-              "effect_radius": 8.6,
-              "cost_credits": 150
-            },
-            {
-              "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
               "util_id": "BND_U2",
@@ -18599,7 +18634,7 @@
               "cost_credits": 150
             },
             {
-              "step": 3,
+              "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
               "util_id": "BND_U6",
@@ -18612,6 +18647,21 @@
               ],
               "effect_radius": 14.0,
               "cost_credits": 0
+            },
+            {
+              "step": 3,
+              "timestamp": "T+3s",
+              "exec_sec": 3,
+              "util_id": "BND_U1",
+              "name": "A Heaven Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone / Viper",
+              "center_xy": [
+                73.0,
+                27.0
+              ],
+              "effect_radius": 8.6,
+              "cost_credits": 150
             }
           ]
         },
@@ -18634,7 +18684,7 @@
           "markov_next_round_cliff_penalty": 0.0,
           "projected_next_round_loss_bank": 3900,
           "two_round_markov_net_lift": 0.1554,
-          "greedy_vs_exact_ratio": 1.0559,
+          "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
             "BND_B_LONG": 0.9381,
             "BND_A_LAMPS": 0.9782,
@@ -18643,21 +18693,6 @@
           "execution_timeline": [
             {
               "step": 1,
-              "timestamp": "T+3s",
-              "exec_sec": 3,
-              "util_id": "BND_U1",
-              "name": "A Heaven Sightline Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Brimstone / Viper",
-              "center_xy": [
-                73.0,
-                27.0
-              ],
-              "effect_radius": 8.6,
-              "cost_credits": 150
-            },
-            {
-              "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
               "util_id": "BND_U2",
@@ -18672,7 +18707,7 @@
               "cost_credits": 150
             },
             {
-              "step": 3,
+              "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
               "util_id": "BND_U6",
@@ -18685,33 +18720,48 @@
               ],
               "effect_radius": 14.0,
               "cost_credits": 0
+            },
+            {
+              "step": 3,
+              "timestamp": "T+3s",
+              "exec_sec": 3,
+              "util_id": "BND_U1",
+              "name": "A Heaven Sightline Smoke",
+              "util_type": "SMOKE",
+              "agent_archetype": "Brimstone / Viper",
+              "center_xy": [
+                73.0,
+                27.0
+              ],
+              "effect_radius": 8.6,
+              "cost_credits": 150
             }
           ]
         },
         "optimal_low_budget_package": {
           "map_name": "Bind",
           "budget_credits": 350,
-          "total_cost_credits": 300,
+          "total_cost_credits": 150,
           "baseline_uncontested_fk_ev": 0.3973,
-          "suppressed_fk_ev": 0.3088,
-          "residual_fk_ev": 0.0885,
-          "qre_adaptive_residual_fk_ev": 0.1177,
-          "sightline_denial_pct": 77.74,
-          "qre_robust_denial_pct": 70.38,
+          "suppressed_fk_ev": 0.3105,
+          "residual_fk_ev": 0.0868,
+          "qre_adaptive_residual_fk_ev": 0.0951,
+          "sightline_denial_pct": 78.14,
+          "qre_robust_denial_pct": 76.06,
           "qre_corridor_shift": {
-            "BND_B_LONG": 0.2777,
-            "BND_A_LAMPS": 0.2211,
-            "BND_SHOWERS": 0.5012
+            "BND_B_LONG": 0.2912,
+            "BND_A_LAMPS": 0.3719,
+            "BND_SHOWERS": 0.337
           },
-          "expected_round_winprob_lift": 0.1359,
+          "expected_round_winprob_lift": 0.1366,
           "markov_next_round_cliff_penalty": 0.0,
-          "projected_next_round_loss_bank": 3900,
-          "two_round_markov_net_lift": 0.1359,
+          "projected_next_round_loss_bank": 4050,
+          "two_round_markov_net_lift": 0.1366,
           "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
             "BND_B_LONG": 0.9381,
-            "BND_A_LAMPS": 0.9397,
-            "BND_SHOWERS": 0.0
+            "BND_A_LAMPS": 0.6709,
+            "BND_SHOWERS": 0.5424
           },
           "execution_timeline": [
             {
@@ -18733,16 +18783,16 @@
               "step": 2,
               "timestamp": "T+3s",
               "exec_sec": 3,
-              "util_id": "BND_U1",
-              "name": "A Heaven Sightline Smoke",
-              "util_type": "SMOKE",
-              "agent_archetype": "Brimstone / Viper",
+              "util_id": "BND_U6",
+              "name": "A Back-Site Haunt Recon",
+              "util_type": "RECON",
+              "agent_archetype": "Fade",
               "center_xy": [
-                73.0,
-                27.0
+                74.37,
+                20.44
               ],
-              "effect_radius": 8.6,
-              "cost_credits": 150
+              "effect_radius": 14.0,
+              "cost_credits": 0
             }
           ]
         },
@@ -18756,7 +18806,7 @@
             24.0
           ]
         },
-        "coach_server_room_brief": "[Sentinel Anchor Guild | Bind DEF] Stackelberg Optimal Call: A-Short + Showers Pinch -> A Site (Bypasses 36.7% off-site Op mass; Active Split Denial 97.7%; Map-Wide Neutralization 98.8%). Lineups: T+3s A Heaven Sightline Smoke (Brimstone / Viper) | T+3s A Showers Cross Cutoff Smoke (Viper / Brimstone) | T+3s A Back-Site Haunt Recon (Fade). Modeled Net Round Lift: +19.63% (incl. +2.36% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Sentinel Anchor Guild | Bind DEF] Stackelberg Optimal Call: A-Short + Showers Pinch -> A Site (Bypasses 36.7% off-site Op mass; Active Split Denial 97.7%; Map-Wide Neutralization 98.8%). Lineups: T+3s A Back-Site Haunt Recon (Fade) | T+3s A Heaven Sightline Smoke (Brimstone / Viper) | T+3s A Showers Cross Cutoff Smoke (Viper / Brimstone). Modeled Net Round Lift: +19.63% (incl. +2.36% T+3s Recon EVOI)."
       },
       "Sunset": {
         "profile": {
@@ -19056,7 +19106,7 @@
                 "markov_next_round_cliff_penalty": 0.0,
                 "projected_next_round_loss_bank": 3900,
                 "two_round_markov_net_lift": 0.0769,
-                "greedy_vs_exact_ratio": 1.0314,
+                "greedy_vs_exact_ratio": 1.0307,
                 "per_corridor_denial": {
                   "SUN_MID_TOP": 0.9384,
                   "SUN_A_ELBOW": 0.9399
@@ -19318,7 +19368,7 @@
                 "markov_next_round_cliff_penalty": 0.0124,
                 "projected_next_round_loss_bank": 3650,
                 "two_round_markov_net_lift": 0.0646,
-                "greedy_vs_exact_ratio": 1.0314,
+                "greedy_vs_exact_ratio": 1.0307,
                 "per_corridor_denial": {
                   "SUN_MID_TOP": 0.9384,
                   "SUN_A_ELBOW": 0.9399

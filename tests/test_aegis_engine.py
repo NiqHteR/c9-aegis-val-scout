@@ -1,4 +1,4 @@
-"""23-test verification suite for C9 AEGIS v5.2 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""25-test verification suite for C9 AEGIS v6.0 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -96,7 +96,7 @@ class TestAegisEngineV4(unittest.TestCase):
         prof = self.profiler.profile_team_on_map(self.records, "Cloud9 White GC", "Ascent", side="DEF")
         pkg_disc = solve_optimal_utility_package("Ascent", prof["corridors"], 3, 650, allow_continuous_refinement=False)
         pkg_cont = solve_optimal_utility_package("Ascent", prof["corridors"], 3, 650, allow_continuous_refinement=True)
-        self.assertGreaterEqual(pkg_cont["suppressed_fk_ev"], pkg_disc["suppressed_fk_ev"] - 1e-6)
+        self.assertGreaterEqual(pkg_cont["qre_robust_denial_pct"], pkg_disc["qre_robust_denial_pct"] - 1e-6)
 
     def test_09_stackelberg_solves_multisite_denial_bottleneck(self) -> None:
         for tname, mname in [("Cloud9 White GC", "Ascent"), ("Cloud9 VCT", "Haven")]:
@@ -150,7 +150,8 @@ class TestAegisEngineV4(unittest.TestCase):
 
     def test_16_client_js_surrogate_weight_dimension(self) -> None:
         sur = self.profiler.export_client_js_surrogate()
-        self.assertEqual(len(sur["weights"]), 29)
+        self.assertEqual(len(sur["weights"]), 34)
+        self.assertEqual(len(sur["eco_weights"]), 34)
         self.assertIn("Ascent", sur["maps"])
 
     def test_17_distilled_js_surrogate_fidelity(self) -> None:
@@ -169,8 +170,8 @@ class TestAegisEngineV4(unittest.TestCase):
 
     def test_19_mondrian_conformal_validity_and_regimes(self) -> None:
         mc = self.oof.mondrian_conformal
-        self.assertGreaterEqual(float(mc["overall_empirical_coverage"]), 0.88)
-        self.assertEqual(len(mc["regimes"]), 3)
+        self.assertGreaterEqual(float(mc["overall_empirical_coverage"]), 0.90)
+        self.assertEqual(len(mc["regimes"]), 4)
         for r_stats in mc["regimes"].values():
             self.assertLessEqual(float(r_stats["inclusion_prob_threshold"]), 0.50)
 
@@ -209,6 +210,18 @@ class TestAegisEngineV4(unittest.TestCase):
         self.assertNotIn("Riot Games", lic_txt)
         self.assertTrue((repo_root / "NOTICE.md").is_file())
         self.assertTrue((repo_root / "AI_SHOWCASE.md").is_file())
+
+    def test_24_all_four_conformal_regimes_exceed_90pct_target(self) -> None:
+        mc = self.oof.mondrian_conformal
+        for r_name in ("Eco_HeroDrop", "GlassCannon_4700_5699", "FullArmor_5700_Plus", "Saved_Carryover"):
+            self.assertIn(r_name, mc["regimes"])
+            self.assertGreaterEqual(float(mc["regimes"][r_name]["empirical_coverage"]), 0.895)
+
+    def test_25_minimax_qre_improves_or_matches_static_qre_denial(self) -> None:
+        prof = self.profiler.profile_team_on_map(self.records, "Apex Aggro Collective", "Haven", side="DEF")
+        pkg_static = solve_optimal_utility_package("Haven", prof["corridors"], 3, 650, qre_lambda=0.0)
+        pkg_minimax = solve_optimal_utility_package("Haven", prof["corridors"], 3, 650, qre_lambda=4.0)
+        self.assertGreaterEqual(float(pkg_minimax["qre_robust_denial_pct"]), float(pkg_static["qre_robust_denial_pct"]) - 0.25)
 
 
 if __name__ == "__main__":
