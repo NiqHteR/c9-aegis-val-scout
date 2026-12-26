@@ -2,4 +2,4 @@
 
 1. **Nested Out-of-Fold Calibration Guardrail**: Pre-round Operator prediction (`operator_profiler.py`) MUST use 5-Fold `StratifiedGroupKFold` grouped by `series_id`, fitting dual-space (probability + log-odds) SLSQP simplex weights strictly on the out-of-target 4 folds (`Brier < 0.047`, `ROC-AUC > 0.981`) with 1,000-iteration series-clustered bootstrap 95% confidence intervals.
 2. **Finite-Segment, Stackelberg & Markov Economy Invariant**: Tactical utility occlusion (`utility_optimizer.py`) projects circle centers onto finite sniper rays `[anchor -> target]`, applies bounded 2D Nelder-Mead coordinate polish (`||delta_xy||_2 <= 3.8`), evaluates `T+3s` zero-cost Recon `EVOI`, and prices next-round `3,900 cr` full-buy cliff risk.
-3. **Zero-GRID-Leak Compliance**: Never commit `.zst`, `.jsonl`, `.duckdb`, `.parquet`, or `meta/` files. Run `python scripts/check_license_clean.py` and the 28-test `unittest` suite on every iteration.
+3. **Zero-GRID-Leak Compliance**: Never commit `.zst`, `.jsonl`, `.duckdb`, `.parquet`, or `meta/` files. Run `python scripts/check_license_clean.py` and the 29-test `unittest` suite on every iteration.

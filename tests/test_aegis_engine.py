@@ -1,4 +1,4 @@
-"""28-test verification suite for C9 AEGIS v6.3 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""29-test verification suite for C9 AEGIS v6.4 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -226,15 +226,20 @@ class TestAegisEngineV4(unittest.TestCase):
 
 
     def test_26_markdown_docs_v6_metric_parity(self) -> None:
+        import json as _json
         repo_root = Path(__file__).resolve().parent.parent
+        rep_p = repo_root / 'dist' / 'scouting_report_v6.json'
+        rep = _json.loads(rep_p.read_text(encoding='utf-8'))
+        auc_str = f"{float(rep['oof_validation']['oof_roc_auc']):.5f}"
+        cov_str = f"{float(rep['oof_validation']['mondrian_conformal']['overall_empirical_coverage']) * 100.0:.2f}%"
+        mae_str = f"{float(rep['client_js_surrogate']['distillation_oof_mae']):.5f}"
         for rel_doc in ('README.md', 'docs/WORKFLOW_STORY.md', 'AI_SHOWCASE.md'):
             d_txt = (repo_root / rel_doc).read_text(encoding='utf-8')
-            self.assertIn('97.11%', d_txt)
-            self.assertIn('0.00854', d_txt)
-            self.assertNotIn('96.28%', d_txt)
-            self.assertNotIn('FreshBuy_4700_Plus', d_txt)
-
-
+            self.assertIn(auc_str, d_txt)
+            self.assertIn(cov_str, d_txt)
+            self.assertIn(mae_str, d_txt)
+            self.assertNotIn(' ext{Op}', d_txt)
+            self.assertNotIn(' lpha =', d_txt)
 
     def test_27_step1_v62_thumbnail_generated_and_license_clean(self) -> None:
         repo_root = Path(__file__).resolve().parent.parent
@@ -254,6 +259,22 @@ class TestAegisEngineV4(unittest.TestCase):
                 self.assertTrue(gi.is_git_lfs_pointer(lfs_stub))
             recs, _ = gi.ingest_grid_directory(Path(td))
             self.assertEqual(len(recs), 0)
+
+
+    def test_29_deep_grid_nested_actor_state_and_round_dedup(self) -> None:
+        import tempfile as _tf, json as _json
+        from aegis_scout.grid_ingestor import ingest_grid_directory
+        with _tf.TemporaryDirectory() as td:
+            fp = Path(td) / 'events_2629390_grid.jsonl'
+            ev_buy = {'events': [{'type': 'player-bought-item', 'actor': {'state': {'teamName': 'Cloud9 VCT', 'money': 5300, 'side': 'defender', 'position': {'x': 2100, 'y': -1400}}}, 'target': {'name': 'Operator'}, 'seriesState': {'games': [{'id': 'g1', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 4}]}]}}]}
+            ev_kill = {'events': [{'type': 'player-killed-player', 'actor': {'state': {'teamName': 'Cloud9 VCT', 'money': 600, 'side': 'defender'}}, 'weapon': {'name': 'Operator'}, 'seriesState': {'games': [{'id': 'g1', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 4}]}]}}]}
+            fp.write_text(_json.dumps(ev_buy) + '\n' + _json.dumps(ev_kill) + '\n', encoding='utf-8')
+            recs, meta = ingest_grid_directory(Path(td))
+            self.assertEqual(len(recs), 1)
+            self.assertEqual(recs[0].series_id, 'GRID_2629390')
+            self.assertEqual(recs[0].operator_fielded, 1)
+            self.assertEqual(recs[0].opening_kill_by_op, 1)
+            self.assertEqual(meta['distinct_grid_series'], 1)
 
 
 if __name__ == "__main__":

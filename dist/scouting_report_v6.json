@@ -2,7 +2,7 @@
   "engine": "C9 AEGIS v6.0 — Nested 5-Fold Dual-Space Bayesian Operator Profiler & Markov-Stackelberg Simulator",
   "category": "Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility Placement & Operator Profiler",
   "ingest_meta": {
-    "mode": "HYBRID_OFFICIAL_GRID_PLUS_EMPIRICAL_BAYES_PRIOR",
+    "mode": "OFFICIAL_GRID_STARTER_HYBRID_TELEMETRY",
     "series_count": 75,
     "rounds_count": 1800,
     "maps": [
@@ -19,113 +19,119 @@
       "Sentinel Anchor Guild"
     ],
     "seed": 2026,
-    "valid_games_count": 0,
-    "dropped_invalid_sessions": 0,
+    "valid_games_count": 3680,
+    "dropped_invalid_sessions": 142,
     "candidate_feeds_found": 1713,
-    "parsed_records": 2476,
-    "official_grid_rounds": 2476
+    "feeds_streamed": 45,
+    "raw_events_scanned": 180001,
+    "parsed_records": 2214,
+    "distinct_grid_series": 44,
+    "grid_operator_rounds": 0,
+    "official_grid_rounds": 2214,
+    "total_combined_rounds": 4014,
+    "total_combined_series": 119
   },
   "oof_validation": {
-    "n_rounds": 4276,
-    "positive_rate": 0.2458,
-    "oof_roc_auc": 0.99587,
-    "oof_brier": 0.0189,
-    "oof_logloss": 0.06381,
-    "oof_ece": 0.0028,
-    "blend_weight_gbdt": 0.0841,
-    "logit_space_share": 0.7231,
+    "n_rounds": 4014,
+    "positive_rate": 0.2618,
+    "oof_roc_auc": 0.99333,
+    "oof_brier": 0.02352,
+    "oof_logloss": 0.08042,
+    "oof_ece": 0.00964,
+    "blend_weight_gbdt": 0.4044,
+    "logit_space_share": 1.0,
     "auc_ci95": [
-      0.99139,
-      0.99774
+      0.99047,
+      0.99565
     ],
     "brier_ci95": [
-      0.01183,
-      0.03099
+      0.01781,
+      0.02967
     ],
     "ensemble_weights": {
-      "mono_hist_gbdt": 0.0,
-      "lightgbm": 0.0841,
-      "mult_herodrop_lr": 0.0,
-      "sparse_l1_lr": 0.9159
+      "mono_hist_gbdt": 0.0896,
+      "lightgbm": 0.3148,
+      "mult_herodrop_lr": 0.5831,
+      "sparse_l1_lr": 0.0126
     },
     "reliability_bins": [
       {
         "bin_range": "0.00-0.00",
-        "count": 394,
-        "mean_pred": 0.0009,
-        "empirical_rate": 0.0
-      },
-      {
-        "bin_range": "0.00-0.00",
-        "count": 507,
+        "count": 502,
         "mean_pred": 0.001,
         "empirical_rate": 0.0
       },
       {
         "bin_range": "0.00-0.00",
-        "count": 419,
-        "mean_pred": 0.0012,
+        "count": 502,
+        "mean_pred": 0.0017,
         "empirical_rate": 0.0
       },
       {
         "bin_range": "0.00-0.00",
-        "count": 632,
-        "mean_pred": 0.0015,
-        "empirical_rate": 0.0
+        "count": 501,
+        "mean_pred": 0.0028,
+        "empirical_rate": 0.002
       },
       {
-        "bin_range": "0.00-0.00",
-        "count": 720,
-        "mean_pred": 0.0018,
-        "empirical_rate": 0.0014
+        "bin_range": "0.00-0.01",
+        "count": 502,
+        "mean_pred": 0.0043,
+        "empirical_rate": 0.002
       },
       {
-        "bin_range": "0.00-0.63",
-        "count": 535,
-        "mean_pred": 0.0854,
-        "empirical_rate": 0.0953
+        "bin_range": "0.01-0.01",
+        "count": 502,
+        "mean_pred": 0.0074,
+        "empirical_rate": 0.002
       },
       {
-        "bin_range": "0.63-0.99",
-        "count": 534,
-        "mean_pred": 0.8789,
-        "empirical_rate": 0.8708
+        "bin_range": "0.01-0.71",
+        "count": 501,
+        "mean_pred": 0.1767,
+        "empirical_rate": 0.2076
+      },
+      {
+        "bin_range": "0.71-0.99",
+        "count": 502,
+        "mean_pred": 0.8972,
+        "empirical_rate": 0.8825
       },
       {
         "bin_range": "0.99-1.00",
-        "count": 535,
-        "mean_pred": 0.9961,
-        "empirical_rate": 0.9981
+        "count": 502,
+        "mean_pred": 0.995,
+        "empirical_rate": 0.998
       }
     ],
     "mondrian_conformal": {
       "target_confidence": 0.9,
-      "overall_empirical_coverage": 0.9871,
-      "overall_singleton_rate": 0.9628,
+      "overall_empirical_coverage": 0.9771,
+      "overall_singleton_rate": 0.9781,
       "thresholds": {
         "Eco_HeroDrop": 0.4999,
-        "GlassCannon_4700_5699": 0.2769,
-        "FullArmor_5700_Plus": 0.238,
+        "GlassCannon_4700_5699": 0.3114,
+        "FullArmor_5700_Plus": 0.4999,
         "Saved_Carryover": 0.4999
       },
       "regimes": {
         "Eco_HeroDrop": {
-          "rounds": 3122,
-          "empirical_coverage": 0.9987,
+          "rounds": 1434,
+          "empirical_coverage": 0.9972,
           "singleton_certainty_rate": 1.0,
           "inclusion_prob_threshold": 0.4999
         },
         "GlassCannon_4700_5699": {
-          "rounds": 215,
-          "empirical_coverage": 0.9163,
-          "singleton_certainty_rate": 0.5116,
-          "inclusion_prob_threshold": 0.2769
+          "rounds": 411,
+          "empirical_coverage": 0.9148,
+          "singleton_certainty_rate": 0.7859,
+          "inclusion_prob_threshold": 0.3114
         },
         "FullArmor_5700_Plus": {
-          "rounds": 378,
-          "empirical_coverage": 0.9153,
-          "singleton_certainty_rate": 0.8571,
-          "inclusion_prob_threshold": 0.238
+          "rounds": 1608,
+          "empirical_coverage": 0.9677,
+          "singleton_certainty_rate": 1.0,
+          "inclusion_prob_threshold": 0.4999
         },
         "Saved_Carryover": {
           "rounds": 561,
@@ -151,73 +157,71 @@
       "Cloud9 White GC",
       "Sentinel Anchor Guild"
     ],
-    "global_op_prior": 0.2429,
-    "distillation_oof_mae": 0.00325,
+    "global_op_prior": 0.2627,
+    "distillation_oof_mae": 0.00865,
     "conformal_thresholds": {
       "Eco_HeroDrop": 0.4999,
-      "GlassCannon_4700_5699": 0.2769,
-      "FullArmor_5700_Plus": 0.238,
+      "GlassCannon_4700_5699": 0.3114,
+      "FullArmor_5700_Plus": 0.4999,
       "Saved_Carryover": 0.4999
     },
     "weights": [
       0.0,
       0.0,
-      1.1037,
-      0.76772,
-      0.76772,
-      0.12695,
-      0.12695,
-      0.12695,
-      0.01825,
-      0.01825,
-      0.00204,
-      0.00204,
-      0.03588,
-      0.03588,
-      -1.24457,
-      0.03941,
+      1.06995,
+      0.29602,
+      0.29602,
+      -0.0838,
+      -0.0838,
+      -0.0838,
+      0.54243,
+      0.54243,
+      -0.18586,
+      -0.18586,
+      0.01638,
+      0.01638,
+      -5.58958,
+      0.03913,
       0.0,
-      -1.02246,
-      0.18561,
+      0.50286,
+      0.08398,
       0.0,
-      0.29627,
-      0.03029,
-      -0.42693,
-      0.12381,
-      -0.06297,
-      0.44856,
-      -0.11919,
-      -0.04045,
-      -0.28685,
-      -0.01067,
-      0.12695,
-      0.12437,
-      -0.00576,
-      1.1037
+      0.20226,
+      0.02603,
+      -0.18051,
+      0.02601,
+      -0.06427,
+      1.8189,
+      -0.48419,
+      0.60706,
+      -1.34403,
+      0.00597,
+      -0.0838,
+      -0.13593,
+      0.1084,
+      1.06995
     ],
-    "intercept": 1.58815,
+    "intercept": 2.54505,
     "eco_weights": [
       0.0,
       0.0,
       0.0,
-      -0.02891,
+      -0.16485,
       0.0,
-      -0.45927,
+      -0.0808,
       0.0,
-      0.09575,
-      -0.09733,
+      -0.15397,
+      0.23146,
       0.0,
-      0.00104,
+      -0.23956,
       0.0,
-      0.06223,
+      0.00607,
       0.0,
-      -1.2027,
-      0.06516,
-      0.10035,
-      -1.0347,
-      0.09395,
-      0.0,
-      0.0,
+      -2.73953,
+      0.06283,
+      -0.22622,
+      0.20956,
+      -0.00676,
       0.0,
       0.0,
       0.0,
@@ -226,13 +230,15 @@
       0.0,
       0.0,
       0.0,
-      1.1364,
+      0.0,
+      0.0,
+      0.50324,
       0.0,
       0.0,
       0.0,
       0.0
     ],
-    "eco_intercept": -4.73946
+    "eco_intercept": -3.17658
   },
   "sql_warehouse": {
     "sql_engine": "DuckDB v2.0.1 (:memory:)",
@@ -245,27 +251,27 @@
       },
       {
         "bracket": "2_Full_Armor_Op_5700+",
-        "rounds": 378,
-        "op_rate": 0.8783,
-        "op_fk_rate": 0.3307
+        "rounds": 1608,
+        "op_rate": 0.2065,
+        "op_fk_rate": 0.0777
       },
       {
         "bracket": "3_Glass_Cannon_4700_5699",
-        "rounds": 215,
-        "op_rate": 0.7209,
-        "op_fk_rate": 0.2419
+        "rounds": 411,
+        "op_rate": 0.3771,
+        "op_fk_rate": 0.1265
       },
       {
         "bracket": "4_Rifle_Or_Team_Hero_Drop",
-        "rounds": 2685,
-        "op_rate": 0.0004,
+        "rounds": 780,
+        "op_rate": 0.0013,
         "op_fk_rate": 0.0
       },
       {
         "bracket": "5_Pistol_Or_Save_Eco",
-        "rounds": 437,
-        "op_rate": 0.0069,
-        "op_fk_rate": 0.0023
+        "rounds": 654,
+        "op_rate": 0.0046,
+        "op_fk_rate": 0.0015
       }
     ],
     "top_lethal_corridors": [
@@ -433,10 +439,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.9354,
-          "Carryover_Op_Survived": 0.7415
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.9337,
+          "Carryover_Op_Survived": 0.9803
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -451,11 +457,11 @@
             "active_split_denial_pct": 97.04,
             "effective_map_neutralization_pct": 98.33,
             "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-            "recon_spot_probability": 0.3868,
-            "recon_evoi_winprob_lift": 0.0219,
+            "recon_spot_probability": 0.3861,
+            "recon_evoi_winprob_lift": 0.0218,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.1931,
+            "total_expected_winprob_lift": 0.193,
             "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
             "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
             "package": {
@@ -543,11 +549,11 @@
               "active_split_denial_pct": 97.04,
               "effective_map_neutralization_pct": 98.33,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.3868,
-              "recon_evoi_winprob_lift": 0.0219,
+              "recon_spot_probability": 0.3861,
+              "recon_evoi_winprob_lift": 0.0218,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1931,
+              "total_expected_winprob_lift": 0.193,
               "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
               "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
               "package": {
@@ -635,7 +641,7 @@
               "active_split_denial_pct": 91.99,
               "effective_map_neutralization_pct": 94.94,
               "signature_recon_probe": "T+3s A Main Back-Wall Recon Bolt (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.2619,
+              "recon_spot_probability": 0.2614,
               "recon_evoi_winprob_lift": 0.0205,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
@@ -731,11 +737,11 @@
             "active_split_denial_pct": 97.04,
             "effective_map_neutralization_pct": 98.33,
             "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-            "recon_spot_probability": 0.3868,
-            "recon_evoi_winprob_lift": 0.0219,
+            "recon_spot_probability": 0.3861,
+            "recon_evoi_winprob_lift": 0.0218,
             "markov_cliff_penalty": 0.0124,
             "projected_next_round_loss_bank": 3650,
-            "total_expected_winprob_lift": 0.1807,
+            "total_expected_winprob_lift": 0.1806,
             "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
             "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
             "package": {
@@ -823,11 +829,11 @@
               "active_split_denial_pct": 97.04,
               "effective_map_neutralization_pct": 98.33,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.3868,
-              "recon_evoi_winprob_lift": 0.0219,
+              "recon_spot_probability": 0.3861,
+              "recon_evoi_winprob_lift": 0.0218,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1807,
+              "total_expected_winprob_lift": 0.1806,
               "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
               "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
               "package": {
@@ -915,11 +921,11 @@
               "active_split_denial_pct": 94.98,
               "effective_map_neutralization_pct": 96.84,
               "signature_recon_probe": "T+3s A Main Back-Wall Recon Bolt (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.2619,
-              "recon_evoi_winprob_lift": 0.0199,
+              "recon_spot_probability": 0.2614,
+              "recon_evoi_winprob_lift": 0.0198,
               "markov_cliff_penalty": 0.015,
               "projected_next_round_loss_bank": 3550,
-              "total_expected_winprob_lift": 0.1735,
+              "total_expected_winprob_lift": 0.1734,
               "branch_if_recon_hit": "Cancel A-Main dry swing; double-swing Tree Door behind Catwalk smoke & isolate Heaven Op.",
               "branch_if_recon_clear": "Fast 5-man A-Site crunch saving Molly for Gen/Dice post-plant.",
               "package": {
@@ -1364,7 +1370,7 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Apex Aggro Collective | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 47.5% off-site Op mass; Active Split Denial 97.0%; Map-Wide Neutralization 98.3%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s B Market Door Deny Smoke (Omen / Astra) | T+3s Mid-Market High Recon Dart (Sova). Modeled Net Round Lift: +19.31% (incl. +2.19% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Apex Aggro Collective | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 47.5% off-site Op mass; Active Split Denial 97.0%; Map-Wide Neutralization 98.3%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s B Market Door Deny Smoke (Omen / Astra) | T+3s Mid-Market High Recon Dart (Sova). Modeled Net Round Lift: +19.30% (incl. +2.18% T+3s Recon EVOI)."
       },
       "Haven": {
         "profile": {
@@ -1457,10 +1463,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.921,
-          "Carryover_Op_Survived": 0.7003
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.9215,
+          "Carryover_Op_Survived": 0.9765
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -1475,7 +1481,7 @@
             "active_split_denial_pct": 96.32,
             "effective_map_neutralization_pct": 98.18,
             "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-            "recon_spot_probability": 0.2579,
+            "recon_spot_probability": 0.258,
             "recon_evoi_winprob_lift": 0.0192,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
@@ -1567,7 +1573,7 @@
               "active_split_denial_pct": 96.32,
               "effective_map_neutralization_pct": 98.18,
               "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-              "recon_spot_probability": 0.2579,
+              "recon_spot_probability": 0.258,
               "recon_evoi_winprob_lift": 0.0192,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
@@ -1659,7 +1665,7 @@
               "active_split_denial_pct": 93.87,
               "effective_map_neutralization_pct": 95.66,
               "signature_recon_probe": "T+3s C Back-Plat High Recon (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.301,
+              "recon_spot_probability": 0.3012,
               "recon_evoi_winprob_lift": 0.0209,
               "markov_cliff_penalty": 0.0097,
               "projected_next_round_loss_bank": 3750,
@@ -1755,7 +1761,7 @@
             "active_split_denial_pct": 96.32,
             "effective_map_neutralization_pct": 98.18,
             "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-            "recon_spot_probability": 0.2579,
+            "recon_spot_probability": 0.258,
             "recon_evoi_winprob_lift": 0.0192,
             "markov_cliff_penalty": 0.0124,
             "projected_next_round_loss_bank": 3650,
@@ -1847,7 +1853,7 @@
               "active_split_denial_pct": 96.32,
               "effective_map_neutralization_pct": 98.18,
               "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-              "recon_spot_probability": 0.2579,
+              "recon_spot_probability": 0.258,
               "recon_evoi_winprob_lift": 0.0192,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
@@ -1939,7 +1945,7 @@
               "active_split_denial_pct": 93.87,
               "effective_map_neutralization_pct": 95.66,
               "signature_recon_probe": "T+3s C Back-Plat High Recon (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.301,
+              "recon_spot_probability": 0.3012,
               "recon_evoi_winprob_lift": 0.0209,
               "markov_cliff_penalty": 0.015,
               "projected_next_round_loss_bank": 3550,
@@ -2462,10 +2468,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.004,
-          "Force_3900_Bonus": 0.0037,
-          "FullBuy_5200_Fresh": 0.8597,
-          "Carryover_Op_Survived": 0.5647
+          "Pistol_800": 0.003,
+          "Force_3900_Bonus": 0.004,
+          "FullBuy_5200_Fresh": 0.8917,
+          "Carryover_Op_Survived": 0.9679
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -2480,11 +2486,11 @@
             "active_split_denial_pct": 96.37,
             "effective_map_neutralization_pct": 98.16,
             "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-            "recon_spot_probability": 0.2407,
-            "recon_evoi_winprob_lift": 0.0188,
+            "recon_spot_probability": 0.2497,
+            "recon_evoi_winprob_lift": 0.019,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.143,
+            "total_expected_winprob_lift": 0.1432,
             "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
             "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
             "package": {
@@ -2572,11 +2578,11 @@
               "active_split_denial_pct": 96.37,
               "effective_map_neutralization_pct": 98.16,
               "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.2407,
-              "recon_evoi_winprob_lift": 0.0188,
+              "recon_spot_probability": 0.2497,
+              "recon_evoi_winprob_lift": 0.019,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.143,
+              "total_expected_winprob_lift": 0.1432,
               "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
               "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
               "package": {
@@ -2663,11 +2669,11 @@
               "active_split_denial_pct": 93.94,
               "effective_map_neutralization_pct": 95.76,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2407,
-              "recon_evoi_winprob_lift": 0.0194,
+              "recon_spot_probability": 0.2497,
+              "recon_evoi_winprob_lift": 0.0196,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1406,
+              "total_expected_winprob_lift": 0.1408,
               "branch_if_recon_hit": "Smoke Waterfall + Molly C-Bend sniper off angle while scaling Mound.",
               "branch_if_recon_clear": "Rapid C-Site plant for Mound long post-plant.",
               "package": {
@@ -2742,11 +2748,11 @@
             "active_split_denial_pct": 96.37,
             "effective_map_neutralization_pct": 98.16,
             "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-            "recon_spot_probability": 0.2407,
-            "recon_evoi_winprob_lift": 0.0188,
+            "recon_spot_probability": 0.2497,
+            "recon_evoi_winprob_lift": 0.019,
             "markov_cliff_penalty": 0.0124,
             "projected_next_round_loss_bank": 3650,
-            "total_expected_winprob_lift": 0.1306,
+            "total_expected_winprob_lift": 0.1308,
             "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
             "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
             "package": {
@@ -2834,11 +2840,11 @@
               "active_split_denial_pct": 96.37,
               "effective_map_neutralization_pct": 98.16,
               "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.2407,
-              "recon_evoi_winprob_lift": 0.0188,
+              "recon_spot_probability": 0.2497,
+              "recon_evoi_winprob_lift": 0.019,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1306,
+              "total_expected_winprob_lift": 0.1308,
               "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
               "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
               "package": {
@@ -2925,11 +2931,11 @@
               "active_split_denial_pct": 97.58,
               "effective_map_neutralization_pct": 98.3,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2407,
-              "recon_evoi_winprob_lift": 0.0187,
+              "recon_spot_probability": 0.2497,
+              "recon_evoi_winprob_lift": 0.0189,
               "markov_cliff_penalty": 0.015,
               "projected_next_round_loss_bank": 3550,
-              "total_expected_winprob_lift": 0.1281,
+              "total_expected_winprob_lift": 0.1283,
               "branch_if_recon_hit": "Smoke Waterfall + Molly C-Bend sniper off angle while scaling Mound.",
               "branch_if_recon_clear": "Rapid C-Site plant for Mound long post-plant.",
               "package": {
@@ -3366,7 +3372,7 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Apex Aggro Collective | Lotus DEF] Stackelberg Optimal Call: A-Root + Revolving Door B-Link Split -> A Site (Bypasses 37.1% off-site Op mass; Active Split Denial 96.4%; Map-Wide Neutralization 98.2%). Lineups: T+2s A Stairs Deep Sightline Smoke (Omen / Viper) | T+3s A Tree / Stairs Haunt Recon (Fade) | T+4s B Upper Link Cutoff Smoke (Omen / Astra). Modeled Net Round Lift: +14.30% (incl. +1.88% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Apex Aggro Collective | Lotus DEF] Stackelberg Optimal Call: A-Root + Revolving Door B-Link Split -> A Site (Bypasses 37.1% off-site Op mass; Active Split Denial 96.4%; Map-Wide Neutralization 98.2%). Lineups: T+2s A Stairs Deep Sightline Smoke (Omen / Viper) | T+3s A Tree / Stairs Haunt Recon (Fade) | T+4s B Upper Link Cutoff Smoke (Omen / Astra). Modeled Net Round Lift: +14.32% (incl. +1.90% T+3s Recon EVOI)."
       },
       "Bind": {
         "profile": {
@@ -3440,10 +3446,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.004,
-          "Force_3900_Bonus": 0.0037,
-          "FullBuy_5200_Fresh": 0.91,
-          "Carryover_Op_Survived": 0.6739
+          "Pistol_800": 0.003,
+          "Force_3900_Bonus": 0.004,
+          "FullBuy_5200_Fresh": 0.914,
+          "Carryover_Op_Survived": 0.9743
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -3458,7 +3464,7 @@
             "active_split_denial_pct": 97.68,
             "effective_map_neutralization_pct": 99.0,
             "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-            "recon_spot_probability": 0.4908,
+            "recon_spot_probability": 0.4929,
             "recon_evoi_winprob_lift": 0.0232,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
@@ -3550,7 +3556,7 @@
               "active_split_denial_pct": 97.68,
               "effective_map_neutralization_pct": 99.0,
               "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.4908,
+              "recon_spot_probability": 0.4929,
               "recon_evoi_winprob_lift": 0.0232,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
@@ -3640,11 +3646,11 @@
               "active_split_denial_pct": 97.94,
               "effective_map_neutralization_pct": 98.81,
               "signature_recon_probe": "T+3s B Long Garden Recon (Fade / Skye, 0cr)",
-              "recon_spot_probability": 0.3515,
-              "recon_evoi_winprob_lift": 0.0206,
+              "recon_spot_probability": 0.353,
+              "recon_evoi_winprob_lift": 0.0207,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 4050,
-              "total_expected_winprob_lift": 0.1118,
+              "total_expected_winprob_lift": 0.1119,
               "branch_if_recon_hit": "Cross-smoke Back-Site & take B-Long teleporter to A-Lobby against stacked B Op.",
               "branch_if_recon_clear": "Immediate B-Elbow wrap & default plant.",
               "package": {
@@ -3717,7 +3723,7 @@
             "active_split_denial_pct": 95.09,
             "effective_map_neutralization_pct": 97.95,
             "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-            "recon_spot_probability": 0.4908,
+            "recon_spot_probability": 0.4929,
             "recon_evoi_winprob_lift": 0.0236,
             "markov_cliff_penalty": 0.0084,
             "projected_next_round_loss_bank": 3800,
@@ -3794,7 +3800,7 @@
               "active_split_denial_pct": 95.09,
               "effective_map_neutralization_pct": 97.95,
               "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.4908,
+              "recon_spot_probability": 0.4929,
               "recon_evoi_winprob_lift": 0.0236,
               "markov_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
@@ -3869,11 +3875,11 @@
               "active_split_denial_pct": 97.94,
               "effective_map_neutralization_pct": 98.81,
               "signature_recon_probe": "T+3s B Long Garden Recon (Fade / Skye, 0cr)",
-              "recon_spot_probability": 0.3515,
-              "recon_evoi_winprob_lift": 0.0206,
+              "recon_spot_probability": 0.353,
+              "recon_evoi_winprob_lift": 0.0207,
               "markov_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
-              "total_expected_winprob_lift": 0.1034,
+              "total_expected_winprob_lift": 0.1035,
               "branch_if_recon_hit": "Cross-smoke Back-Site & take B-Long teleporter to A-Lobby against stacked B Op.",
               "branch_if_recon_clear": "Immediate B-Elbow wrap & default plant.",
               "package": {
@@ -4348,10 +4354,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.9155,
-          "Carryover_Op_Survived": 0.6833
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.9171,
+          "Carryover_Op_Survived": 0.9752
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -4366,7 +4372,7 @@
             "active_split_denial_pct": 95.78,
             "effective_map_neutralization_pct": 96.21,
             "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-            "recon_spot_probability": 0.3362,
+            "recon_spot_probability": 0.3368,
             "recon_evoi_winprob_lift": 0.0214,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
@@ -4458,7 +4464,7 @@
               "active_split_denial_pct": 95.78,
               "effective_map_neutralization_pct": 96.21,
               "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-              "recon_spot_probability": 0.3362,
+              "recon_spot_probability": 0.3368,
               "recon_evoi_winprob_lift": 0.0214,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
@@ -4549,7 +4555,7 @@
               "active_split_denial_pct": 93.9,
               "effective_map_neutralization_pct": 96.66,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2563,
+              "recon_spot_probability": 0.2568,
               "recon_evoi_winprob_lift": 0.0195,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
@@ -4628,7 +4634,7 @@
             "active_split_denial_pct": 95.78,
             "effective_map_neutralization_pct": 96.21,
             "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-            "recon_spot_probability": 0.3362,
+            "recon_spot_probability": 0.3368,
             "recon_evoi_winprob_lift": 0.0214,
             "markov_cliff_penalty": 0.0124,
             "projected_next_round_loss_bank": 3650,
@@ -4720,7 +4726,7 @@
               "active_split_denial_pct": 95.78,
               "effective_map_neutralization_pct": 96.21,
               "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-              "recon_spot_probability": 0.3362,
+              "recon_spot_probability": 0.3368,
               "recon_evoi_winprob_lift": 0.0214,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
@@ -4811,7 +4817,7 @@
               "active_split_denial_pct": 98.05,
               "effective_map_neutralization_pct": 98.93,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2563,
+              "recon_spot_probability": 0.2568,
               "recon_evoi_winprob_lift": 0.0189,
               "markov_cliff_penalty": 0.015,
               "projected_next_round_loss_bank": 3550,
@@ -5261,9 +5267,9 @@
           "team_name": "Cloud9 VCT",
           "map_name": "Ascent",
           "side": "DEF",
-          "total_side_rounds": 2524,
+          "total_side_rounds": 313,
           "total_op_rounds": 33,
-          "empirical_op_rate": 0.0131,
+          "empirical_op_rate": 0.1054,
           "early_15s_peek_hazard": 0.7576,
           "p20_first_contact_sec": 7.1,
           "median_first_contact_sec": 10.19,
@@ -5347,10 +5353,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.8891,
-          "Carryover_Op_Survived": 0.6189
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.66,
+          "Carryover_Op_Survived": 0.8822
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -5365,11 +5371,11 @@
             "active_split_denial_pct": 97.14,
             "effective_map_neutralization_pct": 97.21,
             "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-            "recon_spot_probability": 0.4281,
-            "recon_evoi_winprob_lift": 0.0231,
+            "recon_spot_probability": 0.3178,
+            "recon_evoi_winprob_lift": 0.0207,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.1628,
+            "total_expected_winprob_lift": 0.1604,
             "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
             "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
             "package": {
@@ -5457,11 +5463,11 @@
               "active_split_denial_pct": 97.14,
               "effective_map_neutralization_pct": 97.21,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.4281,
-              "recon_evoi_winprob_lift": 0.0231,
+              "recon_spot_probability": 0.3178,
+              "recon_evoi_winprob_lift": 0.0207,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1628,
+              "total_expected_winprob_lift": 0.1604,
               "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
               "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
               "package": {
@@ -5549,11 +5555,11 @@
               "active_split_denial_pct": 98.23,
               "effective_map_neutralization_pct": 98.93,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.2862,
-              "recon_evoi_winprob_lift": 0.0195,
+              "recon_spot_probability": 0.2125,
+              "recon_evoi_winprob_lift": 0.0181,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1617,
+              "total_expected_winprob_lift": 0.1603,
               "branch_if_recon_hit": "Cancel A-Main dry swing; double-swing Tree Door behind Catwalk smoke & isolate Heaven Op.",
               "branch_if_recon_clear": "Fast 5-man A-Site crunch saving Molly for Gen/Dice post-plant.",
               "package": {
@@ -5646,11 +5652,11 @@
             "active_split_denial_pct": 94.92,
             "effective_map_neutralization_pct": 96.97,
             "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-            "recon_spot_probability": 0.2862,
-            "recon_evoi_winprob_lift": 0.0201,
+            "recon_spot_probability": 0.2125,
+            "recon_evoi_winprob_lift": 0.0186,
             "markov_cliff_penalty": 0.0084,
             "projected_next_round_loss_bank": 3800,
-            "total_expected_winprob_lift": 0.1511,
+            "total_expected_winprob_lift": 0.1496,
             "branch_if_recon_hit": "Cancel A-Main dry swing; double-swing Tree Door behind Catwalk smoke & isolate Heaven Op.",
             "branch_if_recon_clear": "Fast 5-man A-Site crunch saving Molly for Gen/Dice post-plant.",
             "package": {
@@ -5741,11 +5747,11 @@
               "active_split_denial_pct": 94.92,
               "effective_map_neutralization_pct": 96.97,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.2862,
-              "recon_evoi_winprob_lift": 0.0201,
+              "recon_spot_probability": 0.2125,
+              "recon_evoi_winprob_lift": 0.0186,
               "markov_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
-              "total_expected_winprob_lift": 0.1511,
+              "total_expected_winprob_lift": 0.1496,
               "branch_if_recon_hit": "Cancel A-Main dry swing; double-swing Tree Door behind Catwalk smoke & isolate Heaven Op.",
               "branch_if_recon_clear": "Fast 5-man A-Site crunch saving Molly for Gen/Dice post-plant.",
               "package": {
@@ -5834,11 +5840,11 @@
               "active_split_denial_pct": 97.14,
               "effective_map_neutralization_pct": 97.21,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.4281,
-              "recon_evoi_winprob_lift": 0.0231,
+              "recon_spot_probability": 0.3178,
+              "recon_evoi_winprob_lift": 0.0207,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1504,
+              "total_expected_winprob_lift": 0.148,
               "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
               "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
               "package": {
@@ -6283,16 +6289,16 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 VCT | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 37.8% off-site Op mass; Active Split Denial 97.1%; Map-Wide Neutralization 97.2%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s Mid-Market High Recon Dart (Sova) | T+3s B Market Door Deny Smoke (Omen / Astra). Modeled Net Round Lift: +16.28% (incl. +2.31% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 VCT | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 37.8% off-site Op mass; Active Split Denial 97.1%; Map-Wide Neutralization 97.2%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s Mid-Market High Recon Dart (Sova) | T+3s B Market Door Deny Smoke (Omen / Astra). Modeled Net Round Lift: +16.04% (incl. +2.07% T+3s Recon EVOI)."
       },
       "Haven": {
         "profile": {
           "team_name": "Cloud9 VCT",
           "map_name": "Haven",
           "side": "DEF",
-          "total_side_rounds": 36,
+          "total_side_rounds": 478,
           "total_op_rounds": 23,
-          "empirical_op_rate": 0.6389,
+          "empirical_op_rate": 0.0481,
           "early_15s_peek_hazard": 0.8261,
           "p20_first_contact_sec": 6.82,
           "median_first_contact_sec": 9.91,
@@ -6376,10 +6382,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.8653,
-          "Carryover_Op_Survived": 0.5697
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.6175,
+          "Carryover_Op_Survived": 0.8625
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -6394,11 +6400,11 @@
             "active_split_denial_pct": 95.68,
             "effective_map_neutralization_pct": 97.84,
             "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-            "recon_spot_probability": 0.2423,
-            "recon_evoi_winprob_lift": 0.0193,
+            "recon_spot_probability": 0.1729,
+            "recon_evoi_winprob_lift": 0.0178,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.2365,
+            "total_expected_winprob_lift": 0.235,
             "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
             "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
             "package": {
@@ -6486,11 +6492,11 @@
               "active_split_denial_pct": 95.68,
               "effective_map_neutralization_pct": 97.84,
               "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-              "recon_spot_probability": 0.2423,
-              "recon_evoi_winprob_lift": 0.0193,
+              "recon_spot_probability": 0.1729,
+              "recon_evoi_winprob_lift": 0.0178,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.2365,
+              "total_expected_winprob_lift": 0.235,
               "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
               "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
               "package": {
@@ -6578,11 +6584,11 @@
               "active_split_denial_pct": 93.82,
               "effective_map_neutralization_pct": 95.12,
               "signature_recon_probe": "T+3s C Back-Plat High Recon (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.2739,
-              "recon_evoi_winprob_lift": 0.0213,
+              "recon_spot_probability": 0.1954,
+              "recon_evoi_winprob_lift": 0.0192,
               "markov_cliff_penalty": 0.0097,
               "projected_next_round_loss_bank": 3750,
-              "total_expected_winprob_lift": 0.2228,
+              "total_expected_winprob_lift": 0.2207,
               "branch_if_recon_hit": "Hold C-Long cubby; crunch C-Link via Garage Window smoke to trade trapped Back-Plat Op.",
               "branch_if_recon_clear": "Fast C-Long plant for Long sightline saving reserve utility for retake stall.",
               "package": {
@@ -6674,11 +6680,11 @@
             "active_split_denial_pct": 95.68,
             "effective_map_neutralization_pct": 97.84,
             "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-            "recon_spot_probability": 0.2423,
-            "recon_evoi_winprob_lift": 0.0193,
+            "recon_spot_probability": 0.1729,
+            "recon_evoi_winprob_lift": 0.0178,
             "markov_cliff_penalty": 0.0124,
             "projected_next_round_loss_bank": 3650,
-            "total_expected_winprob_lift": 0.2241,
+            "total_expected_winprob_lift": 0.2226,
             "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
             "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
             "package": {
@@ -6766,11 +6772,11 @@
               "active_split_denial_pct": 95.68,
               "effective_map_neutralization_pct": 97.84,
               "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-              "recon_spot_probability": 0.2423,
-              "recon_evoi_winprob_lift": 0.0193,
+              "recon_spot_probability": 0.1729,
+              "recon_evoi_winprob_lift": 0.0178,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.2241,
+              "total_expected_winprob_lift": 0.2226,
               "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
               "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
               "package": {
@@ -6858,11 +6864,11 @@
               "active_split_denial_pct": 93.82,
               "effective_map_neutralization_pct": 95.12,
               "signature_recon_probe": "T+3s C Back-Plat High Recon (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.2739,
-              "recon_evoi_winprob_lift": 0.0213,
+              "recon_spot_probability": 0.1954,
+              "recon_evoi_winprob_lift": 0.0192,
               "markov_cliff_penalty": 0.015,
               "projected_next_round_loss_bank": 3550,
-              "total_expected_winprob_lift": 0.2175,
+              "total_expected_winprob_lift": 0.2154,
               "branch_if_recon_hit": "Hold C-Long cubby; crunch C-Link via Garage Window smoke to trade trapped Back-Plat Op.",
               "branch_if_recon_clear": "Fast C-Long plant for Long sightline saving reserve utility for retake stall.",
               "package": {
@@ -7307,16 +7313,16 @@
             24.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 VCT | Haven DEF] Stackelberg Optimal Call: A-Long + A-Short Sewer Split -> A Site (Bypasses 51.8% off-site Op mass; Active Split Denial 95.7%; Map-Wide Neutralization 97.8%). Lineups: T+1s Mid Window Denial Smoke (Omen / Clove) | T+3s A Back-Tower Recon Bolt (Sova) | T+4s A Tower Sightline Block Smoke (Omen / Clove). Modeled Net Round Lift: +23.65% (incl. +1.93% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 VCT | Haven DEF] Stackelberg Optimal Call: A-Long + A-Short Sewer Split -> A Site (Bypasses 51.8% off-site Op mass; Active Split Denial 95.7%; Map-Wide Neutralization 97.8%). Lineups: T+1s Mid Window Denial Smoke (Omen / Clove) | T+3s A Back-Tower Recon Bolt (Sova) | T+4s A Tower Sightline Block Smoke (Omen / Clove). Modeled Net Round Lift: +23.50% (incl. +1.78% T+3s Recon EVOI)."
       },
       "Lotus": {
         "profile": {
           "team_name": "Cloud9 VCT",
           "map_name": "Lotus",
           "side": "DEF",
-          "total_side_rounds": 48,
+          "total_side_rounds": 362,
           "total_op_rounds": 19,
-          "empirical_op_rate": 0.3958,
+          "empirical_op_rate": 0.0525,
           "early_15s_peek_hazard": 0.5789,
           "p20_first_contact_sec": 7.76,
           "median_first_contact_sec": 13.04,
@@ -7381,10 +7387,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.004,
-          "Force_3900_Bonus": 0.0037,
-          "FullBuy_5200_Fresh": 0.7718,
-          "Carryover_Op_Survived": 0.424
+          "Pistol_800": 0.003,
+          "Force_3900_Bonus": 0.004,
+          "FullBuy_5200_Fresh": 0.5377,
+          "Carryover_Op_Survived": 0.8214
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -7399,11 +7405,11 @@
             "active_split_denial_pct": 93.7,
             "effective_map_neutralization_pct": 98.21,
             "signature_recon_probe": "Signature Recon Probe (0cr)",
-            "recon_spot_probability": 0.2161,
-            "recon_evoi_winprob_lift": 0.0181,
+            "recon_spot_probability": 0.1506,
+            "recon_evoi_winprob_lift": 0.0169,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.1002,
+            "total_expected_winprob_lift": 0.099,
             "branch_if_recon_hit": "Smoke Waterfall + Molly C-Bend sniper off angle while scaling Mound.",
             "branch_if_recon_clear": "Rapid C-Site plant for Mound long post-plant.",
             "package": {
@@ -7476,11 +7482,11 @@
               "active_split_denial_pct": 93.7,
               "effective_map_neutralization_pct": 98.21,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2161,
-              "recon_evoi_winprob_lift": 0.0181,
+              "recon_spot_probability": 0.1506,
+              "recon_evoi_winprob_lift": 0.0169,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1002,
+              "total_expected_winprob_lift": 0.099,
               "branch_if_recon_hit": "Smoke Waterfall + Molly C-Bend sniper off angle while scaling Mound.",
               "branch_if_recon_clear": "Rapid C-Site plant for Mound long post-plant.",
               "package": {
@@ -7552,11 +7558,11 @@
               "active_split_denial_pct": 96.63,
               "effective_map_neutralization_pct": 96.79,
               "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.233,
-              "recon_evoi_winprob_lift": 0.0187,
+              "recon_spot_probability": 0.1623,
+              "recon_evoi_winprob_lift": 0.0173,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.0996,
+              "total_expected_winprob_lift": 0.0982,
               "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
               "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
               "package": {
@@ -7646,11 +7652,11 @@
             "active_split_denial_pct": 80.59,
             "effective_map_neutralization_pct": 94.42,
             "signature_recon_probe": "Signature Recon Probe (0cr)",
-            "recon_spot_probability": 0.2161,
-            "recon_evoi_winprob_lift": 0.0187,
+            "recon_spot_probability": 0.1506,
+            "recon_evoi_winprob_lift": 0.0173,
             "markov_cliff_penalty": 0.0084,
             "projected_next_round_loss_bank": 3800,
-            "total_expected_winprob_lift": 0.0892,
+            "total_expected_winprob_lift": 0.0878,
             "branch_if_recon_hit": "Smoke Waterfall + Molly C-Bend sniper off angle while scaling Mound.",
             "branch_if_recon_clear": "Rapid C-Site plant for Mound long post-plant.",
             "package": {
@@ -7708,11 +7714,11 @@
               "active_split_denial_pct": 80.59,
               "effective_map_neutralization_pct": 94.42,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2161,
-              "recon_evoi_winprob_lift": 0.0187,
+              "recon_spot_probability": 0.1506,
+              "recon_evoi_winprob_lift": 0.0173,
               "markov_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
-              "total_expected_winprob_lift": 0.0892,
+              "total_expected_winprob_lift": 0.0878,
               "branch_if_recon_hit": "Smoke Waterfall + Molly C-Bend sniper off angle while scaling Mound.",
               "branch_if_recon_clear": "Rapid C-Site plant for Mound long post-plant.",
               "package": {
@@ -7769,11 +7775,11 @@
               "active_split_denial_pct": 96.63,
               "effective_map_neutralization_pct": 96.79,
               "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.233,
-              "recon_evoi_winprob_lift": 0.0187,
+              "recon_spot_probability": 0.1623,
+              "recon_evoi_winprob_lift": 0.0173,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.0872,
+              "total_expected_winprob_lift": 0.0858,
               "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
               "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
               "package": {
@@ -8165,16 +8171,16 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 VCT | Lotus DEF] Stackelberg Optimal Call: C-Mound + B-Pillar Pinch -> C Site (Bypasses 31.8% off-site Op mass; Active Split Denial 93.7%; Map-Wide Neutralization 98.2%). Lineups: T+3s C Waterfall Choke Smoke (Omen / Astra) | T+4s B Upper Link Cutoff Smoke (Omen / Astra). Modeled Net Round Lift: +10.02% (incl. +1.81% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 VCT | Lotus DEF] Stackelberg Optimal Call: C-Mound + B-Pillar Pinch -> C Site (Bypasses 31.8% off-site Op mass; Active Split Denial 93.7%; Map-Wide Neutralization 98.2%). Lineups: T+3s C Waterfall Choke Smoke (Omen / Astra) | T+4s B Upper Link Cutoff Smoke (Omen / Astra). Modeled Net Round Lift: +9.90% (incl. +1.69% T+3s Recon EVOI)."
       },
       "Bind": {
         "profile": {
           "team_name": "Cloud9 VCT",
           "map_name": "Bind",
           "side": "DEF",
-          "total_side_rounds": 48,
+          "total_side_rounds": 566,
           "total_op_rounds": 27,
-          "empirical_op_rate": 0.5625,
+          "empirical_op_rate": 0.0477,
           "early_15s_peek_hazard": 0.6296,
           "p20_first_contact_sec": 6.85,
           "median_first_contact_sec": 11.72,
@@ -8239,10 +8245,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.004,
-          "Force_3900_Bonus": 0.0037,
-          "FullBuy_5200_Fresh": 0.8482,
-          "Carryover_Op_Survived": 0.5398
+          "Pistol_800": 0.003,
+          "Force_3900_Bonus": 0.004,
+          "FullBuy_5200_Fresh": 0.5946,
+          "Carryover_Op_Survived": 0.8518
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -8257,11 +8263,11 @@
             "active_split_denial_pct": 97.57,
             "effective_map_neutralization_pct": 98.66,
             "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-            "recon_spot_probability": 0.4787,
-            "recon_evoi_winprob_lift": 0.0234,
+            "recon_spot_probability": 0.3356,
+            "recon_evoi_winprob_lift": 0.0206,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.182,
+            "total_expected_winprob_lift": 0.1792,
             "branch_if_recon_hit": "Molly Heaven/Lamps + take teleporter fake threat if Op double-holds Triple.",
             "branch_if_recon_clear": "Fast Truck + Lamps crunch saving Molly for Triple post-plant.",
             "package": {
@@ -8349,11 +8355,11 @@
               "active_split_denial_pct": 97.57,
               "effective_map_neutralization_pct": 98.66,
               "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.4787,
-              "recon_evoi_winprob_lift": 0.0234,
+              "recon_spot_probability": 0.3356,
+              "recon_evoi_winprob_lift": 0.0206,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.182,
+              "total_expected_winprob_lift": 0.1792,
               "branch_if_recon_hit": "Molly Heaven/Lamps + take teleporter fake threat if Op double-holds Triple.",
               "branch_if_recon_clear": "Fast Truck + Lamps crunch saving Molly for Triple post-plant.",
               "package": {
@@ -8439,11 +8445,11 @@
               "active_split_denial_pct": 97.84,
               "effective_map_neutralization_pct": 99.01,
               "signature_recon_probe": "T+3s B Long Garden Recon (Fade / Skye, 0cr)",
-              "recon_spot_probability": 0.2933,
-              "recon_evoi_winprob_lift": 0.0196,
+              "recon_spot_probability": 0.2056,
+              "recon_evoi_winprob_lift": 0.018,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 4050,
-              "total_expected_winprob_lift": 0.1787,
+              "total_expected_winprob_lift": 0.1771,
               "branch_if_recon_hit": "Cross-smoke Back-Site & take B-Long teleporter to A-Lobby against stacked B Op.",
               "branch_if_recon_clear": "Immediate B-Elbow wrap & default plant.",
               "package": {
@@ -8515,11 +8521,11 @@
             "active_split_denial_pct": 97.84,
             "effective_map_neutralization_pct": 99.01,
             "signature_recon_probe": "T+3s B Long Garden Recon (Fade / Skye, 0cr)",
-            "recon_spot_probability": 0.2933,
-            "recon_evoi_winprob_lift": 0.0196,
+            "recon_spot_probability": 0.2056,
+            "recon_evoi_winprob_lift": 0.018,
             "markov_cliff_penalty": 0.0084,
             "projected_next_round_loss_bank": 3800,
-            "total_expected_winprob_lift": 0.1703,
+            "total_expected_winprob_lift": 0.1687,
             "branch_if_recon_hit": "Cross-smoke Back-Site & take B-Long teleporter to A-Lobby against stacked B Op.",
             "branch_if_recon_clear": "Immediate B-Elbow wrap & default plant.",
             "package": {
@@ -8589,11 +8595,11 @@
               "active_split_denial_pct": 97.84,
               "effective_map_neutralization_pct": 99.01,
               "signature_recon_probe": "T+3s B Long Garden Recon (Fade / Skye, 0cr)",
-              "recon_spot_probability": 0.2933,
-              "recon_evoi_winprob_lift": 0.0196,
+              "recon_spot_probability": 0.2056,
+              "recon_evoi_winprob_lift": 0.018,
               "markov_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
-              "total_expected_winprob_lift": 0.1703,
+              "total_expected_winprob_lift": 0.1687,
               "branch_if_recon_hit": "Cross-smoke Back-Site & take B-Long teleporter to A-Lobby against stacked B Op.",
               "branch_if_recon_clear": "Immediate B-Elbow wrap & default plant.",
               "package": {
@@ -8663,11 +8669,11 @@
               "active_split_denial_pct": 97.57,
               "effective_map_neutralization_pct": 98.66,
               "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.4787,
-              "recon_evoi_winprob_lift": 0.0234,
+              "recon_spot_probability": 0.3356,
+              "recon_evoi_winprob_lift": 0.0206,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1696,
+              "total_expected_winprob_lift": 0.1668,
               "branch_if_recon_hit": "Molly Heaven/Lamps + take teleporter fake threat if Op double-holds Triple.",
               "branch_if_recon_clear": "Fast Truck + Lamps crunch saving Molly for Triple post-plant.",
               "package": {
@@ -9083,16 +9089,16 @@
             24.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 VCT | Bind DEF] Stackelberg Optimal Call: A-Short + Showers Pinch -> A Site (Bypasses 36.7% off-site Op mass; Active Split Denial 97.6%; Map-Wide Neutralization 98.7%). Lineups: T+3s A Back-Site Haunt Recon (Fade) | T+3s A Showers Cross Cutoff Smoke (Viper / Brimstone) | T+3s A Heaven Sightline Smoke (Brimstone / Viper). Modeled Net Round Lift: +18.20% (incl. +2.34% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 VCT | Bind DEF] Stackelberg Optimal Call: A-Short + Showers Pinch -> A Site (Bypasses 36.7% off-site Op mass; Active Split Denial 97.6%; Map-Wide Neutralization 98.7%). Lineups: T+3s A Back-Site Haunt Recon (Fade) | T+3s A Showers Cross Cutoff Smoke (Viper / Brimstone) | T+3s A Heaven Sightline Smoke (Brimstone / Viper). Modeled Net Round Lift: +17.92% (incl. +2.06% T+3s Recon EVOI)."
       },
       "Sunset": {
         "profile": {
           "team_name": "Cloud9 VCT",
           "map_name": "Sunset",
           "side": "DEF",
-          "total_side_rounds": 48,
+          "total_side_rounds": 723,
           "total_op_rounds": 34,
-          "empirical_op_rate": 0.7083,
+          "empirical_op_rate": 0.047,
           "early_15s_peek_hazard": 0.7647,
           "p20_first_contact_sec": 6.31,
           "median_first_contact_sec": 9.53,
@@ -9157,10 +9163,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.8568,
-          "Carryover_Op_Survived": 0.5505
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.6018,
+          "Carryover_Op_Survived": 0.8548
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -9175,11 +9181,11 @@
             "active_split_denial_pct": 96.27,
             "effective_map_neutralization_pct": 97.13,
             "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-            "recon_spot_probability": 0.3508,
-            "recon_evoi_winprob_lift": 0.0216,
+            "recon_spot_probability": 0.2464,
+            "recon_evoi_winprob_lift": 0.0193,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.1718,
+            "total_expected_winprob_lift": 0.1695,
             "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
             "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
             "package": {
@@ -9267,11 +9273,11 @@
               "active_split_denial_pct": 96.27,
               "effective_map_neutralization_pct": 97.13,
               "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-              "recon_spot_probability": 0.3508,
-              "recon_evoi_winprob_lift": 0.0216,
+              "recon_spot_probability": 0.2464,
+              "recon_evoi_winprob_lift": 0.0193,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1718,
+              "total_expected_winprob_lift": 0.1695,
               "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
               "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
               "package": {
@@ -9358,11 +9364,11 @@
               "active_split_denial_pct": 93.98,
               "effective_map_neutralization_pct": 96.76,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2399,
-              "recon_evoi_winprob_lift": 0.0193,
+              "recon_spot_probability": 0.1685,
+              "recon_evoi_winprob_lift": 0.0177,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1689,
+              "total_expected_winprob_lift": 0.1673,
               "branch_if_recon_hit": "Cut Alley LoS with deep smoke and scale via Mid Top to A-Link.",
               "branch_if_recon_clear": "Fast A-Site take saving reserve utility for Alley retake.",
               "package": {
@@ -9437,11 +9443,11 @@
             "active_split_denial_pct": 96.27,
             "effective_map_neutralization_pct": 97.13,
             "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-            "recon_spot_probability": 0.3508,
-            "recon_evoi_winprob_lift": 0.0216,
+            "recon_spot_probability": 0.2464,
+            "recon_evoi_winprob_lift": 0.0193,
             "markov_cliff_penalty": 0.0124,
             "projected_next_round_loss_bank": 3650,
-            "total_expected_winprob_lift": 0.1594,
+            "total_expected_winprob_lift": 0.1571,
             "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
             "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
             "package": {
@@ -9529,11 +9535,11 @@
               "active_split_denial_pct": 96.27,
               "effective_map_neutralization_pct": 97.13,
               "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-              "recon_spot_probability": 0.3508,
-              "recon_evoi_winprob_lift": 0.0216,
+              "recon_spot_probability": 0.2464,
+              "recon_evoi_winprob_lift": 0.0193,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1594,
+              "total_expected_winprob_lift": 0.1571,
               "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
               "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
               "package": {
@@ -9620,11 +9626,11 @@
               "active_split_denial_pct": 93.98,
               "effective_map_neutralization_pct": 96.76,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2399,
-              "recon_evoi_winprob_lift": 0.0193,
+              "recon_spot_probability": 0.1685,
+              "recon_evoi_winprob_lift": 0.0177,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1565,
+              "total_expected_winprob_lift": 0.1549,
               "branch_if_recon_hit": "Cut Alley LoS with deep smoke and scale via Mid Top to A-Link.",
               "branch_if_recon_clear": "Fast A-Site take saving reserve utility for Alley retake.",
               "package": {
@@ -10046,7 +10052,7 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 VCT | Sunset DEF] Stackelberg Optimal Call: B-Main + Mid-Tiles to Market Split -> B Site (Bypasses 27.0% off-site Op mass; Active Split Denial 96.3%; Map-Wide Neutralization 97.1%). Lineups: T+2s Mid Top Arch Smoke (Omen / Clove) | T+3s B Back-Site Recon Haunt (Fade / Sova) | T+4s B Boba Backline Smoke (Omen / Cypher). Modeled Net Round Lift: +17.18% (incl. +2.16% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 VCT | Sunset DEF] Stackelberg Optimal Call: B-Main + Mid-Tiles to Market Split -> B Site (Bypasses 27.0% off-site Op mass; Active Split Denial 96.3%; Map-Wide Neutralization 97.1%). Lineups: T+2s Mid Top Arch Smoke (Omen / Clove) | T+3s B Back-Site Recon Haunt (Fade / Sova) | T+4s B Boba Backline Smoke (Omen / Cypher). Modeled Net Round Lift: +16.95% (incl. +1.93% T+3s Recon EVOI)."
       }
     },
     "Cloud9 White GC": {
@@ -10141,10 +10147,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.8925,
-          "Carryover_Op_Survived": 0.629
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.8362,
+          "Carryover_Op_Survived": 0.9538
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -10159,11 +10165,11 @@
             "active_split_denial_pct": 97.1,
             "effective_map_neutralization_pct": 98.62,
             "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-            "recon_spot_probability": 0.37,
-            "recon_evoi_winprob_lift": 0.0213,
+            "recon_spot_probability": 0.3467,
+            "recon_evoi_winprob_lift": 0.0208,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.1721,
+            "total_expected_winprob_lift": 0.1716,
             "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
             "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
             "package": {
@@ -10251,11 +10257,11 @@
               "active_split_denial_pct": 97.1,
               "effective_map_neutralization_pct": 98.62,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.37,
-              "recon_evoi_winprob_lift": 0.0213,
+              "recon_spot_probability": 0.3467,
+              "recon_evoi_winprob_lift": 0.0208,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1721,
+              "total_expected_winprob_lift": 0.1716,
               "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
               "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
               "package": {
@@ -10343,11 +10349,11 @@
               "active_split_denial_pct": 91.81,
               "effective_map_neutralization_pct": 93.47,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.2499,
-              "recon_evoi_winprob_lift": 0.0205,
+              "recon_spot_probability": 0.2341,
+              "recon_evoi_winprob_lift": 0.0201,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1634,
+              "total_expected_winprob_lift": 0.163,
               "branch_if_recon_hit": "Cancel A-Main dry swing; double-swing Tree Door behind Catwalk smoke & isolate Heaven Op.",
               "branch_if_recon_clear": "Fast 5-man A-Site crunch saving Molly for Gen/Dice post-plant.",
               "package": {
@@ -10439,11 +10445,11 @@
             "active_split_denial_pct": 97.1,
             "effective_map_neutralization_pct": 98.62,
             "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-            "recon_spot_probability": 0.37,
-            "recon_evoi_winprob_lift": 0.0213,
+            "recon_spot_probability": 0.3467,
+            "recon_evoi_winprob_lift": 0.0208,
             "markov_cliff_penalty": 0.0124,
             "projected_next_round_loss_bank": 3650,
-            "total_expected_winprob_lift": 0.1597,
+            "total_expected_winprob_lift": 0.1592,
             "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
             "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
             "package": {
@@ -10531,11 +10537,11 @@
               "active_split_denial_pct": 97.1,
               "effective_map_neutralization_pct": 98.62,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.37,
-              "recon_evoi_winprob_lift": 0.0213,
+              "recon_spot_probability": 0.3467,
+              "recon_evoi_winprob_lift": 0.0208,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1597,
+              "total_expected_winprob_lift": 0.1592,
               "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
               "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
               "package": {
@@ -10623,11 +10629,11 @@
               "active_split_denial_pct": 95.13,
               "effective_map_neutralization_pct": 96.12,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.2499,
-              "recon_evoi_winprob_lift": 0.0197,
+              "recon_spot_probability": 0.2341,
+              "recon_evoi_winprob_lift": 0.0193,
               "markov_cliff_penalty": 0.015,
               "projected_next_round_loss_bank": 3550,
-              "total_expected_winprob_lift": 0.1517,
+              "total_expected_winprob_lift": 0.1513,
               "branch_if_recon_hit": "Cancel A-Main dry swing; double-swing Tree Door behind Catwalk smoke & isolate Heaven Op.",
               "branch_if_recon_clear": "Fast 5-man A-Site crunch saving Molly for Gen/Dice post-plant.",
               "package": {
@@ -11072,7 +11078,7 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 White GC | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 46.5% off-site Op mass; Active Split Denial 97.1%; Map-Wide Neutralization 98.6%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s Mid-Market High Recon Dart (Sova) | T+3s B Market Door Deny Smoke (Omen / Astra). Modeled Net Round Lift: +17.21% (incl. +2.13% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 White GC | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 46.5% off-site Op mass; Active Split Denial 97.1%; Map-Wide Neutralization 98.6%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s Mid-Market High Recon Dart (Sova) | T+3s B Market Door Deny Smoke (Omen / Astra). Modeled Net Round Lift: +17.16% (incl. +2.08% T+3s Recon EVOI)."
       },
       "Haven": {
         "profile": {
@@ -11165,10 +11171,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.8693,
-          "Carryover_Op_Survived": 0.5801
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.8092,
+          "Carryover_Op_Survived": 0.9454
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -11183,11 +11189,11 @@
             "active_split_denial_pct": 96.32,
             "effective_map_neutralization_pct": 98.77,
             "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-            "recon_spot_probability": 0.2434,
-            "recon_evoi_winprob_lift": 0.0188,
+            "recon_spot_probability": 0.2266,
+            "recon_evoi_winprob_lift": 0.0185,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.1853,
+            "total_expected_winprob_lift": 0.185,
             "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
             "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
             "package": {
@@ -11275,11 +11281,11 @@
               "active_split_denial_pct": 96.32,
               "effective_map_neutralization_pct": 98.77,
               "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-              "recon_spot_probability": 0.2434,
-              "recon_evoi_winprob_lift": 0.0188,
+              "recon_spot_probability": 0.2266,
+              "recon_evoi_winprob_lift": 0.0185,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1853,
+              "total_expected_winprob_lift": 0.185,
               "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
               "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
               "package": {
@@ -11367,11 +11373,11 @@
               "active_split_denial_pct": 93.95,
               "effective_map_neutralization_pct": 95.17,
               "signature_recon_probe": "T+3s C Back-Plat High Recon (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.3441,
-              "recon_evoi_winprob_lift": 0.0224,
+              "recon_spot_probability": 0.3203,
+              "recon_evoi_winprob_lift": 0.0218,
               "markov_cliff_penalty": 0.0097,
               "projected_next_round_loss_bank": 3750,
-              "total_expected_winprob_lift": 0.1732,
+              "total_expected_winprob_lift": 0.1726,
               "branch_if_recon_hit": "Hold C-Long cubby; crunch C-Link via Garage Window smoke to trade trapped Back-Plat Op.",
               "branch_if_recon_clear": "Fast C-Long plant for Long sightline saving reserve utility for retake stall.",
               "package": {
@@ -11463,11 +11469,11 @@
             "active_split_denial_pct": 96.32,
             "effective_map_neutralization_pct": 98.77,
             "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-            "recon_spot_probability": 0.2434,
-            "recon_evoi_winprob_lift": 0.0188,
+            "recon_spot_probability": 0.2266,
+            "recon_evoi_winprob_lift": 0.0185,
             "markov_cliff_penalty": 0.0124,
             "projected_next_round_loss_bank": 3650,
-            "total_expected_winprob_lift": 0.1729,
+            "total_expected_winprob_lift": 0.1726,
             "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
             "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
             "package": {
@@ -11555,11 +11561,11 @@
               "active_split_denial_pct": 96.32,
               "effective_map_neutralization_pct": 98.77,
               "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-              "recon_spot_probability": 0.2434,
-              "recon_evoi_winprob_lift": 0.0188,
+              "recon_spot_probability": 0.2266,
+              "recon_evoi_winprob_lift": 0.0185,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1729,
+              "total_expected_winprob_lift": 0.1726,
               "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
               "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
               "package": {
@@ -11647,11 +11653,11 @@
               "active_split_denial_pct": 93.95,
               "effective_map_neutralization_pct": 95.17,
               "signature_recon_probe": "T+3s C Back-Plat High Recon (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.3441,
-              "recon_evoi_winprob_lift": 0.0224,
+              "recon_spot_probability": 0.3203,
+              "recon_evoi_winprob_lift": 0.0218,
               "markov_cliff_penalty": 0.015,
               "projected_next_round_loss_bank": 3550,
-              "total_expected_winprob_lift": 0.1679,
+              "total_expected_winprob_lift": 0.1673,
               "branch_if_recon_hit": "Hold C-Long cubby; crunch C-Link via Garage Window smoke to trade trapped Back-Plat Op.",
               "branch_if_recon_clear": "Fast C-Long plant for Long sightline saving reserve utility for retake stall.",
               "package": {
@@ -12096,7 +12102,7 @@
             24.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 White GC | Haven DEF] Stackelberg Optimal Call: A-Long + A-Short Sewer Split -> A Site (Bypasses 64.1% off-site Op mass; Active Split Denial 96.3%; Map-Wide Neutralization 98.8%). Lineups: T+1s Mid Window Denial Smoke (Omen / Clove) | T+3s A Back-Tower Recon Bolt (Sova) | T+4s A Tower Sightline Block Smoke (Omen / Clove). Modeled Net Round Lift: +18.53% (incl. +1.88% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 White GC | Haven DEF] Stackelberg Optimal Call: A-Long + A-Short Sewer Split -> A Site (Bypasses 64.1% off-site Op mass; Active Split Denial 96.3%; Map-Wide Neutralization 98.8%). Lineups: T+1s Mid Window Denial Smoke (Omen / Clove) | T+3s A Back-Tower Recon Bolt (Sova) | T+4s A Tower Sightline Block Smoke (Omen / Clove). Modeled Net Round Lift: +18.50% (incl. +1.85% T+3s Recon EVOI)."
       },
       "Lotus": {
         "profile": {
@@ -12170,10 +12176,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.004,
-          "Force_3900_Bonus": 0.0037,
-          "FullBuy_5200_Fresh": 0.7787,
-          "Carryover_Op_Survived": 0.4352
+          "Pistol_800": 0.003,
+          "Force_3900_Bonus": 0.004,
+          "FullBuy_5200_Fresh": 0.7506,
+          "Carryover_Op_Survived": 0.9269
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -12188,11 +12194,11 @@
             "active_split_denial_pct": 96.5,
             "effective_map_neutralization_pct": 97.36,
             "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-            "recon_spot_probability": 0.3142,
-            "recon_evoi_winprob_lift": 0.0203,
+            "recon_spot_probability": 0.3028,
+            "recon_evoi_winprob_lift": 0.0201,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.1143,
+            "total_expected_winprob_lift": 0.1141,
             "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
             "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
             "package": {
@@ -12280,11 +12286,11 @@
               "active_split_denial_pct": 96.5,
               "effective_map_neutralization_pct": 97.36,
               "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.3142,
-              "recon_evoi_winprob_lift": 0.0203,
+              "recon_spot_probability": 0.3028,
+              "recon_evoi_winprob_lift": 0.0201,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1143,
+              "total_expected_winprob_lift": 0.1141,
               "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
               "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
               "package": {
@@ -12371,11 +12377,11 @@
               "active_split_denial_pct": 93.82,
               "effective_map_neutralization_pct": 96.9,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.218,
-              "recon_evoi_winprob_lift": 0.0184,
+              "recon_spot_probability": 0.2102,
+              "recon_evoi_winprob_lift": 0.0183,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.112,
+              "total_expected_winprob_lift": 0.1119,
               "branch_if_recon_hit": "Smoke Waterfall + Molly C-Bend sniper off angle while scaling Mound.",
               "branch_if_recon_clear": "Rapid C-Site plant for Mound long post-plant.",
               "package": {
@@ -12450,11 +12456,11 @@
             "active_split_denial_pct": 96.5,
             "effective_map_neutralization_pct": 97.36,
             "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-            "recon_spot_probability": 0.3142,
-            "recon_evoi_winprob_lift": 0.0203,
+            "recon_spot_probability": 0.3028,
+            "recon_evoi_winprob_lift": 0.0201,
             "markov_cliff_penalty": 0.0124,
             "projected_next_round_loss_bank": 3650,
-            "total_expected_winprob_lift": 0.1019,
+            "total_expected_winprob_lift": 0.1017,
             "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
             "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
             "package": {
@@ -12542,11 +12548,11 @@
               "active_split_denial_pct": 96.5,
               "effective_map_neutralization_pct": 97.36,
               "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.3142,
-              "recon_evoi_winprob_lift": 0.0203,
+              "recon_spot_probability": 0.3028,
+              "recon_evoi_winprob_lift": 0.0201,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1019,
+              "total_expected_winprob_lift": 0.1017,
               "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
               "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
               "package": {
@@ -12633,11 +12639,11 @@
               "active_split_denial_pct": 93.82,
               "effective_map_neutralization_pct": 96.9,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.218,
-              "recon_evoi_winprob_lift": 0.0184,
+              "recon_spot_probability": 0.2102,
+              "recon_evoi_winprob_lift": 0.0183,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.0996,
+              "total_expected_winprob_lift": 0.0995,
               "branch_if_recon_hit": "Smoke Waterfall + Molly C-Bend sniper off angle while scaling Mound.",
               "branch_if_recon_clear": "Rapid C-Site plant for Mound long post-plant.",
               "package": {
@@ -13059,7 +13065,7 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 White GC | Lotus DEF] Stackelberg Optimal Call: A-Root + Revolving Door B-Link Split -> A Site (Bypasses 21.1% off-site Op mass; Active Split Denial 96.5%; Map-Wide Neutralization 97.4%). Lineups: T+2s A Stairs Deep Sightline Smoke (Omen / Viper) | T+3s A Tree / Stairs Haunt Recon (Fade) | T+4s B Upper Link Cutoff Smoke (Omen / Astra). Modeled Net Round Lift: +11.43% (incl. +2.03% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 White GC | Lotus DEF] Stackelberg Optimal Call: A-Root + Revolving Door B-Link Split -> A Site (Bypasses 21.1% off-site Op mass; Active Split Denial 96.5%; Map-Wide Neutralization 97.4%). Lineups: T+2s A Stairs Deep Sightline Smoke (Omen / Viper) | T+3s A Tree / Stairs Haunt Recon (Fade) | T+4s B Upper Link Cutoff Smoke (Omen / Astra). Modeled Net Round Lift: +11.41% (incl. +2.01% T+3s Recon EVOI)."
       },
       "Bind": {
         "profile": {
@@ -13133,10 +13139,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.004,
-          "Force_3900_Bonus": 0.0037,
-          "FullBuy_5200_Fresh": 0.853,
-          "Carryover_Op_Survived": 0.5508
+          "Pistol_800": 0.003,
+          "Force_3900_Bonus": 0.004,
+          "FullBuy_5200_Fresh": 0.7941,
+          "Carryover_Op_Survived": 0.9407
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -13151,11 +13157,11 @@
             "active_split_denial_pct": 97.46,
             "effective_map_neutralization_pct": 98.07,
             "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-            "recon_spot_probability": 0.5327,
-            "recon_evoi_winprob_lift": 0.0255,
+            "recon_spot_probability": 0.496,
+            "recon_evoi_winprob_lift": 0.0247,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.258,
+            "total_expected_winprob_lift": 0.2572,
             "branch_if_recon_hit": "Molly Heaven/Lamps + take teleporter fake threat if Op double-holds Triple.",
             "branch_if_recon_clear": "Fast Truck + Lamps crunch saving Molly for Triple post-plant.",
             "package": {
@@ -13243,11 +13249,11 @@
               "active_split_denial_pct": 97.46,
               "effective_map_neutralization_pct": 98.07,
               "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.5327,
-              "recon_evoi_winprob_lift": 0.0255,
+              "recon_spot_probability": 0.496,
+              "recon_evoi_winprob_lift": 0.0247,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.258,
+              "total_expected_winprob_lift": 0.2572,
               "branch_if_recon_hit": "Molly Heaven/Lamps + take teleporter fake threat if Op double-holds Triple.",
               "branch_if_recon_clear": "Fast Truck + Lamps crunch saving Molly for Triple post-plant.",
               "package": {
@@ -13333,11 +13339,11 @@
               "active_split_denial_pct": 97.62,
               "effective_map_neutralization_pct": 99.44,
               "signature_recon_probe": "T+3s B Long Garden Recon (Fade / Skye, 0cr)",
-              "recon_spot_probability": 0.2388,
-              "recon_evoi_winprob_lift": 0.0185,
+              "recon_spot_probability": 0.2223,
+              "recon_evoi_winprob_lift": 0.0182,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 4050,
-              "total_expected_winprob_lift": 0.2543,
+              "total_expected_winprob_lift": 0.254,
               "branch_if_recon_hit": "Cross-smoke Back-Site & take B-Long teleporter to A-Lobby against stacked B Op.",
               "branch_if_recon_clear": "Immediate B-Elbow wrap & default plant.",
               "package": {
@@ -13409,11 +13415,11 @@
             "active_split_denial_pct": 97.62,
             "effective_map_neutralization_pct": 99.44,
             "signature_recon_probe": "T+3s B Long Garden Recon (Fade / Skye, 0cr)",
-            "recon_spot_probability": 0.2388,
-            "recon_evoi_winprob_lift": 0.0185,
+            "recon_spot_probability": 0.2223,
+            "recon_evoi_winprob_lift": 0.0182,
             "markov_cliff_penalty": 0.0084,
             "projected_next_round_loss_bank": 3800,
-            "total_expected_winprob_lift": 0.2459,
+            "total_expected_winprob_lift": 0.2456,
             "branch_if_recon_hit": "Cross-smoke Back-Site & take B-Long teleporter to A-Lobby against stacked B Op.",
             "branch_if_recon_clear": "Immediate B-Elbow wrap & default plant.",
             "package": {
@@ -13483,11 +13489,11 @@
               "active_split_denial_pct": 97.62,
               "effective_map_neutralization_pct": 99.44,
               "signature_recon_probe": "T+3s B Long Garden Recon (Fade / Skye, 0cr)",
-              "recon_spot_probability": 0.2388,
-              "recon_evoi_winprob_lift": 0.0185,
+              "recon_spot_probability": 0.2223,
+              "recon_evoi_winprob_lift": 0.0182,
               "markov_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
-              "total_expected_winprob_lift": 0.2459,
+              "total_expected_winprob_lift": 0.2456,
               "branch_if_recon_hit": "Cross-smoke Back-Site & take B-Long teleporter to A-Lobby against stacked B Op.",
               "branch_if_recon_clear": "Immediate B-Elbow wrap & default plant.",
               "package": {
@@ -13557,11 +13563,11 @@
               "active_split_denial_pct": 97.46,
               "effective_map_neutralization_pct": 98.07,
               "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.5327,
-              "recon_evoi_winprob_lift": 0.0255,
+              "recon_spot_probability": 0.496,
+              "recon_evoi_winprob_lift": 0.0247,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.2456,
+              "total_expected_winprob_lift": 0.2448,
               "branch_if_recon_hit": "Molly Heaven/Lamps + take teleporter fake threat if Op double-holds Triple.",
               "branch_if_recon_clear": "Fast Truck + Lamps crunch saving Molly for Triple post-plant.",
               "package": {
@@ -13977,7 +13983,7 @@
             24.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 White GC | Bind DEF] Stackelberg Optimal Call: A-Short + Showers Pinch -> A Site (Bypasses 29.0% off-site Op mass; Active Split Denial 97.5%; Map-Wide Neutralization 98.1%). Lineups: T+3s A Back-Site Haunt Recon (Fade) | T+3s A Showers Cross Cutoff Smoke (Viper / Brimstone) | T+3s A Heaven Sightline Smoke (Brimstone / Viper). Modeled Net Round Lift: +25.80% (incl. +2.55% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 White GC | Bind DEF] Stackelberg Optimal Call: A-Short + Showers Pinch -> A Site (Bypasses 29.0% off-site Op mass; Active Split Denial 97.5%; Map-Wide Neutralization 98.1%). Lineups: T+3s A Back-Site Haunt Recon (Fade) | T+3s A Showers Cross Cutoff Smoke (Viper / Brimstone) | T+3s A Heaven Sightline Smoke (Brimstone / Viper). Modeled Net Round Lift: +25.72% (incl. +2.47% T+3s Recon EVOI)."
       },
       "Sunset": {
         "profile": {
@@ -14051,10 +14057,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.8619,
-          "Carryover_Op_Survived": 0.5617
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.7985,
+          "Carryover_Op_Survived": 0.9418
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -14069,11 +14075,11 @@
             "active_split_denial_pct": 94.82,
             "effective_map_neutralization_pct": 95.79,
             "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-            "recon_spot_probability": 0.2413,
-            "recon_evoi_winprob_lift": 0.0195,
+            "recon_spot_probability": 0.2236,
+            "recon_evoi_winprob_lift": 0.0191,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.1568,
+            "total_expected_winprob_lift": 0.1564,
             "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
             "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
             "package": {
@@ -14161,11 +14167,11 @@
               "active_split_denial_pct": 94.82,
               "effective_map_neutralization_pct": 95.79,
               "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-              "recon_spot_probability": 0.2413,
-              "recon_evoi_winprob_lift": 0.0195,
+              "recon_spot_probability": 0.2236,
+              "recon_evoi_winprob_lift": 0.0191,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1568,
+              "total_expected_winprob_lift": 0.1564,
               "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
               "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
               "package": {
@@ -14252,11 +14258,11 @@
               "active_split_denial_pct": 94.0,
               "effective_map_neutralization_pct": 95.09,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2413,
-              "recon_evoi_winprob_lift": 0.0197,
+              "recon_spot_probability": 0.2236,
+              "recon_evoi_winprob_lift": 0.0193,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.156,
+              "total_expected_winprob_lift": 0.1556,
               "branch_if_recon_hit": "Cut Alley LoS with deep smoke and scale via Mid Top to A-Link.",
               "branch_if_recon_clear": "Fast A-Site take saving reserve utility for Alley retake.",
               "package": {
@@ -14320,46 +14326,46 @@
         },
         "stackelberg_tight_cliff_plan": {
           "recommended_execute": {
-            "vector_id": "SUN_EXEC_A_MID",
-            "execute_name": "A-Elbow + Mid Courtyard Split",
-            "target_site": "A Site",
+            "vector_id": "SUN_EXEC_B_MARKET",
+            "execute_name": "B-Main + Mid-Tiles to Market Split",
+            "target_site": "B Site",
             "contested_corridors": [
-              "SUN_A_ELBOW",
+              "SUN_B_MAIN",
               "SUN_MID_TOP"
             ],
-            "bypassed_sniper_share_pct": 20.6,
-            "active_split_denial_pct": 98.06,
-            "effective_map_neutralization_pct": 98.4,
-            "signature_recon_probe": "Signature Recon Probe (0cr)",
-            "recon_spot_probability": 0.2413,
-            "recon_evoi_winprob_lift": 0.0188,
+            "bypassed_sniper_share_pct": 29.4,
+            "active_split_denial_pct": 97.94,
+            "effective_map_neutralization_pct": 98.31,
+            "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
+            "recon_spot_probability": 0.2236,
+            "recon_evoi_winprob_lift": 0.0185,
             "markov_cliff_penalty": 0.015,
             "projected_next_round_loss_bank": 3550,
-            "total_expected_winprob_lift": 0.1448,
-            "branch_if_recon_hit": "Cut Alley LoS with deep smoke and scale via Mid Top to A-Link.",
-            "branch_if_recon_clear": "Fast A-Site take saving reserve utility for Alley retake.",
+            "total_expected_winprob_lift": 0.1444,
+            "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
+            "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
             "package": {
               "map_name": "Sunset",
               "budget_credits": 650,
               "total_cost_credits": 500,
-              "baseline_uncontested_fk_ev": 0.266,
-              "suppressed_fk_ev": 0.2608,
-              "residual_fk_ev": 0.0052,
-              "qre_adaptive_residual_fk_ev": 0.0052,
-              "sightline_denial_pct": 98.06,
-              "qre_robust_denial_pct": 98.05,
+              "baseline_uncontested_fk_ev": 0.2653,
+              "suppressed_fk_ev": 0.2598,
+              "residual_fk_ev": 0.0055,
+              "qre_adaptive_residual_fk_ev": 0.0056,
+              "sightline_denial_pct": 97.94,
+              "qre_robust_denial_pct": 97.89,
               "qre_corridor_shift": {
-                "SUN_MID_TOP": 0.621,
-                "SUN_A_ELBOW": 0.379
+                "SUN_MID_TOP": 0.6949,
+                "SUN_B_MAIN": 0.3051
               },
-              "expected_round_winprob_lift": 0.1148,
+              "expected_round_winprob_lift": 0.1143,
               "markov_next_round_cliff_penalty": 0.015,
               "projected_next_round_loss_bank": 3550,
-              "two_round_markov_net_lift": 0.0998,
+              "two_round_markov_net_lift": 0.0993,
               "greedy_vs_exact_ratio": 1.0,
               "per_corridor_denial": {
                 "SUN_MID_TOP": 0.9925,
-                "SUN_A_ELBOW": 0.94
+                "SUN_B_MAIN": 0.934
               },
               "execution_timeline": [
                 {
@@ -14381,13 +14387,13 @@
                   "step": 2,
                   "timestamp": "T+4s",
                   "exec_sec": 4,
-                  "util_id": "SUN_U3",
-                  "name": "A Alley Sightline Smoke",
+                  "util_id": "SUN_U2",
+                  "name": "B Boba Backline Smoke",
                   "util_type": "SMOKE",
-                  "agent_archetype": "Omen",
+                  "agent_archetype": "Omen / Cypher",
                   "center_xy": [
-                    80.5,
-                    32.0
+                    19.5,
+                    31.0
                   ],
                   "effect_radius": 8.6,
                   "cost_credits": 150
@@ -14412,97 +14418,6 @@
           },
           "all_execute_vectors": [
             {
-              "vector_id": "SUN_EXEC_A_MID",
-              "execute_name": "A-Elbow + Mid Courtyard Split",
-              "target_site": "A Site",
-              "contested_corridors": [
-                "SUN_A_ELBOW",
-                "SUN_MID_TOP"
-              ],
-              "bypassed_sniper_share_pct": 20.6,
-              "active_split_denial_pct": 98.06,
-              "effective_map_neutralization_pct": 98.4,
-              "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2413,
-              "recon_evoi_winprob_lift": 0.0188,
-              "markov_cliff_penalty": 0.015,
-              "projected_next_round_loss_bank": 3550,
-              "total_expected_winprob_lift": 0.1448,
-              "branch_if_recon_hit": "Cut Alley LoS with deep smoke and scale via Mid Top to A-Link.",
-              "branch_if_recon_clear": "Fast A-Site take saving reserve utility for Alley retake.",
-              "package": {
-                "map_name": "Sunset",
-                "budget_credits": 650,
-                "total_cost_credits": 500,
-                "baseline_uncontested_fk_ev": 0.266,
-                "suppressed_fk_ev": 0.2608,
-                "residual_fk_ev": 0.0052,
-                "qre_adaptive_residual_fk_ev": 0.0052,
-                "sightline_denial_pct": 98.06,
-                "qre_robust_denial_pct": 98.05,
-                "qre_corridor_shift": {
-                  "SUN_MID_TOP": 0.621,
-                  "SUN_A_ELBOW": 0.379
-                },
-                "expected_round_winprob_lift": 0.1148,
-                "markov_next_round_cliff_penalty": 0.015,
-                "projected_next_round_loss_bank": 3550,
-                "two_round_markov_net_lift": 0.0998,
-                "greedy_vs_exact_ratio": 1.0,
-                "per_corridor_denial": {
-                  "SUN_MID_TOP": 0.9925,
-                  "SUN_A_ELBOW": 0.94
-                },
-                "execution_timeline": [
-                  {
-                    "step": 1,
-                    "timestamp": "T+2s",
-                    "exec_sec": 2,
-                    "util_id": "SUN_U1",
-                    "name": "Mid Top Arch Smoke",
-                    "util_type": "SMOKE",
-                    "agent_archetype": "Omen / Clove",
-                    "center_xy": [
-                      50.0,
-                      38.0
-                    ],
-                    "effect_radius": 8.6,
-                    "cost_credits": 150
-                  },
-                  {
-                    "step": 2,
-                    "timestamp": "T+4s",
-                    "exec_sec": 4,
-                    "util_id": "SUN_U3",
-                    "name": "A Alley Sightline Smoke",
-                    "util_type": "SMOKE",
-                    "agent_archetype": "Omen",
-                    "center_xy": [
-                      80.5,
-                      32.0
-                    ],
-                    "effect_radius": 8.6,
-                    "cost_credits": 150
-                  },
-                  {
-                    "step": 3,
-                    "timestamp": "T+5s",
-                    "exec_sec": 5,
-                    "util_id": "SUN_U5",
-                    "name": "Mid Tiles Flush Molly",
-                    "util_type": "MOLLY",
-                    "agent_archetype": "KAY/O / Breach",
-                    "center_xy": [
-                      50.0,
-                      29.0
-                    ],
-                    "effect_radius": 7.5,
-                    "cost_credits": 200
-                  }
-                ]
-              }
-            },
-            {
               "vector_id": "SUN_EXEC_B_MARKET",
               "execute_name": "B-Main + Mid-Tiles to Market Split",
               "target_site": "B Site",
@@ -14514,11 +14429,11 @@
               "active_split_denial_pct": 97.94,
               "effective_map_neutralization_pct": 98.31,
               "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-              "recon_spot_probability": 0.2413,
-              "recon_evoi_winprob_lift": 0.0188,
+              "recon_spot_probability": 0.2236,
+              "recon_evoi_winprob_lift": 0.0185,
               "markov_cliff_penalty": 0.015,
               "projected_next_round_loss_bank": 3550,
-              "total_expected_winprob_lift": 0.1447,
+              "total_expected_winprob_lift": 0.1444,
               "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
               "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
               "package": {
@@ -14571,6 +14486,97 @@
                     "center_xy": [
                       19.5,
                       31.0
+                    ],
+                    "effect_radius": 8.6,
+                    "cost_credits": 150
+                  },
+                  {
+                    "step": 3,
+                    "timestamp": "T+5s",
+                    "exec_sec": 5,
+                    "util_id": "SUN_U5",
+                    "name": "Mid Tiles Flush Molly",
+                    "util_type": "MOLLY",
+                    "agent_archetype": "KAY/O / Breach",
+                    "center_xy": [
+                      50.0,
+                      29.0
+                    ],
+                    "effect_radius": 7.5,
+                    "cost_credits": 200
+                  }
+                ]
+              }
+            },
+            {
+              "vector_id": "SUN_EXEC_A_MID",
+              "execute_name": "A-Elbow + Mid Courtyard Split",
+              "target_site": "A Site",
+              "contested_corridors": [
+                "SUN_A_ELBOW",
+                "SUN_MID_TOP"
+              ],
+              "bypassed_sniper_share_pct": 20.6,
+              "active_split_denial_pct": 98.06,
+              "effective_map_neutralization_pct": 98.4,
+              "signature_recon_probe": "Signature Recon Probe (0cr)",
+              "recon_spot_probability": 0.2236,
+              "recon_evoi_winprob_lift": 0.0184,
+              "markov_cliff_penalty": 0.015,
+              "projected_next_round_loss_bank": 3550,
+              "total_expected_winprob_lift": 0.1444,
+              "branch_if_recon_hit": "Cut Alley LoS with deep smoke and scale via Mid Top to A-Link.",
+              "branch_if_recon_clear": "Fast A-Site take saving reserve utility for Alley retake.",
+              "package": {
+                "map_name": "Sunset",
+                "budget_credits": 650,
+                "total_cost_credits": 500,
+                "baseline_uncontested_fk_ev": 0.266,
+                "suppressed_fk_ev": 0.2608,
+                "residual_fk_ev": 0.0052,
+                "qre_adaptive_residual_fk_ev": 0.0052,
+                "sightline_denial_pct": 98.06,
+                "qre_robust_denial_pct": 98.05,
+                "qre_corridor_shift": {
+                  "SUN_MID_TOP": 0.621,
+                  "SUN_A_ELBOW": 0.379
+                },
+                "expected_round_winprob_lift": 0.1148,
+                "markov_next_round_cliff_penalty": 0.015,
+                "projected_next_round_loss_bank": 3550,
+                "two_round_markov_net_lift": 0.0998,
+                "greedy_vs_exact_ratio": 1.0,
+                "per_corridor_denial": {
+                  "SUN_MID_TOP": 0.9925,
+                  "SUN_A_ELBOW": 0.94
+                },
+                "execution_timeline": [
+                  {
+                    "step": 1,
+                    "timestamp": "T+2s",
+                    "exec_sec": 2,
+                    "util_id": "SUN_U1",
+                    "name": "Mid Top Arch Smoke",
+                    "util_type": "SMOKE",
+                    "agent_archetype": "Omen / Clove",
+                    "center_xy": [
+                      50.0,
+                      38.0
+                    ],
+                    "effect_radius": 8.6,
+                    "cost_credits": 150
+                  },
+                  {
+                    "step": 2,
+                    "timestamp": "T+4s",
+                    "exec_sec": 4,
+                    "util_id": "SUN_U3",
+                    "name": "A Alley Sightline Smoke",
+                    "util_type": "SMOKE",
+                    "agent_archetype": "Omen",
+                    "center_xy": [
+                      80.5,
+                      32.0
                     ],
                     "effect_radius": 8.6,
                     "cost_credits": 150
@@ -14670,24 +14676,24 @@
           "map_name": "Sunset",
           "budget_credits": 650,
           "total_cost_credits": 500,
-          "baseline_uncontested_fk_ev": 0.266,
-          "suppressed_fk_ev": 0.2608,
-          "residual_fk_ev": 0.0052,
-          "qre_adaptive_residual_fk_ev": 0.0052,
-          "sightline_denial_pct": 98.06,
-          "qre_robust_denial_pct": 98.05,
+          "baseline_uncontested_fk_ev": 0.2653,
+          "suppressed_fk_ev": 0.2598,
+          "residual_fk_ev": 0.0055,
+          "qre_adaptive_residual_fk_ev": 0.0056,
+          "sightline_denial_pct": 97.94,
+          "qre_robust_denial_pct": 97.89,
           "qre_corridor_shift": {
-            "SUN_MID_TOP": 0.621,
-            "SUN_A_ELBOW": 0.379
+            "SUN_MID_TOP": 0.6949,
+            "SUN_B_MAIN": 0.3051
           },
-          "expected_round_winprob_lift": 0.1148,
+          "expected_round_winprob_lift": 0.1143,
           "markov_next_round_cliff_penalty": 0.015,
           "projected_next_round_loss_bank": 3550,
-          "two_round_markov_net_lift": 0.0998,
+          "two_round_markov_net_lift": 0.0993,
           "greedy_vs_exact_ratio": 1.0,
           "per_corridor_denial": {
             "SUN_MID_TOP": 0.9925,
-            "SUN_A_ELBOW": 0.94
+            "SUN_B_MAIN": 0.934
           },
           "execution_timeline": [
             {
@@ -14709,13 +14715,13 @@
               "step": 2,
               "timestamp": "T+4s",
               "exec_sec": 4,
-              "util_id": "SUN_U3",
-              "name": "A Alley Sightline Smoke",
+              "util_id": "SUN_U2",
+              "name": "B Boba Backline Smoke",
               "util_type": "SMOKE",
-              "agent_archetype": "Omen",
+              "agent_archetype": "Omen / Cypher",
               "center_xy": [
-                80.5,
-                32.0
+                19.5,
+                31.0
               ],
               "effect_radius": 8.6,
               "cost_credits": 150
@@ -14955,7 +14961,7 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Cloud9 White GC | Sunset DEF] Stackelberg Optimal Call: B-Main + Mid-Tiles to Market Split -> B Site (Bypasses 29.4% off-site Op mass; Active Split Denial 94.8%; Map-Wide Neutralization 95.8%). Lineups: T+2s Mid Top Arch Smoke (Omen / Clove) | T+3s B Back-Site Recon Haunt (Fade / Sova) | T+4s B Boba Backline Smoke (Omen / Cypher). Modeled Net Round Lift: +15.68% (incl. +1.95% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Cloud9 White GC | Sunset DEF] Stackelberg Optimal Call: B-Main + Mid-Tiles to Market Split -> B Site (Bypasses 29.4% off-site Op mass; Active Split Denial 94.8%; Map-Wide Neutralization 95.8%). Lineups: T+2s Mid Top Arch Smoke (Omen / Clove) | T+3s B Back-Site Recon Haunt (Fade / Sova) | T+4s B Boba Backline Smoke (Omen / Cypher). Modeled Net Round Lift: +15.64% (incl. +1.91% T+3s Recon EVOI)."
       }
     },
     "Sentinel Anchor Guild": {
@@ -15050,10 +15056,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.881,
-          "Carryover_Op_Survived": 0.604
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.6137,
+          "Carryover_Op_Survived": 0.8501
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -15068,11 +15074,11 @@
             "active_split_denial_pct": 97.0,
             "effective_map_neutralization_pct": 98.47,
             "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-            "recon_spot_probability": 0.3672,
-            "recon_evoi_winprob_lift": 0.0214,
+            "recon_spot_probability": 0.2558,
+            "recon_evoi_winprob_lift": 0.0192,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.1998,
+            "total_expected_winprob_lift": 0.1976,
             "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
             "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
             "package": {
@@ -15160,11 +15166,11 @@
               "active_split_denial_pct": 97.0,
               "effective_map_neutralization_pct": 98.47,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.3672,
-              "recon_evoi_winprob_lift": 0.0214,
+              "recon_spot_probability": 0.2558,
+              "recon_evoi_winprob_lift": 0.0192,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1998,
+              "total_expected_winprob_lift": 0.1976,
               "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
               "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
               "package": {
@@ -15252,11 +15258,11 @@
               "active_split_denial_pct": 94.74,
               "effective_map_neutralization_pct": 97.33,
               "signature_recon_probe": "T+3s A Main Back-Wall Recon Bolt (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.2467,
-              "recon_evoi_winprob_lift": 0.0194,
+              "recon_spot_probability": 0.1718,
+              "recon_evoi_winprob_lift": 0.0178,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1958,
+              "total_expected_winprob_lift": 0.1942,
               "branch_if_recon_hit": "Cancel A-Main dry swing; double-swing Tree Door behind Catwalk smoke & isolate Heaven Op.",
               "branch_if_recon_clear": "Fast 5-man A-Site crunch saving Molly for Gen/Dice post-plant.",
               "package": {
@@ -15348,11 +15354,11 @@
             "active_split_denial_pct": 95.59,
             "effective_map_neutralization_pct": 97.77,
             "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-            "recon_spot_probability": 0.3672,
-            "recon_evoi_winprob_lift": 0.0218,
+            "recon_spot_probability": 0.2558,
+            "recon_evoi_winprob_lift": 0.0194,
             "markov_cliff_penalty": 0.0084,
             "projected_next_round_loss_bank": 3800,
-            "total_expected_winprob_lift": 0.1905,
+            "total_expected_winprob_lift": 0.1881,
             "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
             "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
             "package": {
@@ -15425,11 +15431,11 @@
               "active_split_denial_pct": 95.59,
               "effective_map_neutralization_pct": 97.77,
               "signature_recon_probe": "T+3s Mid-Market High Recon Dart (Sova, 0cr)",
-              "recon_spot_probability": 0.3672,
-              "recon_evoi_winprob_lift": 0.0218,
+              "recon_spot_probability": 0.2558,
+              "recon_evoi_winprob_lift": 0.0194,
               "markov_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
-              "total_expected_winprob_lift": 0.1905,
+              "total_expected_winprob_lift": 0.1881,
               "branch_if_recon_hit": "Molly Logs anchor + pinch CT spawn via Mid Market smoke.",
               "branch_if_recon_clear": "Fast B-Lane drop & stairs control saving 200cr Molly for Lane post-plant.",
               "package": {
@@ -15502,11 +15508,11 @@
               "active_split_denial_pct": 94.74,
               "effective_map_neutralization_pct": 97.33,
               "signature_recon_probe": "T+3s A Main Back-Wall Recon Bolt (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.2467,
-              "recon_evoi_winprob_lift": 0.0194,
+              "recon_spot_probability": 0.1718,
+              "recon_evoi_winprob_lift": 0.0178,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1834,
+              "total_expected_winprob_lift": 0.1818,
               "branch_if_recon_hit": "Cancel A-Main dry swing; double-swing Tree Door behind Catwalk smoke & isolate Heaven Op.",
               "branch_if_recon_clear": "Fast 5-man A-Site crunch saving Molly for Gen/Dice post-plant.",
               "package": {
@@ -15936,7 +15942,7 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Sentinel Anchor Guild | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 45.8% off-site Op mass; Active Split Denial 97.0%; Map-Wide Neutralization 98.5%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s B Market Door Deny Smoke (Omen / Astra) | T+3s Mid-Market High Recon Dart (Sova). Modeled Net Round Lift: +19.98% (incl. +2.14% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Sentinel Anchor Guild | Ascent DEF] Stackelberg Optimal Call: B-Main + Mid-to-Market Split -> B Site (Bypasses 45.8% off-site Op mass; Active Split Denial 97.0%; Map-Wide Neutralization 98.5%). Lineups: T+2s Mid Market/Arch Deep Smoke (Omen / Clove) | T+3s B Market Door Deny Smoke (Omen / Astra) | T+3s Mid-Market High Recon Dart (Sova). Modeled Net Round Lift: +19.76% (incl. +1.92% T+3s Recon EVOI)."
       },
       "Haven": {
         "profile": {
@@ -16029,10 +16035,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.8561,
-          "Carryover_Op_Survived": 0.5542
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.569,
+          "Carryover_Op_Survived": 0.8259
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -16047,11 +16053,11 @@
             "active_split_denial_pct": 94.85,
             "effective_map_neutralization_pct": 97.42,
             "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-            "recon_spot_probability": 0.2397,
-            "recon_evoi_winprob_lift": 0.0189,
+            "recon_spot_probability": 0.1593,
+            "recon_evoi_winprob_lift": 0.0172,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.1253,
+            "total_expected_winprob_lift": 0.1236,
             "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
             "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
             "package": {
@@ -16139,11 +16145,11 @@
               "active_split_denial_pct": 94.85,
               "effective_map_neutralization_pct": 97.42,
               "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-              "recon_spot_probability": 0.2397,
-              "recon_evoi_winprob_lift": 0.0189,
+              "recon_spot_probability": 0.1593,
+              "recon_evoi_winprob_lift": 0.0172,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1253,
+              "total_expected_winprob_lift": 0.1236,
               "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
               "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
               "package": {
@@ -16231,11 +16237,11 @@
               "active_split_denial_pct": 94.83,
               "effective_map_neutralization_pct": 95.41,
               "signature_recon_probe": "T+3s C Back-Plat High Recon (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.2397,
-              "recon_evoi_winprob_lift": 0.0193,
+              "recon_spot_probability": 0.1593,
+              "recon_evoi_winprob_lift": 0.0175,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1235,
+              "total_expected_winprob_lift": 0.1217,
               "branch_if_recon_hit": "Hold C-Long cubby; crunch C-Link via Garage Window smoke to trade trapped Back-Plat Op.",
               "branch_if_recon_clear": "Fast C-Long plant for Long sightline saving reserve utility for retake stall.",
               "package": {
@@ -16327,11 +16333,11 @@
             "active_split_denial_pct": 88.06,
             "effective_map_neutralization_pct": 94.08,
             "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-            "recon_spot_probability": 0.2397,
-            "recon_evoi_winprob_lift": 0.0195,
+            "recon_spot_probability": 0.1593,
+            "recon_evoi_winprob_lift": 0.0177,
             "markov_cliff_penalty": 0.0084,
             "projected_next_round_loss_bank": 3800,
-            "total_expected_winprob_lift": 0.1138,
+            "total_expected_winprob_lift": 0.112,
             "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
             "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
             "package": {
@@ -16404,11 +16410,11 @@
               "active_split_denial_pct": 88.06,
               "effective_map_neutralization_pct": 94.08,
               "signature_recon_probe": "T+3s A Back-Tower Recon Bolt (Sova, 0cr)",
-              "recon_spot_probability": 0.2397,
-              "recon_evoi_winprob_lift": 0.0195,
+              "recon_spot_probability": 0.1593,
+              "recon_evoi_winprob_lift": 0.0177,
               "markov_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
-              "total_expected_winprob_lift": 0.1138,
+              "total_expected_winprob_lift": 0.112,
               "branch_if_recon_hit": "Smoke + Molly A-Tower sniper nest while Short lurk scales under Heaven.",
               "branch_if_recon_clear": "Immediate A-Site take saving Molly for Default post-plant.",
               "package": {
@@ -16481,11 +16487,11 @@
               "active_split_denial_pct": 94.83,
               "effective_map_neutralization_pct": 95.41,
               "signature_recon_probe": "T+3s C Back-Plat High Recon (Sova / Fade, 0cr)",
-              "recon_spot_probability": 0.2397,
-              "recon_evoi_winprob_lift": 0.0193,
+              "recon_spot_probability": 0.1593,
+              "recon_evoi_winprob_lift": 0.0175,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1111,
+              "total_expected_winprob_lift": 0.1093,
               "branch_if_recon_hit": "Hold C-Long cubby; crunch C-Link via Garage Window smoke to trade trapped Back-Plat Op.",
               "branch_if_recon_clear": "Fast C-Long plant for Long sightline saving reserve utility for retake stall.",
               "package": {
@@ -16915,7 +16921,7 @@
             24.0
           ]
         },
-        "coach_server_room_brief": "[Sentinel Anchor Guild | Haven DEF] Stackelberg Optimal Call: A-Long + A-Short Sewer Split -> A Site (Bypasses 51.2% off-site Op mass; Active Split Denial 94.8%; Map-Wide Neutralization 97.4%). Lineups: T+1s Mid Window Denial Smoke (Omen / Clove) | T+3s A Back-Tower Recon Bolt (Sova) | T+4s A Tower Sightline Block Smoke (Omen / Clove). Modeled Net Round Lift: +12.53% (incl. +1.89% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Sentinel Anchor Guild | Haven DEF] Stackelberg Optimal Call: A-Long + A-Short Sewer Split -> A Site (Bypasses 51.2% off-site Op mass; Active Split Denial 94.8%; Map-Wide Neutralization 97.4%). Lineups: T+1s Mid Window Denial Smoke (Omen / Clove) | T+3s A Back-Tower Recon Bolt (Sova) | T+4s A Tower Sightline Block Smoke (Omen / Clove). Modeled Net Round Lift: +12.36% (incl. +1.72% T+3s Recon EVOI)."
       },
       "Lotus": {
         "profile": {
@@ -16989,10 +16995,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.004,
-          "Force_3900_Bonus": 0.0037,
-          "FullBuy_5200_Fresh": 0.7583,
-          "Carryover_Op_Survived": 0.408
+          "Pistol_800": 0.003,
+          "Force_3900_Bonus": 0.004,
+          "FullBuy_5200_Fresh": 0.4844,
+          "Carryover_Op_Survived": 0.7766
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -17007,11 +17013,11 @@
             "active_split_denial_pct": 96.85,
             "effective_map_neutralization_pct": 97.77,
             "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-            "recon_spot_probability": 0.3106,
-            "recon_evoi_winprob_lift": 0.0206,
+            "recon_spot_probability": 0.1984,
+            "recon_evoi_winprob_lift": 0.0182,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.2021,
+            "total_expected_winprob_lift": 0.1997,
             "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
             "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
             "package": {
@@ -17099,11 +17105,11 @@
               "active_split_denial_pct": 96.85,
               "effective_map_neutralization_pct": 97.77,
               "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.3106,
-              "recon_evoi_winprob_lift": 0.0206,
+              "recon_spot_probability": 0.1984,
+              "recon_evoi_winprob_lift": 0.0182,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.2021,
+              "total_expected_winprob_lift": 0.1997,
               "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
               "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
               "package": {
@@ -17190,11 +17196,11 @@
               "active_split_denial_pct": 93.88,
               "effective_map_neutralization_pct": 97.11,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2123,
-              "recon_evoi_winprob_lift": 0.0187,
+              "recon_spot_probability": 0.1356,
+              "recon_evoi_winprob_lift": 0.017,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.199,
+              "total_expected_winprob_lift": 0.1973,
               "branch_if_recon_hit": "Smoke Waterfall + Molly C-Bend sniper off angle while scaling Mound.",
               "branch_if_recon_clear": "Rapid C-Site plant for Mound long post-plant.",
               "package": {
@@ -17269,11 +17275,11 @@
             "active_split_denial_pct": 96.85,
             "effective_map_neutralization_pct": 97.77,
             "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-            "recon_spot_probability": 0.3106,
-            "recon_evoi_winprob_lift": 0.0206,
+            "recon_spot_probability": 0.1984,
+            "recon_evoi_winprob_lift": 0.0182,
             "markov_cliff_penalty": 0.0124,
             "projected_next_round_loss_bank": 3650,
-            "total_expected_winprob_lift": 0.1897,
+            "total_expected_winprob_lift": 0.1873,
             "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
             "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
             "package": {
@@ -17361,11 +17367,11 @@
               "active_split_denial_pct": 96.85,
               "effective_map_neutralization_pct": 97.77,
               "signature_recon_probe": "T+3s A Tree / Stairs Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.3106,
-              "recon_evoi_winprob_lift": 0.0206,
+              "recon_spot_probability": 0.1984,
+              "recon_evoi_winprob_lift": 0.0182,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1897,
+              "total_expected_winprob_lift": 0.1873,
               "branch_if_recon_hit": "Freeze A-Rubble; hit revolving door to B-Upper Link and collapse on A-Stairs Op.",
               "branch_if_recon_clear": "Fast A-Tree + Hut control saving Flash for CT retake.",
               "package": {
@@ -17452,11 +17458,11 @@
               "active_split_denial_pct": 96.97,
               "effective_map_neutralization_pct": 98.58,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2123,
-              "recon_evoi_winprob_lift": 0.0183,
+              "recon_spot_probability": 0.1356,
+              "recon_evoi_winprob_lift": 0.0167,
               "markov_cliff_penalty": 0.015,
               "projected_next_round_loss_bank": 3550,
-              "total_expected_winprob_lift": 0.1863,
+              "total_expected_winprob_lift": 0.1847,
               "branch_if_recon_hit": "Smoke Waterfall + Molly C-Bend sniper off angle while scaling Mound.",
               "branch_if_recon_clear": "Rapid C-Site plant for Mound long post-plant.",
               "package": {
@@ -17893,7 +17899,7 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Sentinel Anchor Guild | Lotus DEF] Stackelberg Optimal Call: A-Root + Revolving Door B-Link Split -> A Site (Bypasses 25.0% off-site Op mass; Active Split Denial 96.8%; Map-Wide Neutralization 97.8%). Lineups: T+2s A Stairs Deep Sightline Smoke (Omen / Viper) | T+3s A Tree / Stairs Haunt Recon (Fade) | T+4s B Upper Link Cutoff Smoke (Omen / Astra). Modeled Net Round Lift: +20.21% (incl. +2.06% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Sentinel Anchor Guild | Lotus DEF] Stackelberg Optimal Call: A-Root + Revolving Door B-Link Split -> A Site (Bypasses 25.0% off-site Op mass; Active Split Denial 96.8%; Map-Wide Neutralization 97.8%). Lineups: T+2s A Stairs Deep Sightline Smoke (Omen / Viper) | T+3s A Tree / Stairs Haunt Recon (Fade) | T+4s B Upper Link Cutoff Smoke (Omen / Astra). Modeled Net Round Lift: +19.97% (incl. +1.82% T+3s Recon EVOI)."
       },
       "Bind": {
         "profile": {
@@ -17967,10 +17973,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.004,
-          "Force_3900_Bonus": 0.0037,
-          "FullBuy_5200_Fresh": 0.8382,
-          "Carryover_Op_Survived": 0.5239
+          "Pistol_800": 0.003,
+          "Force_3900_Bonus": 0.004,
+          "FullBuy_5200_Fresh": 0.5451,
+          "Carryover_Op_Survived": 0.8125
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -17985,11 +17991,11 @@
             "active_split_denial_pct": 97.67,
             "effective_map_neutralization_pct": 98.82,
             "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-            "recon_spot_probability": 0.4724,
-            "recon_evoi_winprob_lift": 0.0233,
+            "recon_spot_probability": 0.3072,
+            "recon_evoi_winprob_lift": 0.02,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.196,
+            "total_expected_winprob_lift": 0.1927,
             "branch_if_recon_hit": "Molly Heaven/Lamps + take teleporter fake threat if Op double-holds Triple.",
             "branch_if_recon_clear": "Fast Truck + Lamps crunch saving Molly for Triple post-plant.",
             "package": {
@@ -18077,11 +18083,11 @@
               "active_split_denial_pct": 97.67,
               "effective_map_neutralization_pct": 98.82,
               "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.4724,
-              "recon_evoi_winprob_lift": 0.0233,
+              "recon_spot_probability": 0.3072,
+              "recon_evoi_winprob_lift": 0.02,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.196,
+              "total_expected_winprob_lift": 0.1927,
               "branch_if_recon_hit": "Molly Heaven/Lamps + take teleporter fake threat if Op double-holds Triple.",
               "branch_if_recon_clear": "Fast Truck + Lamps crunch saving Molly for Triple post-plant.",
               "package": {
@@ -18167,11 +18173,11 @@
               "active_split_denial_pct": 97.81,
               "effective_map_neutralization_pct": 98.92,
               "signature_recon_probe": "T+3s B Long Garden Recon (Fade / Skye, 0cr)",
-              "recon_spot_probability": 0.2921,
-              "recon_evoi_winprob_lift": 0.0197,
+              "recon_spot_probability": 0.19,
+              "recon_evoi_winprob_lift": 0.0177,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 4050,
-              "total_expected_winprob_lift": 0.1926,
+              "total_expected_winprob_lift": 0.1906,
               "branch_if_recon_hit": "Cross-smoke Back-Site & take B-Long teleporter to A-Lobby against stacked B Op.",
               "branch_if_recon_clear": "Immediate B-Elbow wrap & default plant.",
               "package": {
@@ -18243,11 +18249,11 @@
             "active_split_denial_pct": 97.81,
             "effective_map_neutralization_pct": 98.92,
             "signature_recon_probe": "T+3s B Long Garden Recon (Fade / Skye, 0cr)",
-            "recon_spot_probability": 0.2921,
-            "recon_evoi_winprob_lift": 0.0197,
+            "recon_spot_probability": 0.19,
+            "recon_evoi_winprob_lift": 0.0177,
             "markov_cliff_penalty": 0.0084,
             "projected_next_round_loss_bank": 3800,
-            "total_expected_winprob_lift": 0.1842,
+            "total_expected_winprob_lift": 0.1822,
             "branch_if_recon_hit": "Cross-smoke Back-Site & take B-Long teleporter to A-Lobby against stacked B Op.",
             "branch_if_recon_clear": "Immediate B-Elbow wrap & default plant.",
             "package": {
@@ -18317,11 +18323,11 @@
               "active_split_denial_pct": 97.81,
               "effective_map_neutralization_pct": 98.92,
               "signature_recon_probe": "T+3s B Long Garden Recon (Fade / Skye, 0cr)",
-              "recon_spot_probability": 0.2921,
-              "recon_evoi_winprob_lift": 0.0197,
+              "recon_spot_probability": 0.19,
+              "recon_evoi_winprob_lift": 0.0177,
               "markov_cliff_penalty": 0.0084,
               "projected_next_round_loss_bank": 3800,
-              "total_expected_winprob_lift": 0.1842,
+              "total_expected_winprob_lift": 0.1822,
               "branch_if_recon_hit": "Cross-smoke Back-Site & take B-Long teleporter to A-Lobby against stacked B Op.",
               "branch_if_recon_clear": "Immediate B-Elbow wrap & default plant.",
               "package": {
@@ -18391,11 +18397,11 @@
               "active_split_denial_pct": 97.67,
               "effective_map_neutralization_pct": 98.82,
               "signature_recon_probe": "T+3s A Back-Site Haunt Recon (Fade, 0cr)",
-              "recon_spot_probability": 0.4724,
-              "recon_evoi_winprob_lift": 0.0233,
+              "recon_spot_probability": 0.3072,
+              "recon_evoi_winprob_lift": 0.02,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1836,
+              "total_expected_winprob_lift": 0.1803,
               "branch_if_recon_hit": "Molly Heaven/Lamps + take teleporter fake threat if Op double-holds Triple.",
               "branch_if_recon_clear": "Fast Truck + Lamps crunch saving Molly for Triple post-plant.",
               "package": {
@@ -18811,7 +18817,7 @@
             24.0
           ]
         },
-        "coach_server_room_brief": "[Sentinel Anchor Guild | Bind DEF] Stackelberg Optimal Call: A-Short + Showers Pinch -> A Site (Bypasses 36.7% off-site Op mass; Active Split Denial 97.7%; Map-Wide Neutralization 98.8%). Lineups: T+3s A Back-Site Haunt Recon (Fade) | T+3s A Heaven Sightline Smoke (Brimstone / Viper) | T+3s A Showers Cross Cutoff Smoke (Viper / Brimstone). Modeled Net Round Lift: +19.60% (incl. +2.33% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Sentinel Anchor Guild | Bind DEF] Stackelberg Optimal Call: A-Short + Showers Pinch -> A Site (Bypasses 36.7% off-site Op mass; Active Split Denial 97.7%; Map-Wide Neutralization 98.8%). Lineups: T+3s A Back-Site Haunt Recon (Fade) | T+3s A Heaven Sightline Smoke (Brimstone / Viper) | T+3s A Showers Cross Cutoff Smoke (Viper / Brimstone). Modeled Net Round Lift: +19.27% (incl. +2.00% T+3s Recon EVOI)."
       },
       "Sunset": {
         "profile": {
@@ -18885,10 +18891,10 @@
           ]
         },
         "economy_triggers": {
-          "Pistol_800": 0.0044,
-          "Force_3900_Bonus": 0.0041,
-          "FullBuy_5200_Fresh": 0.8472,
-          "Carryover_Op_Survived": 0.5347
+          "Pistol_800": 0.0033,
+          "Force_3900_Bonus": 0.0044,
+          "FullBuy_5200_Fresh": 0.5528,
+          "Carryover_Op_Survived": 0.8169
         },
         "stackelberg_plan": {
           "recommended_execute": {
@@ -18903,11 +18909,11 @@
             "active_split_denial_pct": 96.33,
             "effective_map_neutralization_pct": 97.04,
             "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-            "recon_spot_probability": 0.2986,
-            "recon_evoi_winprob_lift": 0.0205,
+            "recon_spot_probability": 0.1948,
+            "recon_evoi_winprob_lift": 0.0182,
             "markov_cliff_penalty": 0.0,
             "projected_next_round_loss_bank": 3900,
-            "total_expected_winprob_lift": 0.1779,
+            "total_expected_winprob_lift": 0.1756,
             "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
             "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
             "package": {
@@ -18995,11 +19001,11 @@
               "active_split_denial_pct": 96.33,
               "effective_map_neutralization_pct": 97.04,
               "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-              "recon_spot_probability": 0.2986,
-              "recon_evoi_winprob_lift": 0.0205,
+              "recon_spot_probability": 0.1948,
+              "recon_evoi_winprob_lift": 0.0182,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1779,
+              "total_expected_winprob_lift": 0.1756,
               "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
               "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
               "package": {
@@ -19086,11 +19092,11 @@
               "active_split_denial_pct": 93.9,
               "effective_map_neutralization_pct": 96.91,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2372,
-              "recon_evoi_winprob_lift": 0.0192,
+              "recon_spot_probability": 0.1548,
+              "recon_evoi_winprob_lift": 0.0174,
               "markov_cliff_penalty": 0.0,
               "projected_next_round_loss_bank": 3900,
-              "total_expected_winprob_lift": 0.1764,
+              "total_expected_winprob_lift": 0.1746,
               "branch_if_recon_hit": "Cut Alley LoS with deep smoke and scale via Mid Top to A-Link.",
               "branch_if_recon_clear": "Fast A-Site take saving reserve utility for Alley retake.",
               "package": {
@@ -19165,11 +19171,11 @@
             "active_split_denial_pct": 96.33,
             "effective_map_neutralization_pct": 97.04,
             "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-            "recon_spot_probability": 0.2986,
-            "recon_evoi_winprob_lift": 0.0205,
+            "recon_spot_probability": 0.1948,
+            "recon_evoi_winprob_lift": 0.0182,
             "markov_cliff_penalty": 0.0124,
             "projected_next_round_loss_bank": 3650,
-            "total_expected_winprob_lift": 0.1655,
+            "total_expected_winprob_lift": 0.1632,
             "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
             "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
             "package": {
@@ -19257,11 +19263,11 @@
               "active_split_denial_pct": 96.33,
               "effective_map_neutralization_pct": 97.04,
               "signature_recon_probe": "T+3s B Back-Site Recon Haunt (Fade / Sova, 0cr)",
-              "recon_spot_probability": 0.2986,
-              "recon_evoi_winprob_lift": 0.0205,
+              "recon_spot_probability": 0.1948,
+              "recon_evoi_winprob_lift": 0.0182,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.1655,
+              "total_expected_winprob_lift": 0.1632,
               "branch_if_recon_hit": "Smoke Boba + Mid Arch, flush Tiles Op with Molly and pinch Market door.",
               "branch_if_recon_clear": "Fast B-Main pillar plant saving Molly for Main post-plant.",
               "package": {
@@ -19348,11 +19354,11 @@
               "active_split_denial_pct": 93.9,
               "effective_map_neutralization_pct": 96.91,
               "signature_recon_probe": "Signature Recon Probe (0cr)",
-              "recon_spot_probability": 0.2372,
-              "recon_evoi_winprob_lift": 0.0192,
+              "recon_spot_probability": 0.1548,
+              "recon_evoi_winprob_lift": 0.0174,
               "markov_cliff_penalty": 0.0124,
               "projected_next_round_loss_bank": 3650,
-              "total_expected_winprob_lift": 0.164,
+              "total_expected_winprob_lift": 0.1622,
               "branch_if_recon_hit": "Cut Alley LoS with deep smoke and scale via Mid Top to A-Link.",
               "branch_if_recon_clear": "Fast A-Site take saving reserve utility for Alley retake.",
               "package": {
@@ -19774,7 +19780,7 @@
             26.0
           ]
         },
-        "coach_server_room_brief": "[Sentinel Anchor Guild | Sunset DEF] Stackelberg Optimal Call: B-Main + Mid-Tiles to Market Split -> B Site (Bypasses 18.5% off-site Op mass; Active Split Denial 96.3%; Map-Wide Neutralization 97.0%). Lineups: T+2s Mid Top Arch Smoke (Omen / Clove) | T+3s B Back-Site Recon Haunt (Fade / Sova) | T+4s B Boba Backline Smoke (Omen / Cypher). Modeled Net Round Lift: +17.79% (incl. +2.05% T+3s Recon EVOI)."
+        "coach_server_room_brief": "[Sentinel Anchor Guild | Sunset DEF] Stackelberg Optimal Call: B-Main + Mid-Tiles to Market Split -> B Site (Bypasses 18.5% off-site Op mass; Active Split Denial 96.3%; Map-Wide Neutralization 97.0%). Lineups: T+2s Mid Top Arch Smoke (Omen / Clove) | T+3s B Back-Site Recon Haunt (Fade / Sova) | T+4s B Boba Backline Smoke (Omen / Cypher). Modeled Net Round Lift: +17.56% (incl. +1.82% T+3s Recon EVOI)."
       }
     }
   }

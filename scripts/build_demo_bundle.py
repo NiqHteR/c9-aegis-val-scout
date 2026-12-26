@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI entrypoint v4.0: runs Nested Dual-Space OOF Profiler, Markov-Stackelberg Solver & Live What-If HTML5 War-Room."""
+"""CLI entrypoint v6.4: runs Nested Dual-Space OOF Profiler on Official GRID + Empirical-Bayes VCT/GC Prior & Exports Live HTML5 War-Room."""
 from __future__ import annotations
 import argparse
 import json
@@ -29,13 +29,18 @@ def main() -> None:
     meta = {}
     if args.grid_dir and Path(args.grid_dir).is_dir() and not args.demo_synthetic:
         grid_recs, grid_meta = ingest_grid_directory(Path(args.grid_dir))
-        n_grid_series = len({r.series_id for r in grid_recs})
-        if len(grid_recs) >= 400 and n_grid_series >= 15:
-            records, meta = grid_recs, grid_meta
-        elif len(grid_recs) > 0:
+        if len(grid_recs) > 0:
             syn_recs, syn_meta = generate_synthetic_pro_benchmark(n_series=75, seed=2026)
             records = list(grid_recs) + list(syn_recs)
-            meta = {**syn_meta, **grid_meta, "mode": "HYBRID_OFFICIAL_GRID_PLUS_EMPIRICAL_BAYES_PRIOR", "official_grid_rounds": len(grid_recs)}
+            total_series = len({r.series_id for r in records})
+            meta = {
+                **syn_meta,
+                **grid_meta,
+                "mode": "OFFICIAL_GRID_STARTER_HYBRID_TELEMETRY",
+                "official_grid_rounds": len(grid_recs),
+                "total_combined_rounds": len(records),
+                "total_combined_series": total_series,
+            }
     if len(records) < 50:
         records, meta = generate_synthetic_pro_benchmark(n_series=75, seed=2026)
 
@@ -56,8 +61,8 @@ def main() -> None:
     (out_html.parent / ".nojekyll").write_text("", encoding="utf-8")
 
     print(
-        f"[AEGIS v4 ENGINE READY] Rounds={oof.n_rounds} | Nested 5-Fold OOF AUC={oof.oof_roc_auc:.5f} "
-        f"CI95={oof.auc_ci95} | Brier={oof.oof_brier:.5f} CI95={oof.brier_ci95} | "
+        f"[AEGIS v6.4 ENGINE READY] Mode={meta.get('mode')} | Rounds={oof.n_rounds} (OfficialGRID={meta.get('official_grid_rounds', 0)}) | "
+        f"Nested 5-Fold OOF AUC={oof.oof_roc_auc:.5f} CI95={oof.auc_ci95} | Brier={oof.oof_brier:.5f} CI95={oof.brier_ci95} | "
         f"LogLoss={oof.oof_logloss:.5f} | ECE={oof.oof_ece:.5f}"
     )
 
