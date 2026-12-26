@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "c9-aegis-val-scout"
-version = "0.6.4"
+version = "0.6.5.1"
 description = "Cloud9 x JetBrains 2026 Category 1: Spatio-Temporal Bayesian VALORANT Operator Profiler, Markov-Stackelberg Utility Solver & Live War-Room Simulator"
 readme = "README.md"
 requires-python = ">=3.10"

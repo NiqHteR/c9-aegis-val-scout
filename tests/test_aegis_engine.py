@@ -1,4 +1,4 @@
-"""29-test verification suite for C9 AEGIS v6.4 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""30-test verification suite for C9 AEGIS v6.5.1 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -275,6 +275,24 @@ class TestAegisEngineV4(unittest.TestCase):
             self.assertEqual(recs[0].operator_fielded, 1)
             self.assertEqual(recs[0].opening_kill_by_op, 1)
             self.assertEqual(meta['distinct_grid_series'], 1)
+
+
+    def test_30_grid_team_actor_credit_guard_and_deep_game_inventory(self) -> None:
+        import tempfile as _tf, json as _json
+        from aegis_scout.grid_ingestor import ingest_grid_directory
+        with _tf.TemporaryDirectory() as td:
+            fp = Path(td) / 'events_9001_grid.jsonl'
+            r4_buy = {'occurredAt': '2026-04-10T18:00:00Z', 'events': [{'type': 'player-bought-item', 'actor': {'type': 'player', 'id': 'p1', 'state': {'teamId': 't1', 'teamName': 'Cloud9', 'side': 'defender', 'character': {'name': 'Jett'}, 'game': {'money': 400, 'loadoutValue': 5100, 'netWorth': 5500}}}, 'target': {'type': 'item', 'id': 'operator'}, 'seriesState': {'games': [{'id': 'g9', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 4}]}]}}]}
+            r4_win = {'occurredAt': '2026-04-10T18:01:00Z', 'events': [{'type': 'team-won-round', 'actor': {'type': 'team', 'id': 't2', 'state': {'name': 'Sentinels', 'game': {'money': 15800, 'netWorth': 24000}}}}]}
+            r5_die = {'occurredAt': '2026-04-10T18:01:30Z', 'events': [{'type': 'player-killed-player', 'actor': {'type': 'player', 'id': 'p2', 'state': {'teamId': 't2', 'teamName': 'Sentinels', 'side': 'attacker', 'game': {'money': 1200, 'netWorth': 4800}}}, 'target': {'type': 'player', 'id': 'p1'}, 'seriesState': {'games': [{'id': 'g9', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 4}]}]}}]}
+            r5_eco = {'occurredAt': '2026-04-10T18:02:10Z', 'events': [{'type': 'round-ended-freezetime', 'actor': {'type': 'player', 'id': 'p1', 'state': {'teamId': 't1', 'teamName': 'Cloud9', 'side': 'defender', 'game': {'money': 2100, 'loadoutValue': 500, 'netWorth': 2600, 'weaponKills': {'operator': 1}, 'inventory': {'items': [{'id': 'ghost'}]}}}}, 'seriesState': {'games': [{'id': 'g9', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 5}]}]}}]}
+            fp.write_text('\n'.join(_json.dumps(x) for x in (r4_buy, r5_die, r4_win, r5_eco)) + '\n', encoding='utf-8')
+            recs, _ = ingest_grid_directory(Path(td))
+            c9_by_r = {r.round_num: r for r in recs if r.team_name == 'Cloud9'}
+            self.assertEqual(c9_by_r[4].operator_fielded, 1)
+            self.assertEqual(c9_by_r[4].sniper_credits, 5500)
+            self.assertEqual(c9_by_r[5].operator_fielded, 0)
+            self.assertLessEqual(c9_by_r[5].sniper_credits, 9000)
 
 
 if __name__ == "__main__":
