@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI entrypoint v6.5.1: prioritizes 100% Authentic Official GRID Tournament Telemetry when Op rounds are present, with Hybrid/Synthetic fallback."""
+"""CLI entrypoint v6.6: prioritizes 100% Authentic Official GRID Tournament Telemetry when Op rounds are present, with Hybrid/Synthetic fallback."""
 from __future__ import annotations
 import argparse
 import json
@@ -34,7 +34,6 @@ def main() -> None:
         n_g_op = int(grid_meta.get("grid_operator_rounds", 0))
 
         if n_g_rounds >= 500 and n_g_series >= 12 and n_g_op >= 25:
-            # 100% Authentic Official GRID Tournament Telemetry (zero synthetic rows mixed in!)
             records = grid_recs
             meta = {
                 **grid_meta,
@@ -55,7 +54,6 @@ def main() -> None:
                 "total_combined_series": len({r.series_id for r in records}),
             }
         else:
-            # Never mix unlabeled (0-Op) GRID events with labeled synthetic data (prevents domain-shift shortcut!)
             records, syn_meta = generate_synthetic_pro_benchmark(n_series=75, seed=2026)
             meta = {**grid_meta, **syn_meta, "official_grid_rounds": 0, "total_combined_rounds": len(records), "total_combined_series": 75}
 
@@ -74,13 +72,15 @@ def main() -> None:
 
     docs_html = REPO_ROOT / "docs" / "index.html"
     docs_html.parent.mkdir(parents=True, exist_ok=True)
-    if not (docs_html.exists() and os.path.samefile(out_html, docs_html)): shutil.copy2(out_html, docs_html)
+    if not (docs_html.exists() and os.path.samefile(out_html, docs_html)):
+        shutil.copy2(out_html, docs_html)
     (REPO_ROOT / "docs" / ".nojekyll").write_text("", encoding="utf-8")
     (out_html.parent / ".nojekyll").write_text("", encoding="utf-8")
 
     print(
-        f"[AEGIS v6.5.1 ENGINE READY] Mode={meta.get('mode')} | Rounds={oof.n_rounds} "
-        f"(OfficialGRID={meta.get('official_grid_rounds', 0)}, GridOp={meta.get('grid_operator_rounds', 0)}) | "
+        f"[AEGIS v6.6 ENGINE READY] Mode={meta.get('mode')} | Rounds={oof.n_rounds} "
+        f"(OfficialGRID={meta.get('official_grid_rounds', 0)}, GridOp={meta.get('grid_operator_rounds', 0)}, "
+        f"DistinctTeams={meta.get('distinct_grid_teams', len(payload.get('teams', [])))}) | "
         f"Nested 5-Fold OOF AUC={oof.oof_roc_auc:.5f} CI95={oof.auc_ci95} | Brier={oof.oof_brier:.5f} CI95={oof.brier_ci95} | "
         f"LogLoss={oof.oof_logloss:.5f} | ECE={oof.oof_ece:.5f}"
     )

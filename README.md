@@ -1,6 +1,6 @@
-# C9 AEGIS v6.5.1 — Spatio-Temporal Bayesian VALORANT Operator Profiler, Mondrian Conformal Risk & QRE-Stackelberg Utility War-Room
+# C9 AEGIS v6.6 — Spatio-Temporal Bayesian VALORANT Operator Profiler, Mondrian Conformal Risk & QRE-Stackelberg Utility War-Room
 
-[![CI: 30 Tests & Zero-GRID-Leak Audit](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml/badge.svg)](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml)
+[![CI: 31 Tests & Zero-GRID-Leak Audit](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml/badge.svg)](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml)
 [![Live War-Room Simulator](https://img.shields.io/badge/Live_War--Room-60_FPS_Zero--Login_HTML5-00aeef?style=flat&logo=googlechrome&logoColor=white)](https://niqhter.github.io/c9-aegis-val-scout/)
 [![License: MIT](https://img.shields.io/badge/License-MIT_Zero--GRID--Leak-22c55e.svg)](LICENSE)
 [![JetBrains Air + Junie](https://img.shields.io/badge/Engineered_With-PyCharm_%2B_JetBrains_Air_%2B_Junie-facc15)](docs/WORKFLOW_STORY.md)
@@ -19,7 +19,7 @@ In professional **VALORANT (VCT & Game Changers)**, an uncontested defender **Op
 2. **Multi-Lane Utility Dilution & Adaptive Snipers:** Stretching 3 attacker smokes/mollies across all 4 map corridors dilutes sightline occlusion (`64.5%` on Ascent, `74.3%` on Haven) and ignores how rational snipers shift holds toward unoccluded lanes.
 3. **Myopic Next-Round Economy Cliffs:** Overspending optional `200 cr` utility when attacker reserves are tight can drop next-round loss bank below VALORANT's **`3,900 cr` rifle + heavy-shield full-buy cliff**.
 
-**C9 AEGIS** unifies **Nested Out-of-Fold Bayesian/Conformal ML**, **2D Computational Geometry**, **Quantal-Response Equilibrium ($\lambda$-QRE) Stackelberg Game Theory**, and **In-Memory DuckDB SQL Analytics** into a zero-backend **60-FPS Buy-Phase War-Room**.
+**C9 AEGIS** unifies **Nested Out-of-Fold Bayesian/Conformal ML**, **Pre-Buy Cash Conservation & Causal Sniper Memory**, **2D Computational Geometry**, **Quantal-Response Equilibrium ($\lambda$-QRE) Stackelberg Game Theory**, and **In-Memory DuckDB SQL Analytics** into a zero-backend **60-FPS Buy-Phase War-Room**.
 
 ![C9 AEGIS War-Room & Stackelberg Ascent Split](assets/gallery/01_WarRoom_Stackelberg_Ascent_3x2.png)
 
@@ -27,10 +27,10 @@ In professional **VALORANT (VCT & Game Changers)**, an uncontested defender **Op
 
 ## 2. Mathematical & Game-Theoretic Architecture
 
-### A. Nested 5-Fold Dual-Space Operator Ensemble & 4-Regime Cluster-Adjusted Conformal Sets (`operator_profiler.py`)
-- **Leak-Free Fold Priors:** `FoldEmpiricalBayesEncoder` computes leave-one-out Empirical-Bayes team, side, and map sniper priors strictly inside each `StratifiedGroupKFold(n_splits=5)` fold grouped by `series_id`.
-- **4-Family Monotonic & Orthant-Sparse Learners:** Blends `Monotonic HistGradientBoostingClassifier`, `LightGBM` (or `GradientBoosting` fallback), joint-MLE `MultiplicativeHeroDropLogistic` ($P(\text{Op}|x) = \rho^{1-a} \sigma(w^\top x + b)$), and version-proof `OrthantSparseL1Logistic` ($w = u - v,\; u,v \ge 0$ via analytical-gradient `L-BFGS-B`).
-- **Strict Nested Dual-Space SLSQP Meta-Blender:** Fits probability + log-odds simplex weights strictly on the out-of-target 4 folds, paired with **4-regime Series-Cluster-Adjusted Mondrian Split-Conformal prediction sets** (`Eco_HeroDrop`, `GlassCannon_4700_5699`, `FullArmor_5700_Plus`, `Saved_Carryover` at $\alpha = 0.10$) and 34-feature two-regime spline JS surrogate distillation (`0.02612` OOF MAE).
+### A. Pre-Buy Cash Conservation, Causal Sniper Memory & Nested 5-Fold Conformal Ensemble (`grid_ingestor.py`, `operator_profiler.py`)
+- **Pre-Buy Cash Conservation & Post-Round Payout Isolation:** Isolates exact freeze-time purchasing budgets (`[800, 9000]` credits) prior to first contact while blocking post-round `+3,000 cr` win payouts (`ended-round` / `won-round`), enforcing `800 cr` / `0`-Op pistol half invariants (`r in {1, 13}`) and `5,000 cr` overtime resets (`r >= 25`), and routing mid-round scavenged Operators strictly into `r + 1` `prev_op_survived` carryover.
+- **Leak-Free Conditional Fold Priors & Causal (`1..r-1`) Sniper Identification:** Tracks each team's designated Operator player strictly from completed rounds `1..r-1` + calibrated agent priors (`Chamber`/`Jett` vs rifle entry duelists `Raze`/`Neon`), paired with `FoldEmpiricalBayesEncoder` leave-one-out `(team, side, map, affordability)` priors inside `StratifiedGroupKFold(n_splits=5)` grouped by `series_id`.
+- **4-Family Learners & 4-Regime Cluster-Adjusted Conformal Sets:** Blends `Monotonic HistGradientBoostingClassifier`, `LightGBM`, joint-MLE `MultiplicativeHeroDropLogistic` ($P(\text{Op}|x) = \rho^{1-a} \sigma(w^\top x + b)$), and smooth-orthant `OrthantSparseL1Logistic` ($w = u - v,\; u,v \ge 0$ via analytical-gradient `L-BFGS-B`) via nested dual-space `SLSQP`, paired with **4-regime Series-Cluster-Adjusted Mondrian Split-Conformal prediction sets** (`Eco_HeroDrop`, `GlassCannon_4700_5699`, `FullArmor_5700_Plus`, `Saved_Carryover` at $\alpha = 0.10$) and 34-feature two-regime spline JS distillation (`0.04717` OOF MAE).
 
 ![Nested 5-Fold OOF Calibration & In-Memory DuckDB Rollup](assets/gallery/02_OOF_Calibration_and_DuckDB_3x2.png)
 
@@ -42,18 +42,18 @@ In professional **VALORANT (VCT & Game Changers)**, an uncontested defender **Op
 
 ---
 
-## 3. Verified Evaluation Metrics (`N = 15,594` Rounds, `160` Series)
+## 3. Verified Evaluation Metrics (`N = 15,386` Rounds, `160` Series)
 
-*Evaluated on `15,594` authentic official `stl-hackathon-2026-grid-starter` VALORANT tournament team-rounds (`4,490` Operator-fielded rounds across `160` official tournament series; `session_valid == True`); metrics on unseen live tournament series may vary.*
+*Evaluated on `15,386` authentic official `stl-hackathon-2026-grid-starter` VALORANT tournament team-rounds (`3,743` buy-phase Operator-fielded rounds across `160` official tournament series and `40` distinct rosters; `session_valid == True`); metrics on unseen live tournament series may vary.*
 
 | Evaluation Dimension | Metric / Test | Verified Result |
 | :--- | :--- | :--- |
-| **Operator Buy Discrimination** | Nested 5-Fold `StratifiedGroupKFold` ROC-AUC | **`0.80568`** (`95% Bootstrap CI [0.78694, 0.82269]`) |
-| **Probability Calibration** | Nested OOF Brier / LogLoss / 10-Bin ECE | **Brier `0.13782`** / **LogLoss `0.43223`** / **ECE `0.01709`** |
-| **Conformal Risk Guarantee** | 4-Regime Cluster-Adjusted Mondrian Conformal (`alpha=0.10`) | **`91.86%` Empirical Coverage** (`69.38%` Singleton Certainty) |
-| **Browser What-If Fidelity** | 34-Feature Two-Regime JS Surrogate vs 4-Model Ensemble | **`0.02612` OOF MAE** (60-FPS Zero-Backend Parity) |
+| **Operator Buy Discrimination** | Nested 5-Fold `StratifiedGroupKFold` ROC-AUC | **`0.91577`** (`95% Bootstrap CI [0.90667, 0.92433]`) |
+| **Probability Calibration** | Nested OOF Brier / LogLoss / 10-Bin ECE | **Brier `0.09052`** / **LogLoss `0.28959`** / **ECE `0.00882`** |
+| **Conformal Risk Guarantee** | 4-Regime Cluster-Adjusted Mondrian Conformal (`alpha=0.10`) | **`93.27%` Empirical Coverage** (`84.21%` Singleton Certainty) |
+| **Browser What-If Fidelity** | 34-Feature Two-Regime JS Surrogate vs 4-Model Ensemble | **`0.04717` OOF MAE** (60-FPS Zero-Backend Parity) |
 | **Multi-Site Sightline Denial** | Minimax QRE-Stackelberg + 2D Nelder-Mead Active Split Denial | **`92.0% – 94.0%`** across Ascent, Haven, Lotus, Bind & Sunset |
-| **Automated Verification** | Unit, Game-Theory & MIT Zero-GRID-Leak Tests | **`30 / 30` Passing (`OK`)** + `check_license_clean.py` `passed=True` |
+| **Automated Verification** | Unit, Game-Theory & MIT Zero-GRID-Leak Tests | **`31 / 31` Passing (`OK`)** + `check_license_clean.py` `passed=True` |
 
 ---
 
@@ -63,7 +63,7 @@ In professional **VALORANT (VCT & Game Changers)**, an uncontested defender **Op
 # 1. Install dependencies (Python 3.10 - 3.12+)
 pip install -e ".[grid,dev]"
 
-# 2. Verify MIT Zero-GRID-Leak compliance & run all 30 unit tests
+# 2. Verify MIT Zero-GRID-Leak compliance & run all 31 unit tests
 python scripts/check_license_clean.py
 PYTHONPATH=src python -m unittest discover -s tests -v
 

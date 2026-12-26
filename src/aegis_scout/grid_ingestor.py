@@ -1,4 +1,4 @@
-"""Dual-Mode VALORANT Telemetry Ingestor v6.5.1: Authentic Stateful Official GRID (.jsonl.zst + meta/*.csv) Parser & VCT/GC Benchmark."""
+"""Dual-Mode VALORANT Telemetry Ingestor v6.6: Pre-Buy Cash Conservation, Post-Round Payout Guard, Pure Roster & Causal Sniper Memory."""
 from __future__ import annotations
 
 from collections import Counter
@@ -68,35 +68,36 @@ MAP_ALIAS_TO_SCHEMATIC: Dict[str, str] = {
     "corrode": "Sunset",
 }
 
+# Calibrated VCT/GC Operator-specific role priors (distinguishes dedicated Op agents Chamber/Jett from rifle entry duelists Raze/Neon)
 AGENT_AGGRO_PRIORS: Dict[str, float] = {
-    "jett": 0.86,
-    "chamber": 0.85,
-    "waylay": 0.83,
-    "yoru": 0.81,
-    "neon": 0.80,
-    "raze": 0.78,
-    "reyna": 0.77,
-    "iso": 0.75,
-    "phoenix": 0.72,
-    "clove": 0.66,
-    "omen": 0.60,
-    "skye": 0.56,
-    "kayo": 0.56,
-    "kay/o": 0.56,
-    "gekko": 0.55,
-    "tejo": 0.55,
-    "breach": 0.54,
-    "fade": 0.52,
-    "sova": 0.50,
-    "astra": 0.46,
-    "viper": 0.45,
-    "harbor": 0.45,
-    "brimstone": 0.44,
-    "vyse": 0.42,
-    "deadlock": 0.41,
-    "sage": 0.40,
-    "cypher": 0.39,
-    "killjoy": 0.38,
+    "chamber": 0.94,
+    "jett": 0.92,
+    "waylay": 0.76,
+    "yoru": 0.72,
+    "reyna": 0.54,
+    "iso": 0.52,
+    "omen": 0.52,
+    "clove": 0.50,
+    "sova": 0.46,
+    "fade": 0.45,
+    "sage": 0.44,
+    "gekko": 0.44,
+    "skye": 0.43,
+    "kayo": 0.43,
+    "kay/o": 0.43,
+    "tejo": 0.42,
+    "breach": 0.41,
+    "astra": 0.40,
+    "viper": 0.40,
+    "harbor": 0.39,
+    "brimstone": 0.38,
+    "phoenix": 0.38,
+    "raze": 0.36,
+    "neon": 0.35,
+    "vyse": 0.35,
+    "deadlock": 0.34,
+    "cypher": 0.33,
+    "killjoy": 0.33,
 }
 
 OPERATOR_EXACT_TOKENS: Set[str] = {
@@ -279,10 +280,27 @@ def _is_operator_string(val: object) -> bool:
     return ("operator" in low and "cooperator" not in low) or ("heavysniper" in low)
 
 
+def _has_explicit_inventory_container(obj: object) -> bool:
+    if not isinstance(obj, dict):
+        return False
+    st = obj.get("state") if isinstance(obj.get("state"), dict) else {}
+    st_g = st.get("game") if isinstance(st.get("game"), dict) else {}
+    p_g = obj.get("game") if isinstance(obj.get("game"), dict) else {}
+    for src in (st_g, st, p_g, obj):
+        if isinstance(src, dict):
+            for ik in ("inventory", "items", "weapons", "loadout"):
+                iv = src.get(ik)
+                if isinstance(iv, list) and len(iv) > 0:
+                    return True
+                if isinstance(iv, dict) and any(isinstance(v, (list, dict)) and len(v) > 0 for v in iv.values()):
+                    return True
+    return False
+
+
 def _has_active_operator_in_inventory_or_target(obj: object, depth: int = 0) -> bool:
     """
     Universal recursive detector for active current-round Operator presence in `target` or `inventory`/`items`/`loadout`/`weapons`.
-    Explicitly ignores cumulative `weaponKills` maps inside `state` so previous-round kills never leak into eco rounds!
+    Explicitly ignores cumulative `weaponKills` maps inside `state` so previous-round kills never leak into eco rounds.
     """
     if depth > 8 or obj is None:
         return False
@@ -291,7 +309,6 @@ def _has_active_operator_in_inventory_or_target(obj: object, depth: int = 0) -> 
     if isinstance(obj, list):
         return any(_has_active_operator_in_inventory_or_target(x, depth + 1) for x in obj)
     if isinstance(obj, dict):
-        # Skip cumulative career/game kill counters when checking current inventory
         for k, v in obj.items():
             if k in ("weaponKills", "killsByWeapon", "weaponDamage", "seriesState", "seriesStateDelta"):
                 continue
@@ -327,9 +344,6 @@ def _is_4700_operator_purchase_delta(actor: dict, target: dict) -> bool:
 
 
 def _extract_operator_kill_count_and_delta(actor: dict) -> Tuple[Optional[int], bool]:
-    """
-    Returns `(cumulative_op_kills_in_state, has_positive_op_kill_in_stateDelta)`.
-    """
     cum_kills: Optional[int] = None
     delta_hit = False
 
@@ -357,7 +371,7 @@ def _extract_operator_kill_count_and_delta(actor: dict) -> Tuple[Optional[int], 
 def _extract_player_money_and_networth(p_obj: dict) -> Tuple[Optional[int], Optional[int], Optional[int]]:
     """
     Extracts individual PLAYER `(money, loadout_value, net_worth)` strictly bounded to VALORANT player limits
-    (`money in [0, 9000]`). Never reads from `type == 'team'` objects!
+    (`money in [0, 9000]`). Never reads from `type == 'team'` objects.
     """
     if str(p_obj.get("type", "")).lower() == "team":
         return None, None, None
@@ -514,7 +528,7 @@ def parse_grid_envelope_line(
         else:
             creds = 5100 if op_seen else 3900
 
-        op_flag = int(bool(ev["operatorFielded"])) if "operatorFielded" in ev else int(op_seen)
+        op_flag = 0 if r_num in (1, 13) else (int(bool(ev["operatorFielded"])) if "operatorFielded" in ev else int(op_seen))
         raw_x, raw_y = _extract_xy(actor, ev)
         c0 = corridors[(r_num + len(t_name)) % len(corridors)]
         hx, hy = _normalize_xy_to_100(raw_x, raw_y, c0.anchor_xy)
@@ -564,7 +578,7 @@ def _ingest_single_series_stateful(
     team_names: Dict[str, str] = {}
     player_team: Dict[str, str] = {}
     player_aggro: Dict[str, float] = {}
-    prev_cum_op_kills: Dict[Tuple[str, str], int] = {}  # (gid, pid) -> cumulative op kills
+    prev_cum_op_kills: Dict[Tuple[str, str], int] = {}
 
     curr_gid = ""
     curr_map = "Ascent"
@@ -582,10 +596,16 @@ def _ingest_single_series_stateful(
             r_data[key] = {
                 "map": curr_map,
                 "side": "DEF",
-                "pre_money": {},
-                "net_worth": {},
-                "loadout": {},
-                "op_players": set(),
+                "pre_money": {},       # max liquid cash observed strictly pre-combat
+                "pre_nw": {},          # max netWorth observed strictly pre-combat (excludes +3000 post-round payout!)
+                "fallback_money": {},  # combat-only fallback if player unseen in freeze-time (still excludes ended/won-round)
+                "fallback_nw": {},
+                "end_loadout": {},     # end-of-round loadoutValue for next-round carryover deduction
+                "explicit_buy_op": False,
+                "op_buyers": set(),
+                "team_tree_seen": False,
+                "buy_op_players": set(),  # buy-phase / opening-snapshot Operator holders
+                "end_op_players": set(),  # end-of-round Operator holders (includes mid/post-round scavengers -> r+1 carryover)
                 "op_fk": 0,
                 "first_contact_sec": None,
                 "op_xy": None,
@@ -593,7 +613,18 @@ def _ingest_single_series_stateful(
             }
         return r_data[key]
 
-    def harvest_teams_tree(teams_list: list, gid: str, rnum: int, is_round_start: bool) -> None:
+    def harvest_teams_tree(
+        teams_list: list,
+        gid: str,
+        rnum: int,
+        ev_type: str,
+        is_precombat: bool,
+        is_postround: bool,
+    ) -> None:
+        is_round_start_only = ("started-round" in ev_type or ev_type == "round-started") and ("freezetime" not in ev_type)
+        is_freezetime_end = ("ended-freezetime" in ev_type or "freezetime-ended" in ev_type)
+        prev_dead = dead_players_in_round.get((gid, rnum - 1), set()) if rnum > 1 else set()
+
         for t_obj in teams_list:
             if not isinstance(t_obj, dict):
                 continue
@@ -615,7 +646,9 @@ def _ingest_single_series_stateful(
                     round_winner_tid[(gid, rnum)] = tid
 
             players = t_obj.get("players")
-            if isinstance(players, list):
+            if isinstance(players, list) and players:
+                if rnum >= 1 and gid and is_precombat and not is_postround:
+                    ensure_cell(gid, rnum, tid)["team_tree_seen"] = True
                 for p in players:
                     if not isinstance(p, dict):
                         continue
@@ -629,15 +662,33 @@ def _ingest_single_series_stateful(
                     if rnum >= 1 and gid:
                         cell = ensure_cell(gid, rnum, tid)
                         m_val, l_val, nw_val = _extract_player_money_and_networth(p)
-                        if m_val is not None and (is_round_start or pid not in cell["pre_money"]):
-                            cell["pre_money"][pid] = m_val
-                        if nw_val is not None:
-                            cell["net_worth"][pid] = max(cell["net_worth"].get(pid, 0), nw_val)
+                        if not is_postround:
+                            if is_precombat:
+                                if m_val is not None:
+                                    cell["pre_money"][pid] = max(cell["pre_money"].get(pid, 0), m_val)
+                                if nw_val is not None:
+                                    cell["pre_nw"][pid] = max(cell["pre_nw"].get(pid, 0), nw_val)
+                            else:
+                                if m_val is not None and pid not in cell["fallback_money"]:
+                                    cell["fallback_money"][pid] = m_val
+                                if nw_val is not None and pid not in cell["fallback_nw"]:
+                                    cell["fallback_nw"][pid] = nw_val
                         if l_val is not None:
-                            cell["loadout"][pid] = max(cell["loadout"].get(pid, 0), l_val)
-                        if _has_active_operator_in_inventory_or_target(p):
-                            cell["op_players"].add(pid)
+                            cell["end_loadout"][pid] = l_val
+
+                        has_op = (rnum not in (1, 13)) and _has_active_operator_in_inventory_or_target(p)
+                        # Guard against stale previous-round inventory in started-round for players who DIED in rnum-1 or OT reset
+                        stale_dead_carry = is_round_start_only and ((pid in prev_dead) or (rnum >= 25))
+                        if has_op and not stale_dead_carry:
+                            cell["end_op_players"].add(pid)
                             diag_items["inventory_operator"] += 1
+                            if is_precombat and not is_postround:
+                                cell["buy_op_players"].add(pid)
+                        elif is_freezetime_end and _has_explicit_inventory_container(p) and not has_op and pid not in cell["op_buyers"]:
+                            # Authoritative barrier-drop inventory shows a non-Operator weapon (e.g. Vandal/Ghost)
+                            cell["buy_op_players"].discard(pid)
+                            cell["end_op_players"].discard(pid)
+
                         if p.get("alive") is False:
                             dead_players_in_round.setdefault((gid, rnum), set()).add(pid)
 
@@ -676,9 +727,12 @@ def _ingest_single_series_stateful(
             target = ev.get("target") if isinstance(ev.get("target"), dict) else {}
             actor = ev.get("actor") if isinstance(ev.get("actor"), dict) else {}
 
-            # 1) First update curr_gid, curr_map, and curr_rnum from ev, target, and seriesState headers BEFORE harvesting teams
+            # 1) Resolve curr_gid, curr_map, and curr_rnum strictly BEFORE harvesting snapshots
             if ev.get("gameId") or ev.get("game_id"):
-                curr_gid = str(ev.get("gameId") or ev.get("game_id"))
+                new_gid = str(ev.get("gameId") or ev.get("game_id"))
+                if new_gid != curr_gid:
+                    curr_rnum = 1
+                curr_gid = new_gid
             if isinstance(ev.get("roundNumber"), int) and ev["roundNumber"] >= 1:
                 curr_rnum = int(ev["roundNumber"])
             if str(target.get("type", "")).lower() in ("round", "segment"):
@@ -686,7 +740,7 @@ def _ingest_single_series_stateful(
                 if isinstance(t_st.get("sequenceNumber"), int) and t_st["sequenceNumber"] >= 1:
                     curr_rnum = int(t_st["sequenceNumber"])
                 else:
-                    m_rn = re.search(r"(\d+)", str(target.get("id") or ""))
+                    m_rn = re.search(r"round[-_]?(\d+)$", str(target.get("id") or ""), re.I)
                     if m_rn:
                         curr_rnum = int(m_rn.group(1))
 
@@ -699,7 +753,10 @@ def _ingest_single_series_stateful(
                     g_obj = s_root["games"][-1]
                     if isinstance(g_obj, dict):
                         if g_obj.get("id"):
-                            curr_gid = str(g_obj["id"])
+                            new_gid = str(g_obj["id"])
+                            if new_gid != curr_gid:
+                                curr_rnum = 1
+                            curr_gid = new_gid
                         m_obj = g_obj.get("map")
                         raw_m = m_obj.get("name") if isinstance(m_obj, dict) else m_obj
                         if raw_m:
@@ -712,8 +769,8 @@ def _ingest_single_series_stateful(
                                 seg_id = str(seg.get("id") or "")
                                 if isinstance(seq_n, int) and seq_n >= 1:
                                     curr_rnum = seq_n
-                                elif seg_id.startswith("round-"):
-                                    m_rn = re.search(r"round-(\d+)", seg_id)
+                                elif seg_id.lower().startswith("round"):
+                                    m_rn = re.search(r"round[-_]?(\d+)$", seg_id, re.I)
                                     if m_rn:
                                         curr_rnum = int(m_rn.group(1))
 
@@ -722,11 +779,15 @@ def _ingest_single_series_stateful(
             if ev.get("mapName"):
                 curr_map = _normalize_map(ev["mapName"])
 
-            # 2) Now harvest team/player snapshots using the resolved curr_gid & curr_rnum
+            is_postround = ("ended-round" in ev_type or "won-round" in ev_type or "ended-game" in ev_type or "ended-series" in ev_type)
+            # Pre-combat includes freeze-time AND the snapshot attached to the very first kill of the round (before first_kill_seen is set below!)
+            is_precombat = (not is_postround) and ((curr_gid, curr_rnum) not in first_kill_seen)
+
+            # 2) Harvest team/player snapshots
             if str(target.get("type", "")).lower() in ("round", "segment"):
                 t_st = target.get("state") if isinstance(target.get("state"), dict) else {}
                 if isinstance(t_st.get("teams"), list) and curr_gid and curr_rnum >= 1:
-                    harvest_teams_tree(t_st["teams"], curr_gid, curr_rnum, is_round_start=True)
+                    harvest_teams_tree(t_st["teams"], curr_gid, curr_rnum, ev_type, is_precombat, is_postround)
             for s_root in (ss, ssd):
                 if isinstance(s_root.get("games"), list) and s_root["games"]:
                     g_obj = s_root["games"][-1]
@@ -734,9 +795,9 @@ def _ingest_single_series_stateful(
                         segs = g_obj.get("segments")
                         if isinstance(segs, list) and segs and isinstance(segs[-1], dict):
                             if isinstance(segs[-1].get("teams"), list) and curr_gid and curr_rnum >= 1:
-                                harvest_teams_tree(segs[-1]["teams"], curr_gid, curr_rnum, is_round_start=("started-round" in ev_type))
+                                harvest_teams_tree(segs[-1]["teams"], curr_gid, curr_rnum, ev_type, is_precombat, is_postround)
                         if isinstance(g_obj.get("teams"), list) and curr_gid and curr_rnum >= 1:
-                            harvest_teams_tree(g_obj["teams"], curr_gid, curr_rnum, is_round_start=("started-round" in ev_type))
+                            harvest_teams_tree(g_obj["teams"], curr_gid, curr_rnum, ev_type, is_precombat, is_postround)
 
             if "started-round" in ev_type or ev_type == "round-started" or "freezetime" in ev_type:
                 if ts_sec is not None:
@@ -782,18 +843,24 @@ def _ingest_single_series_stateful(
                 cell["side"] = _normalize_side(a_st.get("side") or actor.get("side") or ev.get("side"))
 
             m_val, l_val, nw_val = _extract_player_money_and_networth(actor)
-            is_pre_buy_ev = ("started-round" in ev_type or ev_type in ("round-started", "round_telemetry"))
-            if m_val is not None and (is_pre_buy_ev or pid not in cell["pre_money"]):
-                if "bought" in ev_type and nw_val is not None and nw_val >= m_val:
-                    cell["pre_money"][pid] = min(9000, nw_val)
+            if not is_postround:
+                if is_precombat:
+                    if m_val is not None:
+                        if "bought" in ev_type and nw_val is not None and nw_val >= m_val:
+                            cell["pre_money"][pid] = max(cell["pre_money"].get(pid, 0), m_val)
+                            cell["pre_nw"][pid] = max(cell["pre_nw"].get(pid, 0), nw_val)
+                        else:
+                            cell["pre_money"][pid] = max(cell["pre_money"].get(pid, 0), m_val)
+                    if nw_val is not None:
+                        cell["pre_nw"][pid] = max(cell["pre_nw"].get(pid, 0), nw_val)
                 else:
-                    cell["pre_money"][pid] = m_val
-            if nw_val is not None:
-                cell["net_worth"][pid] = max(cell["net_worth"].get(pid, 0), nw_val)
+                    if m_val is not None and pid not in cell["fallback_money"]:
+                        cell["fallback_money"][pid] = m_val
+                    if nw_val is not None and pid not in cell["fallback_nw"]:
+                        cell["fallback_nw"][pid] = nw_val
             if l_val is not None:
-                cell["loadout"][pid] = max(cell["loadout"].get(pid, 0), l_val)
+                cell["end_loadout"][pid] = l_val
 
-            # Check cumulative & delta Operator kill counter increase
             cum_op_k, delta_op_k = _extract_operator_kill_count_and_delta(actor)
             op_kill_increased = False
             if cum_op_k is not None:
@@ -802,22 +869,48 @@ def _ingest_single_series_stateful(
                     op_kill_increased = True
                 prev_cum_op_kills[(curr_gid, pid)] = cum_op_k
 
+            prev_dead = dead_players_in_round.get((curr_gid, curr_rnum - 1), set()) if curr_rnum > 1 else set()
+            is_round_start_only = ("started-round" in ev_type or ev_type == "round-started") and ("freezetime" not in ev_type)
+            is_freezetime_end = ("ended-freezetime" in ev_type or "freezetime-ended" in ev_type)
+
             if "bought" in ev_type or "picked-up" in ev_type or "equipped" in ev_type:
                 t_st_i = target.get("state") if isinstance(target.get("state"), dict) else {}
                 it_id = str(target.get("id") or target.get("name") or t_st_i.get("name") or t_st_i.get("id") or "").strip().lower()
                 if it_id:
                     diag_items[it_id] += 1
-                if _has_active_operator_in_inventory_or_target(target) or _has_active_operator_in_inventory_or_target(actor) or ("bought" in ev_type and _is_4700_operator_purchase_delta(actor, target)):
-                    cell["op_players"].add(pid)
+                is_op_ev = (
+                    _has_active_operator_in_inventory_or_target(target)
+                    or _has_active_operator_in_inventory_or_target(actor)
+                    or ("bought" in ev_type and _is_4700_operator_purchase_delta(actor, target))
+                )
+                if is_op_ev and curr_rnum not in (1, 13):
+                    cell["end_op_players"].add(pid)
                     diag_items["bought_or_equipped_operator"] += 1
+                    if "bought" in ev_type:
+                        cell["explicit_buy_op"] = True
+                        cell["op_buyers"].add(pid)
+                        cell["buy_op_players"].add(pid)
+                    elif is_precombat and not is_postround:
+                        # Freeze-time hero-drop pickup or pre-first-kill equip
+                        cell["buy_op_players"].add(pid)
             elif "sold" in ev_type and _has_active_operator_in_inventory_or_target(target):
-                cell["op_players"].discard(pid)
-            elif (
-                _has_active_operator_in_inventory_or_target(actor)
-                or _has_active_operator_in_inventory_or_target(ev.get("weapon"))
-                or _is_operator_string(ev.get("itemName"))
-            ):
-                cell["op_players"].add(pid)
+                cell["op_buyers"].discard(pid)
+                cell["buy_op_players"].discard(pid)
+                cell["end_op_players"].discard(pid)
+            elif curr_rnum not in (1, 13):
+                actor_has_op = (
+                    _has_active_operator_in_inventory_or_target(actor)
+                    or _has_active_operator_in_inventory_or_target(ev.get("weapon"))
+                    or _is_operator_string(ev.get("itemName"))
+                )
+                stale_dead = is_round_start_only and ((pid in prev_dead) or (curr_rnum >= 25))
+                if actor_has_op and not stale_dead:
+                    cell["end_op_players"].add(pid)
+                    if is_precombat and not is_postround:
+                        cell["buy_op_players"].add(pid)
+                elif is_freezetime_end and _has_explicit_inventory_container(actor) and not actor_has_op and pid not in cell["op_buyers"]:
+                    cell["buy_op_players"].discard(pid)
+                    cell["end_op_players"].discard(pid)
 
             if "killed-player" in ev_type:
                 t_st_v = target.get("state") if isinstance(target.get("state"), dict) else {}
@@ -825,15 +918,18 @@ def _ingest_single_series_stateful(
                 if vic_pid:
                     dead_players_in_round.setdefault((curr_gid, curr_rnum), set()).add(vic_pid)
 
-                op_kill_now = (
+                op_kill_now = (curr_rnum not in (1, 13)) and (
                     delta_op_k
                     or op_kill_increased
-                    or (pid in cell["op_players"] and _has_active_operator_in_inventory_or_target(actor))
+                    or (pid in cell["end_op_players"] and _has_active_operator_in_inventory_or_target(actor))
                     or _has_active_operator_in_inventory_or_target(ev.get("weapon"))
                     or _is_operator_string(ev.get("weaponName"))
                 )
                 if op_kill_now:
-                    cell["op_players"].add(pid)
+                    cell["end_op_players"].add(pid)
+                    # If first kill of the round OR sparse event-only feed without 5-player freeze-time tree, count as buy-phase Op
+                    if is_precombat or not cell["team_tree_seen"]:
+                        cell["buy_op_players"].add(pid)
                     diag_items["kill_with_operator"] += 1
                     kx, ky = _extract_xy(actor, ev)
                     vx, vy = _extract_xy(target, {})
@@ -850,14 +946,15 @@ def _ingest_single_series_stateful(
                     if op_kill_now:
                         cell["op_fk"] = 1
 
-            if ev.get("operatorFielded") is True or ev.get("operatorFielded") == 1:
-                cell["op_players"].add(pid)
+            if (ev.get("operatorFielded") is True or ev.get("operatorFielded") == 1) and curr_rnum not in (1, 13):
+                cell["buy_op_players"].add(pid)
+                cell["end_op_players"].add(pid)
                 if ev.get("openingKillByOp"):
                     cell["op_fk"] = 1
 
     by_gt: Dict[Tuple[str, str], List[Tuple[int, dict]]] = {}
     for (gid, rnum, tid), cell in r_data.items():
-        if not cell["pre_money"] and not cell["net_worth"] and not cell["op_players"]:
+        if not cell["pre_money"] and not cell["pre_nw"] and not cell["fallback_money"] and not cell["fallback_nw"] and not cell["end_op_players"]:
             continue
         by_gt.setdefault((gid, tid), []).append((rnum, cell))
 
@@ -874,52 +971,121 @@ def _ingest_single_series_stateful(
             if w_tid in running:
                 running[w_tid] += 1
 
+    # Strictly causal within-series sniper & team-side Operator memory (uses ONLY prior completed rounds 1 .. r-1!)
+    series_player_op_hist: Counter = Counter()
+    series_team_side_aff_seen: Counter = Counter()
+    series_team_side_aff_op: Counter = Counter()
+
     for (gid, tid), rlist in sorted(by_gt.items()):
         rlist.sort(key=lambda x: x[0])
         tname = team_names.get(tid, tid) or "Cloud9 VCT"
+        prev_rnum = -99
         prev_op_survived = 0
-        prev_non_op_saved_gun: Dict[str, int] = {}
+        prev_survived_op_pids: Set[str] = set()
+        prev_saved_loadout: Dict[str, int] = {}
         loss_streak = 0
 
         for rnum, cell in rlist:
+            # Reset carryover on pistol halves (1, 13), OT rounds (>= 25), or non-consecutive round gaps
             if rnum in (1, 13):
                 prev_op_survived = 0
-                prev_non_op_saved_gun.clear()
+                prev_survived_op_pids = set()
+                prev_saved_loadout.clear()
                 loss_streak = 0
+            elif rnum >= 25 or rnum != prev_rnum + 1:
+                prev_op_survived = 0
+                prev_survived_op_pids = set()
+                prev_saved_loadout.clear()
 
             p_budgets: Dict[str, int] = {}
-            all_pids = set(cell["pre_money"]) | set(cell["net_worth"]) | set(cell["op_players"])
+            all_pids = (
+                set(cell["pre_money"])
+                | set(cell["pre_nw"])
+                | set(cell["fallback_money"])
+                | set(cell["fallback_nw"])
+                | set(cell["buy_op_players"])
+                | set(cell["end_op_players"])
+            )
             for pid in all_pids:
                 if rnum in (1, 13):
                     p_budgets[pid] = 800
-                elif pid in cell["pre_money"] and pid not in cell["net_worth"]:
-                    p_budgets[pid] = int(np.clip(cell["pre_money"][pid], 800, 9000))
+                    continue
+                pm = cell["pre_money"].get(pid)
+                pnw = cell["pre_nw"].get(pid)
+                carried = prev_saved_loadout.get(pid, 0)
+                if pid in prev_survived_op_pids and carried == 0 and pnw is not None and pm is not None and pnw >= pm + 4500:
+                    carried = 4700
+                if pm is not None or pnw is not None:
+                    est_nw = (pnw - carried) if pnw is not None else 0
+                    raw_b = max(pm or 0, est_nw)
+                    if raw_b <= 0:
+                        raw_b = pm if pm is not None else (5000 if rnum >= 25 else 3900)
+                    p_budgets[pid] = int(np.clip(raw_b, 800, 9000))
+                elif rnum >= 25:
+                    p_budgets[pid] = 5000
+                elif pid in cell["fallback_nw"] or pid in cell["fallback_money"]:
+                    fnw = cell["fallback_nw"].get(pid, cell["fallback_money"].get(pid, 3900))
+                    fm = cell["fallback_money"].get(pid, 800)
+                    p_budgets[pid] = int(np.clip(max(fm, fnw - carried), 800, 9000))
                 else:
-                    nw = cell["net_worth"].get(pid, cell["pre_money"].get(pid, 3900))
-                    saved_deduct = prev_non_op_saved_gun.get(pid, 0)
-                    pm = cell["pre_money"].get(pid)
-                    est = pm if (pm is not None and pm >= nw - saved_deduct - 200) else max(800, nw - saved_deduct)
-                    p_budgets[pid] = int(np.clip(est, 800, 9000))
+                    p_budgets[pid] = 5100 if (pid in cell["op_buyers"]) else 3900
+
+                if pid in cell["op_buyers"] and p_budgets[pid] < 4700:
+                    p_budgets[pid] = 4700
+
+            side_now = cell["side"]
+            p_seen = series_team_side_aff_seen[(tid, side_now)]
+            p_op = series_team_side_aff_op[(tid, side_now)]
+            prior_rate = (p_op + (1.45 if side_now == "DEF" else 0.45)) / (p_seen + 3.8)
 
             if not p_budgets:
-                sniper_creds = 800 if rnum in (1, 13) else 3900
+                sniper_creds = 800 if rnum in (1, 13) else (5000 if rnum >= 25 else 3900)
+                max_team_creds = sniper_creds
                 team_mean = float(sniper_creds)
-                aggro_val = 0.68
+                aggro_val = round(float(np.clip(0.35 + 0.52 * prior_rate, 0.15, 0.98)), 3)
             else:
+                # Identify team's primary sniper strictly from prior rounds (1..r-1) + Operator agent role priors (Chamber/Jett)
                 ranked_pids = sorted(
                     p_budgets.keys(),
-                    key=lambda p: (1 if player_aggro.get(p, 0.55) >= 0.74 else 0, p_budgets[p]),
+                    key=lambda p: (
+                        1 if (p in prev_survived_op_pids) else 0,
+                        1 if series_player_op_hist[(tid, p)] > 0 else 0,
+                        series_player_op_hist[(tid, p)],
+                        1 if player_aggro.get(p, 0.42) >= 0.85 else 0,
+                        round(player_aggro.get(p, 0.42), 2),
+                        p_budgets[p],
+                    ),
                     reverse=True,
                 )
                 sniper_pid = ranked_pids[0]
-                sniper_creds = max(p_budgets[sniper_pid], max(p_budgets.values()))
-                if rnum in (1, 13):
-                    sniper_creds = 800
-                team_mean = round(float(np.mean(list(p_budgets.values()))), 1)
-                aggro_val = round(float(max((player_aggro.get(p, 0.58) for p in all_pids), default=0.62)), 3)
+                if p_budgets[sniper_pid] < 4700 and prev_op_survived == 0:
+                    # Check if a secondary sniper agent (e.g. Chamber + Jett or Yoru) on the roster can self-buy
+                    viable_snipers = [
+                        p for p in ranked_pids
+                        if p_budgets[p] >= 4700 and (series_player_op_hist[(tid, p)] > 0 or player_aggro.get(p, 0.42) >= 0.72)
+                    ]
+                    if viable_snipers:
+                        sniper_pid = viable_snipers[0]
 
-            op_used = int(len(cell["op_players"]) > 0)
+                max_team_creds = 800 if rnum in (1, 13) else max(p_budgets.values())
+                sniper_creds = 800 if rnum in (1, 13) else p_budgets[sniper_pid]
+                team_mean = 800.0 if rnum in (1, 13) else round(float(np.mean(list(p_budgets.values()))), 1)
+                role_ag = float(player_aggro.get(sniper_pid, max((player_aggro.get(p, 0.42) for p in all_pids), default=0.52)))
+                has_dedicated_sniper = 1.0 if (series_player_op_hist[(tid, sniper_pid)] > 0 or role_ag >= 0.85) else 0.0
+                aggro_val = round(float(np.clip(0.46 * role_ag + 0.42 * prior_rate + 0.12 * has_dedicated_sniper, 0.15, 0.98)), 3)
+
+            # Enforce physical VALORANT buy-phase affordability: fresh Op costs 4,700 cr unless carried over (prev_op_survived == 1)
+            can_prebuy_team = (rnum not in (1, 13)) and (
+                prev_op_survived == 1 or max_team_creds >= 4700 or bool(cell["explicit_buy_op"])
+            )
+            active_buy_ops = set() if rnum in (1, 13) else (set(cell["buy_op_players"]) | (prev_survived_op_pids & set(cell["end_op_players"])))
+            op_used = int(len(active_buy_ops) > 0 and can_prebuy_team)
             op_fk = int(op_used == 1 and cell["op_fk"] == 1)
+
+            # Causal buy-phase signal in ult_orb_delta [-3, 3]: teammate hero-drop readiness + causal sniper momentum
+            hero_drop_ready = 1 if (sniper_creds < 4700 and max_team_creds >= 4700 and prev_op_survived == 0 and rnum not in (1, 13)) else 0
+            causal_ult_signal = int(np.clip(round((prior_rate - 0.28) * 6.0) + (2 * hero_drop_ready), -3, 3))
+
             mname = cell["map"]
             corridors = MAP_SCHEMATICS[mname]["corridors"]
             c0 = corridors[(rnum + len(tname)) % len(corridors)]
@@ -947,13 +1113,13 @@ def _ingest_single_series_stateful(
                     map_name=mname,
                     team_name=tname,
                     tier="Game Changers" if ("gc" in tname.lower() or "white" in tname.lower()) else "VCT",
-                    side=cell["side"],
+                    side=side_now,
                     round_phase=phase,
                     sniper_credits=int(sniper_creds),
                     team_mean_credits=team_mean,
                     loss_streak=loss_streak,
                     prev_op_survived=prev_op_survived,
-                    ult_orb_delta=0,
+                    ult_orb_delta=causal_ult_signal,
                     score_diff=s_diff,
                     sniper_agent_aggro=aggro_val,
                     operator_fielded=op_used,
@@ -966,13 +1132,25 @@ def _ingest_single_series_stateful(
                 )
             )
 
+            # Update causal history AFTER emitting round r (zero leakage into round r!)
+            if op_used == 1:
+                for op_p in active_buy_ops:
+                    series_player_op_hist[(tid, op_p)] += 1
+            if can_prebuy_team:
+                series_team_side_aff_seen[(tid, side_now)] += 1
+                series_team_side_aff_op[(tid, side_now)] += op_used
+
+            # End-of-round state transitions for round r + 1 (includes mid/post-round scavenged Operators!)
             dead_now = dead_players_in_round.get((gid, rnum), set())
-            prev_op_survived = int(op_used == 1 and any(op_p not in dead_now for op_p in cell["op_players"]))
-            prev_non_op_saved_gun = {
-                p: min(2900, cell["loadout"].get(p, 0))
+            end_ops = set() if rnum in (1, 13) else set(cell["end_op_players"])
+            prev_survived_op_pids = {op_p for op_p in end_ops if op_p not in dead_now}
+            prev_op_survived = int(len(prev_survived_op_pids) > 0)
+            prev_saved_loadout = {
+                p: min(6200, cell["end_loadout"].get(p, 0))
                 for p in all_pids
-                if (p not in dead_now) and (p not in cell["op_players"]) and cell["loadout"].get(p, 0) >= 2000
+                if (p not in dead_now) and cell["end_loadout"].get(p, 0) >= 1600
             }
+            prev_rnum = rnum
             w_tid = round_winner_tid.get((gid, rnum))
             if w_tid:
                 loss_streak = 0 if w_tid == tid else min(4, loss_streak + 1)
@@ -1027,18 +1205,11 @@ def ingest_grid_directory(
             _ingest_single_series_stateful(fp, fb_sid, valid_set, game_meta, diag_types, diag_items)
         )
 
-    if raw_records:
-        t_counts = Counter(r.team_name for r in raw_records)
-        c9_teams = [t for t in t_counts if "cloud9" in t.lower() or t.lower().startswith("c9")]
-        top_teams = set(c9_teams + [t for t, _ in t_counts.most_common(top_k_teams)])
-        fallback_team = c9_teams[0] if c9_teams else t_counts.most_common(1)[0][0]
-        for idx, r in enumerate(raw_records):
-            if r.team_name not in top_teams:
-                raw_records[idx] = RoundTelemetry(**{**r.__dict__, "team_name": fallback_team})
-
+    # Preserve 100% authentic team names across all tournament series (never collapse non-C9 teams into Cloud9!)
     distinct_series = len({r.series_id for r in raw_records})
+    distinct_teams = len({r.team_name for r in raw_records})
     op_pos = sum(r.operator_fielded for r in raw_records)
-    team_dist = dict(Counter(r.team_name for r in raw_records).most_common(10))
+    team_dist = dict(Counter(r.team_name for r in raw_records).most_common(12))
 
     meta = {
         "mode": "GRID_LOCAL_STARTER",
@@ -1048,6 +1219,7 @@ def ingest_grid_directory(
         "feeds_streamed": files_read,
         "parsed_records": len(raw_records),
         "distinct_grid_series": distinct_series,
+        "distinct_grid_teams": distinct_teams,
         "grid_operator_rounds": op_pos,
         "grid_operator_rate": round(op_pos / max(1, len(raw_records)), 4),
         "top_teams_round_counts": team_dist,

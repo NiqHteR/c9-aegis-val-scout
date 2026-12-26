@@ -1,4 +1,4 @@
-"""30-test verification suite for C9 AEGIS v6.5.1 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""31-test verification suite for C9 AEGIS v6.6 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -293,6 +293,32 @@ class TestAegisEngineV4(unittest.TestCase):
             self.assertEqual(c9_by_r[4].sniper_credits, 5500)
             self.assertEqual(c9_by_r[5].operator_fielded, 0)
             self.assertLessEqual(c9_by_r[5].sniper_credits, 9000)
+
+
+    def test_31_pistol_zero_op_postround_payout_guard_and_pure_c9_roster(self) -> None:
+        import tempfile as _tf, json as _json
+        from aegis_scout.grid_ingestor import ingest_grid_directory
+        with _tf.TemporaryDirectory() as td:
+            fp = Path(td) / 'events_9101_grid.jsonl'
+            r12_s = {'occurredAt': '2026-04-10T19:00:00Z', 'events': [{'type': 'game-started-round', 'actor': {'type': 'player', 'id': 'p1', 'state': {'teamId': 't1', 'teamName': 'Cloud9', 'side': 'defender', 'character': {'name': 'Jett'}, 'game': {'money': 3900, 'netWorth': 3900}}}, 'seriesState': {'games': [{'id': 'g12', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 12}]}]}}]}
+            r12_e = {'occurredAt': '2026-04-10T19:01:20Z', 'events': [{'type': 'game-ended-round', 'actor': {'type': 'player', 'id': 'p1', 'state': {'teamId': 't1', 'teamName': 'Cloud9', 'side': 'defender', 'game': {'money': 6900, 'netWorth': 7800, 'inventory': {'items': [{'id': 'operator'}]}}}}, 'seriesState': {'games': [{'id': 'g12', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 12}]}]}}]}
+            r13_p = {'occurredAt': '2026-04-10T19:01:40Z', 'events': [{'type': 'game-started-round', 'target': {'type': 'round', 'state': {'sequenceNumber': 13, 'teams': [{'id': 't1', 'name': 'Cloud9', 'side': 'attacker', 'players': [{'id': 'p1', 'state': {'game': {'money': 800, 'inventory': {'items': [{'id': 'operator'}]}}}}]}]}}, 'seriesState': {'games': [{'id': 'g12', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 13}]}]}}]}
+            r14_s = {'occurredAt': '2026-04-10T19:03:00Z', 'events': [{'type': 'game-started-round', 'actor': {'type': 'player', 'id': 'p1', 'state': {'teamId': 't1', 'teamName': 'Cloud9', 'side': 'attacker', 'game': {'money': 2100, 'netWorth': 2100}}}, 'seriesState': {'games': [{'id': 'g12', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 14}]}]}}]}
+            r14_k = {'occurredAt': '2026-04-10T19:03:45Z', 'events': [{'type': 'player-killed-player', 'actor': {'type': 'player', 'id': 'p1', 'state': {'teamId': 't1', 'teamName': 'Cloud9', 'side': 'attacker', 'game': {'money': 1900}}}, 'target': {'type': 'player', 'id': 'e1'}, 'weapon': {'id': 'sheriff'}, 'seriesState': {'games': [{'id': 'g12', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 14}]}]}}]}
+            r14_scav = {'occurredAt': '2026-04-10T19:04:10Z', 'events': [{'type': 'player-picked-up-item', 'actor': {'type': 'player', 'id': 'p1', 'state': {'teamId': 't1', 'teamName': 'Cloud9', 'side': 'attacker', 'game': {'money': 1900}}}, 'target': {'id': 'operator'}, 'seriesState': {'games': [{'id': 'g12', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 14}]}]}}]}
+            r15_s = {'occurredAt': '2026-04-10T19:04:40Z', 'events': [{'type': 'game-started-round', 'actor': {'type': 'player', 'id': 'p1', 'state': {'teamId': 't1', 'teamName': 'Cloud9', 'side': 'attacker', 'game': {'money': 3400, 'inventory': {'items': [{'id': 'operator'}]}}}}, 'seriesState': {'games': [{'id': 'g12', 'map': {'name': 'Ascent'}, 'segments': [{'sequenceNumber': 15}]}]}}]}
+            extra = [{'occurredAt': '2026-04-10T19:05:00Z', 'events': [{'type': 'game-started-round', 'actor': {'type': 'player', 'id': f'px{i}', 'state': {'teamId': f'tx{i}', 'teamName': f'VCT_Team_{i}', 'side': 'defender', 'game': {'money': 3900}}}, 'seriesState': {'games': [{'id': f'gx{i}', 'map': {'name': 'Haven'}, 'segments': [{'sequenceNumber': 2}]}]}}]} for i in range(10)]
+            fp.write_text('\n'.join(_json.dumps(x) for x in (r12_s, r12_e, r13_p, r14_s, r14_k, r14_scav, r15_s, *extra)) + '\n', encoding='utf-8')
+            recs, meta = ingest_grid_directory(Path(td))
+            by_r = {r.round_num: r for r in recs if r.team_name == 'Cloud9'}
+            self.assertEqual(by_r[12].sniper_credits, 3900)
+            self.assertEqual(by_r[12].operator_fielded, 0)
+            self.assertEqual(by_r[13].sniper_credits, 800)
+            self.assertEqual(by_r[13].operator_fielded, 0)
+            self.assertEqual(by_r[14].operator_fielded, 0)
+            self.assertEqual(by_r[15].prev_op_survived, 1)
+            self.assertEqual(by_r[15].operator_fielded, 1)
+            self.assertGreaterEqual(int(meta.get('distinct_grid_teams', 0)), 11)
 
 
 if __name__ == "__main__":

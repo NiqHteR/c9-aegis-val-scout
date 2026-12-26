@@ -1,6 +1,7 @@
-"""V4.0 Markov-Stackelberg Anti-Strat Coach Briefing & Zero-Backend Interactive What-If Simulator War-Room."""
+"""V6.6 Markov-Stackelberg Anti-Strat Coach Briefing & Zero-Backend Interactive What-If Simulator War-Room."""
 from __future__ import annotations
 
+from collections import Counter
 import json
 from pathlib import Path
 from typing import Dict, List
@@ -17,7 +18,12 @@ def build_full_scouting_payload(
     profiler: BayesianOperatorProfiler,
     ingest_meta: Dict[str, object],
 ) -> Dict[str, object]:
-    teams = sorted({r.team_name for r in records}, key=lambda t: (0 if ("cloud9" in t.lower() or t.lower().startswith("c9")) else 1, t.lower()))
+    t_freq = Counter(r.team_name for r in records)
+    c9_teams = [t for t in t_freq if "cloud9" in t.lower() or t.lower().startswith("c9")]
+    teams = sorted(
+        set(c9_teams + [t for t, _ in t_freq.most_common(12)]),
+        key=lambda t: (0 if ("cloud9" in t.lower() or t.lower().startswith("c9")) else 1, -t_freq[t], t.lower()),
+    )[:12]
     maps = list(MAP_SCHEMATICS.keys())
     matchups: Dict[str, Dict[str, object]] = {}
     sql_summary = run_analytical_sql_rollups(records)
@@ -115,7 +121,7 @@ def build_full_scouting_payload(
 
     oof_dict = profiler.oof_report.__dict__ if profiler.oof_report else {}
     return {
-        "engine": "C9 AEGIS v6.5 — Nested 5-Fold Dual-Space Bayesian Operator Profiler & Markov-Stackelberg Simulator",
+        "engine": "C9 AEGIS v6.6 — Nested 5-Fold Dual-Space Bayesian Operator Profiler & Markov-Stackelberg Simulator",
         "category": "Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility Placement & Operator Profiler",
         "ingest_meta": ingest_meta,
         "oof_validation": oof_dict,
@@ -134,7 +140,7 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C9 AEGIS v6.5 — Live VALORANT Buy-Phase What-If Simulator &amp; Stackelberg War-Room</title>
+  <title>C9 AEGIS v6.6 — Live VALORANT Buy-Phase What-If Simulator &amp; Stackelberg War-Room</title>
   <style>
     :root {
       --bg: #060c16; --panel: #0e1827; --border: #1d3352;
@@ -173,7 +179,7 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
 <body>
   <header>
     <div>
-      <div style="font-size:19px;font-weight:800;">C9 AEGIS v6.5 // Live Buy-Phase What-If Simulator &amp; Markov-Stackelberg War-Room</div>
+      <div style="font-size:19px;font-weight:800;">C9 AEGIS v6.6 // Live Buy-Phase What-If Simulator &amp; Markov-Stackelberg War-Room</div>
       <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Cloud9 x JetBrains: Sky's The Limit 2026 &bull; Category 1 (VAL/GC) &bull; PyCharm + JetBrains Air + Junie + DuckDB</div>
     </div>
     <div class="controls">
@@ -246,7 +252,7 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
       <div style="margin-top:13px;"><strong>Bayesian Sniper Corridor Posteriors &amp; Lane Status</strong></div>
       <table id="corrTable">
         <thead><tr><th>Anchor &rarr; Choke</th><th>Share</th><th>FK Conv</th><th>Lane Status</th><th>Occluded</th></tr></thead>
-      <tbody></tbody>
+        <tbody></tbody>
       </table>
 
       <div style="margin-top:13px;display:flex;justify-content:space-between;align-items:center;">
@@ -303,7 +309,8 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
       const isOpMap = (map === 'Ascent' || map === 'Haven' || map === 'Sunset') ? 1.0 : 0.0;
       const mapOh = sur.maps.map(m => m === map ? 1.0 : 0.0);
       const teamOh = sur.known_teams.map(t => t === team ? 1.0 : 0.0);
-      const unseenFlag = teamOh.some(v => v > 0.5) ? 0.0 : 1.0;
+      const tmdp = ((sur.team_map_def_priors || {})[team] || {})[map];
+      const jointPrior = Array.isArray(tmdp) ? (canAff > 0.5 ? tmdp[1] : tmdp[0]) : sur.global_op_prior;
 
       const h47 = Math.max(0.0, (creds - 4700.0) / 1000.0);
       const h57 = Math.max(0.0, (creds - 5700.0) / 1000.0);
@@ -312,7 +319,7 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
         opSurp, canAff * opSurp,
         (creds - 3800.0) / 1000.0, (tMean - 3800.0) / 1000.0, canAff * ((tMean - 3800.0) / 1000.0),
         lossStreak, canAff * lossStreak,
-        0.0, 0.0, 0.72, 0.0, isPis, isFul, isOpMap, unseenFlag * sur.global_op_prior,
+        0.0, 0.0, 0.72, 0.0, isPis, isFul, isOpMap, jointPrior,
         ...mapOh.map(m => canAff * m),
         ...teamOh.map(t => canAff * t),
         opSurp * opSurp, h47, h57, surv * isDef, canAff * surv
@@ -372,8 +379,7 @@ def export_interactive_war_room_html(payload: Dict[str, object], out_html: Path)
       document.getElementById('kpiNextBank').textContent = nextLossBank + ' cr';
       document.getElementById('kpiNextBank').style.color = nextLossBank >= 3900 ? '#4ade80' : '#f97316';
 
-      // Compute live Quantal-Response Equilibrium (QRE) adaptive sniper hold shift & Mondrian 90% Conformal Set
-      let qWeights = [], qCids = [], qBaseEv = 0.0, qResEv = 0.0;
+      let qWeights = [], qBaseEv = 0.0, qResEv = 0.0;
       prof.corridors.forEach(c => {
         const inLane = activeSet.has(c.corridor_id);
         const dFrac = inLane ? (pkg.per_corridor_denial[c.corridor_id] || 0.0) : 0.0;

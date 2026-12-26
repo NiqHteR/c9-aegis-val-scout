@@ -1,4 +1,4 @@
-"""Blueprint 2 (v4.0): Strict Nested 5-Fold Dual-Space (Prob + Log-Odds) SLSQP Ensemble + Bootstrap 95% CIs."""
+"""Blueprint 2 (v6.6): Strict Nested 5-Fold Dual-Space (Prob + Log-Odds) SLSQP Ensemble + Conditional Empirical-Bayes + Bootstrap 95% CIs."""
 from __future__ import annotations
 
 import math
@@ -10,7 +10,7 @@ from scipy.optimize import minimize
 from scipy.special import expit, logit
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.ensemble import GradientBoostingClassifier, HistGradientBoostingClassifier
-from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.linear_model import Ridge
 from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import Pipeline
@@ -54,6 +54,8 @@ class FoldEmpiricalBayesEncoder:
         self.ts_cnt: Dict[Tuple[str, str], List[int]] = {}
         self.tm_cnt: Dict[Tuple[str, str], List[int]] = {}
         self.t_cnt: Dict[str, List[int]] = {}
+        self.tsa_cnt: Dict[Tuple[str, str, int], List[int]] = {}
+        self.sa_cnt: Dict[Tuple[str, int], List[int]] = {}
         self.known_teams: List[str] = [
             "Apex Aggro Collective",
             "Cloud9 VCT",
@@ -77,23 +79,38 @@ class FoldEmpiricalBayesEncoder:
         ts_cnt: Dict[Tuple[str, str], List[int]] = {}
         tm_cnt: Dict[Tuple[str, str], List[int]] = {}
         t_cnt: Dict[str, List[int]] = {}
+        tsa_cnt: Dict[Tuple[str, str, int], List[int]] = {}
+        sa_cnt: Dict[Tuple[str, int], List[int]] = {}
 
         for r in train_records:
+            y_i = int(r.operator_fielded)
+            aff_i = 1 if (r.sniper_credits >= 4700 or r.prev_op_survived == 1) else 0
+
             ts_cnt.setdefault((r.team_name, r.side), [0, 0])
-            ts_cnt[(r.team_name, r.side)][0] += int(r.operator_fielded)
+            ts_cnt[(r.team_name, r.side)][0] += y_i
             ts_cnt[(r.team_name, r.side)][1] += 1
 
             tm_cnt.setdefault((r.team_name, r.map_name), [0, 0])
-            tm_cnt[(r.team_name, r.map_name)][0] += int(r.operator_fielded)
+            tm_cnt[(r.team_name, r.map_name)][0] += y_i
             tm_cnt[(r.team_name, r.map_name)][1] += 1
 
             t_cnt.setdefault(r.team_name, [0, 0])
-            t_cnt[r.team_name][0] += int(r.operator_fielded)
+            t_cnt[r.team_name][0] += y_i
             t_cnt[r.team_name][1] += 1
+
+            tsa_cnt.setdefault((r.team_name, r.side, aff_i), [0, 0])
+            tsa_cnt[(r.team_name, r.side, aff_i)][0] += y_i
+            tsa_cnt[(r.team_name, r.side, aff_i)][1] += 1
+
+            sa_cnt.setdefault((r.side, aff_i), [0, 0])
+            sa_cnt[(r.side, aff_i)][0] += y_i
+            sa_cnt[(r.side, aff_i)][1] += 1
 
         self.ts_cnt = ts_cnt
         self.tm_cnt = tm_cnt
         self.t_cnt = t_cnt
+        self.tsa_cnt = tsa_cnt
+        self.sa_cnt = sa_cnt
         return self
 
     def transform_one(self, r: RoundTelemetry, is_train: bool = False) -> Tuple[float, float, float]:
@@ -106,6 +123,17 @@ class FoldEmpiricalBayesEncoder:
         tmc = self.tm_cnt.get((r.team_name, r.map_name))
         tm_rate = ((tmc[0] - y_self) + self.m * t_rate) / max(1.0, (tmc[1] - n_sub) + self.m) if tmc else t_rate
         return t_rate, ts_rate, tm_rate
+
+    def transform_joint_prior(self, r: RoundTelemetry, is_train: bool = False) -> float:
+        t_rate, ts_rate, tm_rate = self.transform_one(r, is_train=is_train)
+        y_self = int(r.operator_fielded) if is_train else 0
+        n_sub = 1 if is_train else 0
+        aff_i = 1 if (r.sniper_credits >= 4700 or r.prev_op_survived == 1) else 0
+        sac = self.sa_cnt.get((r.side, aff_i))
+        sa_base = ((sac[0] - y_self) + self.m * self.global_op) / max(1.0, (sac[1] - n_sub) + self.m) if sac else self.global_op
+        tsac = self.tsa_cnt.get((r.team_name, r.side, aff_i))
+        tsa_rate = ((tsac[0] - y_self) + 10.0 * sa_base) / max(1.0, (tsac[1] - n_sub) + 10.0) if tsac else sa_base
+        return float(0.52 * tsa_rate + 0.28 * tm_rate + 0.20 * ts_rate)
 
 
 def _build_features_with_encoder(
@@ -125,8 +153,7 @@ def _build_features_with_encoder(
         is_op_map = 1.0 if r.map_name in ("Ascent", "Haven", "Sunset") else 0.0
         map_oh = [1.0 if r.map_name == m else 0.0 for m in MAP_LIST]
         team_oh = [1.0 if r.team_name == tn else 0.0 for tn in encoder.known_teams]
-        t_prior, _, _ = encoder.transform_one(r, is_train=is_train_matrix)
-        unseen_team_flag = 0.0 if any(team_oh) else 1.0
+        joint_eb_prior = encoder.transform_joint_prior(r, is_train=is_train_matrix)
 
         row = [
             can_afford_any,
@@ -148,7 +175,7 @@ def _build_features_with_encoder(
             is_pistol,
             is_full,
             is_op_map,
-            unseen_team_flag * t_prior,
+            joint_eb_prior,
             *[can_afford_any * m for m in map_oh],
             *[can_afford_any * t for t in team_oh],
         ]
@@ -209,7 +236,7 @@ def series_bootstrap_ci95(
 
 class OrthantSparseL1Logistic(BaseEstimator, ClassifierMixin):
     """
-    Scikit-learn 1.0–1.8+ / 2.x version-proof exact L1-Sparse Logistic Regression via smooth orthant split
+    Scikit-learn 1.0-1.8+ / 2.x version-proof exact L1-Sparse Logistic Regression via smooth orthant split
     w = u - v (u >= 0, v >= 0) solved with analytical-gradient L-BFGS-B. Uses zero deprecated `penalty` kwargs.
     """
 
@@ -268,8 +295,8 @@ class OrthantSparseL1Logistic(BaseEstimator, ClassifierMixin):
 class MultiplicativeHeroDropLogistic(BaseEstimator, ClassifierMixin):
     """
     Joint Maximum-Likelihood VALORANT Buy-Phase Propensity Classifier (sklearn 1.8+ compatible, no `penalty` kwarg):
-      P(Op | x) = sigmoid(w^T x + b)                      if can_afford_any == 1
-      P(Op | x) = rho * sigmoid(w^T x + b)                if can_afford_any == 0 (teammate hero-drop regime)
+      P(Op | x) = sigmoid(w^T x + b)          if can_afford_any == 1
+      P(Op | x) = rho * sigmoid(w^T x + b)    if can_afford_any == 0 (teammate hero-drop regime)
     Solved via analytical-gradient L-BFGS-B over smooth orthant coordinates w = u - v (u, v >= 0).
     """
 
@@ -346,16 +373,6 @@ def calibrate_mondrian_oof_conformal(
     fold_splits: Sequence[Tuple[np.ndarray, np.ndarray]],
     alpha: float = 0.10,
 ) -> Dict[str, object]:
-    """
-    Nested Out-of-Fold 4-Regime Series-Cluster-Adjusted Mondrian Split-Conformal Prediction:
-      0 = Eco_HeroDrop (can_afford == 0)
-      1 = GlassCannon_4700_5699 (can_afford == 1 & prev_op == 0 & credits < 5700)
-      2 = FullArmor_5700_Plus (can_afford == 1 & prev_op == 0 & credits >= 5700)
-      3 = Saved_Carryover (prev_op == 1)
-    Applies cluster-count finite-sample inflation `(1 - alpha) + 0.12 / sqrt(N_series_clusters)` so all 4 regimes
-    achieve >= (1 - alpha) empirical coverage under series-level correlation while maintaining non-empty sets.
-    """
-    # Recover sniper_credits from column 7: `(sniper_credits - 3800.0) / 1000.0` -> >= 1.90 means >= 5700 cr
     is_full_armor = X_raw[:, 7] >= 1.8999
     regimes = np.where(
         X_raw[:, 2] > 0.5, 3, np.where(X_raw[:, 0] < 0.5, 0, np.where(is_full_armor, 2, 1))
@@ -429,29 +446,45 @@ class BayesianOperatorProfiler:
         self.oof_report: OOFValidationReport | None = None
         self._distilled_surrogate: Dict[str, object] = {}
 
-    def _make_fold_learners(self, seed: int) -> Dict[str, object]:
-        mono_cst = [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, -1, -1, 0, 0, 0, 0, -1, 0, 1, 0] + [0] * 9
+    def _make_fold_learners(self, seed: int, n_samples: int = 1800) -> Dict[str, object]:
+        is_large = n_samples > 3000
+        if is_large:
+            mono_cst = [1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, -1, 0, 0, 1] + [0] * 9
+        else:
+            mono_cst = [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, -1, -1, 0, 0, 0, 0, -1, 0, 1, 1] + [0] * 9
+
         m_gbdt = HistGradientBoostingClassifier(
-            max_iter=150, learning_rate=0.035, max_depth=3, min_samples_leaf=25,
-            l2_regularization=4.0, monotonic_cst=mono_cst, random_state=seed,
+            max_iter=(260 if is_large else 150),
+            learning_rate=0.035,
+            max_depth=(5 if is_large else 3),
+            max_leaf_nodes=(23 if is_large else 15),
+            min_samples_leaf=(20 if is_large else 25),
+            l2_regularization=(3.0 if is_large else 4.0),
+            monotonic_cst=mono_cst,
+            random_state=seed,
         )
         if HAS_LGBM:
             m_second: object = LGBMClassifier(
-                n_estimators=150,
-                learning_rate=0.03,
-                num_leaves=9,
-                min_child_samples=25,
+                n_estimators=(280 if is_large else 150),
+                learning_rate=0.032,
+                num_leaves=(23 if is_large else 9),
+                min_child_samples=(20 if is_large else 25),
                 subsample=0.85,
                 colsample_bytree=0.85,
-                reg_alpha=1.2,
-                reg_lambda=3.5,
+                reg_alpha=(0.8 if is_large else 1.2),
+                reg_lambda=(2.5 if is_large else 3.5),
                 random_state=seed,
                 verbose=-1,
                 n_jobs=1,
             )
         else:
             m_second = GradientBoostingClassifier(
-                n_estimators=130, learning_rate=0.035, max_depth=3, min_samples_leaf=24, subsample=0.85, random_state=seed
+                n_estimators=(220 if is_large else 130),
+                learning_rate=0.035,
+                max_depth=(4 if is_large else 3),
+                min_samples_leaf=(20 if is_large else 24),
+                subsample=0.85,
+                random_state=seed,
             )
         m_herodrop = Pipeline([("scaler", StandardScaler()), ("clf", MultiplicativeHeroDropLogistic(C=0.42, l1_share=0.85, max_iter=450))])
         m_sparse = Pipeline([("scaler", StandardScaler()), ("clf", OrthantSparseL1Logistic(C=0.35, max_iter=400))])
@@ -482,7 +515,7 @@ class BayesianOperatorProfiler:
             X_tr, y_tr, _ = _build_features_with_encoder(tr_recs, enc, is_train_matrix=True)
             X_va, _, _ = _build_features_with_encoder(va_recs, enc)
 
-            learners = self._make_fold_learners(self.random_state + fold_idx * 17)
+            learners = self._make_fold_learners(self.random_state + fold_idx * 17, len(records))
             for m_idx, m_name in enumerate(self.model_names):
                 clf = learners[m_name]
                 clf.fit(X_tr, y_tr)
@@ -491,7 +524,6 @@ class BayesianOperatorProfiler:
             self.fold_encoders.append(enc)
             self.fold_models.append(learners)
 
-        # Strict Nested Out-of-Fold Dual-Space (Probability + Log-Odds) SLSQP Optimization
         L_matrix = logit(np.clip(oof_matrix, 1e-6, 1.0 - 1e-6))
         oof_pred = np.zeros(len(records), dtype=np.float64)
         fold_w_records: List[np.ndarray] = []
@@ -549,7 +581,6 @@ class BayesianOperatorProfiler:
             "sparse_l1_lr": round(float(self.weights[3]), 4),
         }
 
-        # Distill full 4-model Nested OOF ensemble into Two-Regime Piecewise-Spline Client-Side JS Surrogate (34 features)
         X_full, _, _ = _build_features_with_encoder(records, dummy_enc)
         creds_vec = np.array([float(r.sniper_credits) for r in records], dtype=np.float64)
         X_js = np.column_stack([
@@ -583,11 +614,27 @@ class BayesianOperatorProfiler:
 
         conformal_rep = calibrate_mondrian_oof_conformal(y_all, oof_pred, X_full, groups_all, fold_splits, alpha=0.10)
 
+        team_map_def_priors: Dict[str, Dict[str, List[float]]] = {}
+        sample_base = records[0]
+        for tn in sorted({r.team_name for r in records}):
+            team_map_def_priors[tn] = {}
+            for mn in MAP_LIST:
+                pr_eco = dummy_enc.transform_joint_prior(
+                    RoundTelemetry(**{**sample_base.__dict__, "team_name": tn, "map_name": mn, "side": "DEF", "sniper_credits": 2400, "prev_op_survived": 0}),
+                    is_train=False,
+                )
+                pr_aff = dummy_enc.transform_joint_prior(
+                    RoundTelemetry(**{**sample_base.__dict__, "team_name": tn, "map_name": mn, "side": "DEF", "sniper_credits": 5200, "prev_op_survived": 0}),
+                    is_train=False,
+                )
+                team_map_def_priors[tn][mn] = [round(pr_eco, 5), round(pr_aff, 5)]
+
         self._distilled_surrogate = {
-            "feature_order": "v6_0_two_regime_spline_34",
+            "feature_order": "v6_6_two_regime_spline_34",
             "maps": MAP_LIST,
             "known_teams": self.fold_encoders[0].known_teams,
             "global_op_prior": round(float(self.fold_encoders[0].global_op), 4),
+            "team_map_def_priors": team_map_def_priors,
             "distillation_oof_mae": surrogate_mae,
             "conformal_thresholds": conformal_rep["thresholds"],
             "weights": [round(float(v), 5) for v in w_aff],
@@ -628,7 +675,6 @@ class BayesianOperatorProfiler:
         return float(np.clip(np.mean(fold_preds), 0.0, 1.0))
 
     def export_client_js_surrogate(self) -> Dict[str, object]:
-        """Exports ensemble-distilled two-regime weights + eco hero-drop multiplier for live HTML5 slider P(Op)."""
         return dict(self._distilled_surrogate)
 
     def profile_team_on_map(
