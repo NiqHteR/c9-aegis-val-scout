@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI entrypoint v6.6: prioritizes 100% Authentic Official GRID Tournament Telemetry when Op rounds are present, with Hybrid/Synthetic fallback."""
+"""CLI entrypoint v6.7.1: prioritizes 100% Authentic Official GRID Tournament Telemetry when Op rounds are present, with Hybrid/Synthetic fallback."""
 from __future__ import annotations
 import argparse
 import json
@@ -78,7 +78,7 @@ def main() -> None:
     (out_html.parent / ".nojekyll").write_text("", encoding="utf-8")
 
     print(
-        f"[AEGIS v6.6 ENGINE READY] Mode={meta.get('mode')} | Rounds={oof.n_rounds} "
+        f"[AEGIS v6.7.1 ENGINE READY] Mode={meta.get('mode')} | Rounds={oof.n_rounds} "
         f"(OfficialGRID={meta.get('official_grid_rounds', 0)}, GridOp={meta.get('grid_operator_rounds', 0)}, "
         f"DistinctTeams={meta.get('distinct_grid_teams', len(payload.get('teams', [])))}) | "
         f"Nested 5-Fold OOF AUC={oof.oof_roc_auc:.5f} CI95={oof.auc_ci95} | Brier={oof.oof_brier:.5f} CI95={oof.brier_ci95} | "

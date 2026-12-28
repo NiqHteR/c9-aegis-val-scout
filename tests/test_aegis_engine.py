@@ -1,4 +1,4 @@
-"""31-test verification suite for C9 AEGIS v6.6 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
+"""32-test verification suite for C9 AEGIS v6.6 Category 1 VALORANT Scouting, Markov-Stackelberg & Live Simulator Engine."""
 from __future__ import annotations
 
 import csv
@@ -319,6 +319,30 @@ class TestAegisEngineV4(unittest.TestCase):
             self.assertEqual(by_r[15].prev_op_survived, 1)
             self.assertEqual(by_r[15].operator_fielded, 1)
             self.assertGreaterEqual(int(meta.get('distinct_grid_teams', 0)), 11)
+
+    def test_32_symmetric_prebuy_spend_four_regime_eb_and_js_surrogate_fidelity(self) -> None:
+        import tempfile as _tf, json as _json
+        from aegis_scout.grid_ingestor import RoundTelemetry, ingest_grid_directory
+        from aegis_scout.operator_profiler import FoldEmpiricalBayesEncoder
+        with _tf.TemporaryDirectory() as td:
+            fp = Path(td) / 'events_9202_grid.jsonl'
+            r2_b = {'occurredAt': '2026-04-11T19:02:00Z', 'events': [{'type': 'player-bought-item', 'actor': {'type': 'player', 'id': 'p_rz', 'state': {'teamId': 't9', 'teamName': 'Cloud9', 'side': 'defender', 'character': {'name': 'Raze'}, 'game': {'money': 2300}}, 'stateDelta': {'game': {'money': -2900}}}, 'target': {'id': 'vandal'}, 'seriesState': {'games': [{'id': 'g92', 'map': {'name': 'Lotus'}, 'segments': [{'sequenceNumber': 2}]}]}}]}
+            r3_b = {'occurredAt': '2026-04-11T19:04:00Z', 'events': [{'type': 'player-bought-item', 'actor': {'type': 'player', 'id': 'p_rz', 'state': {'teamId': 't9', 'teamName': 'Cloud9', 'side': 'defender', 'character': {'name': 'Raze'}, 'game': {'money': 500}}, 'stateDelta': {'game': {'money': -4700}}}, 'target': {'id': 'operator'}, 'seriesState': {'games': [{'id': 'g92', 'map': {'name': 'Lotus'}, 'segments': [{'sequenceNumber': 3}]}]}}]}
+            with fp.open('w', encoding='utf-8') as fh:
+                _json.dump(r2_b, fh); fh.write(chr(10)); _json.dump(r3_b, fh); fh.write(chr(10))
+            recs, _ = ingest_grid_directory(Path(td))
+            by_r = {r.round_num: r for r in recs if r.team_name == 'Cloud9'}
+            self.assertEqual(by_r[2].sniper_credits, 5200); self.assertEqual(by_r[2].operator_fielded, 0)
+            self.assertEqual(by_r[3].sniper_credits, 5200); self.assertEqual(by_r[3].operator_fielded, 1)
+        base = self.records[0]
+        synth_tr = [RoundTelemetry(**{**base.__dict__, 'team_name': 'CarryOnlyTeam', 'map_name': 'Ascent', 'side': 'DEF', 'round_num': 4, 'sniper_credits': 3400, 'prev_op_survived': 1, 'operator_fielded': 1}) for _ in range(12)] + [RoundTelemetry(**{**base.__dict__, 'team_name': 'CarryOnlyTeam', 'map_name': 'Ascent', 'side': 'DEF', 'round_num': 6, 'sniper_credits': 5600, 'prev_op_survived': 0, 'operator_fielded': 0}) for _ in range(12)]
+        enc = FoldEmpiricalBayesEncoder().fit(list(self.records[:200]) + synth_tr)
+        pr_f = enc.transform_joint_prior(RoundTelemetry(**{**base.__dict__, 'team_name': 'CarryOnlyTeam', 'map_name': 'Ascent', 'side': 'DEF', 'round_num': 8, 'sniper_credits': 5600, 'prev_op_survived': 0}), is_train=False)
+        pr_c = enc.transform_joint_prior(RoundTelemetry(**{**base.__dict__, 'team_name': 'CarryOnlyTeam', 'map_name': 'Ascent', 'side': 'DEF', 'round_num': 8, 'sniper_credits': 3400, 'prev_op_survived': 1}), is_train=False)
+        pr_p = enc.transform_joint_prior(RoundTelemetry(**{**base.__dict__, 'team_name': 'CarryOnlyTeam', 'map_name': 'Ascent', 'side': 'DEF', 'round_num': 1, 'sniper_credits': 800, 'prev_op_survived': 0}), is_train=False)
+        self.assertLess(pr_f, 0.35); self.assertGreater(pr_c, 0.70); self.assertLess(pr_p, 0.005)
+        sur = self.profiler.export_client_js_surrogate()
+        self.assertIn('regime_weights', sur); self.assertEqual(len(sur['regime_weights']), 4); self.assertLess(float(sur['distillation_oof_mae']), 0.030)
 
 
 if __name__ == "__main__":

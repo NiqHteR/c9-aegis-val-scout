@@ -1,5 +1,5 @@
 # Bonus Award Case Study: Best AI-Powered Workflow Story
-## Multi-Agent Engineering of C9 AEGIS v6.6 in JetBrains PyCharm, JetBrains Air & Junie
+## Multi-Agent Engineering of C9 AEGIS v6.7.1 in JetBrains PyCharm, JetBrains Air & Junie
 
 ### 1. Problem Decomposition Across Three Parallel JetBrains Air Worktrees
 Building an esports tactical engine that bridges calibrated machine learning, conformal risk sets, computational geometry, Quantal-Response game theory, and server-room coaching UX under strict tournament-data licensing rules required disciplined agent orchestration. Inside **JetBrains PyCharm**, we orchestrated **JetBrains Air** and **Junie** governed by `.junie/guidelines.md` across three isolated worktrees:
@@ -13,9 +13,9 @@ Building an esports tactical engine that bridges calibrated machine learning, co
    - To eliminate multi-lane utility dilution (`64.5%` on Ascent, `74.3%` on Haven), we formulated a **Minimax Quantal-Response Equilibrium ($\lambda$-QRE) Stackelberg Execute Solver** with **Bounded 2D Nelder-Mead Coordinate Polish** ($\|\Delta xy\|_2 \le 3.8$), **`T+3s` Zero-Cost Initiator Recon EVOI**, and **Two-Round Markov Economy Cliff Conservation** around VALORANT's `3,900 cr` next-round rifle threshold.
 
 3. **Zero-Backend Live 5-Slider What-If War-Room & GitHub Pages Track (`counter_strat.py`, `dist/index.html`, `docs/index.html`)**
-   - Side-by-side diff inspection in JetBrains Air verified our 34-feature two-regime spline JavaScript surrogate (`0.04717` OOF MAE) against Python posteriors, enabling live 60-FPS What-If sliders (Opponent Credits, Saved-Op Carryover, Loss Streak, C9 Reserve Bank, and Opponent QRE Adaptation $\lambda$), 1-click IGL JSON export, and 1-page printable coach sheets with zero backend or API keys.
+   - Side-by-side diff inspection in JetBrains Air verified our 34-feature four-regime Pseudo-Huber spline JavaScript surrogate (`0.02841` OOF MAE) against Python posteriors, enabling live 60-FPS What-If sliders (Opponent Credits, Saved-Op Carryover, Loss Streak, C9 Reserve Bank, and Opponent QRE Adaptation $\lambda$), 1-click IGL JSON export, and 1-page printable coach sheets with zero backend or API keys.
 
 ### 2. Concrete Human-in-the-Loop Corrections During Diff Review
 - **Catching Post-Round `+3,000 cr` Payout Inflation, Half-Switch Stale Snapshots & Mid-Round Scavenging**: Diagnostic audit (`test_30` & `test_31`) caught that `ended-round` / `won-round` snapshots carry post-round win payouts (`+3,000 cr`) and scavenged ground Operators while Round 13 half-switch `started-round` trees can retain Round 12 inventory—isolating true `T=0` buy-phase cash and sniper targets across `15,386` evaluated rounds.
 - **Finite-Segment vs Infinite-Line Projection**: Unit test `test_07_finite_segment_smoke_geometry` caught an infinite-line projection bug where a smoke behind a defender sniper anchor could falsely register forward choke occlusion.
-- **Scikit-Learn 1.8+ API Future-Proofing & Live Parity**: Replacing deprecated `penalty` kwargs with analytical-gradient smooth-orthant `L-BFGS-B` estimators achieved `ROC-AUC = 0.91577` (`95% CI [0.90667, 0.92433]`), `Brier = 0.09052`, `ECE = 0.00882`, and `93.27%` empirical 4-regime conformal coverage across 31 automated unit tests.
+- **Scikit-Learn 1.8+ API Future-Proofing & Live Parity**: Replacing deprecated `penalty` kwargs with analytical-gradient smooth-orthant `L-BFGS-B` estimators achieved `ROC-AUC = 0.94536` (`95% CI [0.93976, 0.95109]`), `Brier = 0.06991`, `ECE = 0.00990`, and `94.13%` empirical 4-regime conformal coverage across 32 automated unit tests.

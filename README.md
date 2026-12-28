@@ -1,6 +1,6 @@
-# C9 AEGIS v6.6 — Spatio-Temporal Bayesian VALORANT Operator Profiler, Mondrian Conformal Risk & QRE-Stackelberg Utility War-Room
+# C9 AEGIS v6.7.1 — Spatio-Temporal Bayesian VALORANT Operator Profiler, Mondrian Conformal Risk & QRE-Stackelberg Utility War-Room
 
-[![CI: 31 Tests & Zero-GRID-Leak Audit](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml/badge.svg)](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml)
+[![CI: 32 Tests & Zero-GRID-Leak Audit](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml/badge.svg)](https://github.com/NiqHteR/c9-aegis-val-scout/actions/workflows/ci.yml)
 [![Live War-Room Simulator](https://img.shields.io/badge/Live_War--Room-60_FPS_Zero--Login_HTML5-00aeef?style=flat&logo=googlechrome&logoColor=white)](https://niqhter.github.io/c9-aegis-val-scout/)
 [![License: MIT](https://img.shields.io/badge/License-MIT_Zero--GRID--Leak-22c55e.svg)](LICENSE)
 [![JetBrains Air + Junie](https://img.shields.io/badge/Engineered_With-PyCharm_%2B_JetBrains_Air_%2B_Junie-facc15)](docs/WORKFLOW_STORY.md)
@@ -30,7 +30,7 @@ In professional **VALORANT (VCT & Game Changers)**, an uncontested defender **Op
 ### A. Pre-Buy Cash Conservation, Causal Sniper Memory & Nested 5-Fold Conformal Ensemble (`grid_ingestor.py`, `operator_profiler.py`)
 - **Pre-Buy Cash Conservation & Post-Round Payout Isolation:** Isolates exact freeze-time purchasing budgets (`[800, 9000]` credits) prior to first contact while blocking post-round `+3,000 cr` win payouts (`ended-round` / `won-round`), enforcing `800 cr` / `0`-Op pistol half invariants (`r in {1, 13}`) and `5,000 cr` overtime resets (`r >= 25`), and routing mid-round scavenged Operators strictly into `r + 1` `prev_op_survived` carryover.
 - **Leak-Free Conditional Fold Priors & Causal (`1..r-1`) Sniper Identification:** Tracks each team's designated Operator player strictly from completed rounds `1..r-1` + calibrated agent priors (`Chamber`/`Jett` vs rifle entry duelists `Raze`/`Neon`), paired with `FoldEmpiricalBayesEncoder` leave-one-out `(team, side, map, affordability)` priors inside `StratifiedGroupKFold(n_splits=5)` grouped by `series_id`.
-- **4-Family Learners & 4-Regime Cluster-Adjusted Conformal Sets:** Blends `Monotonic HistGradientBoostingClassifier`, `LightGBM`, joint-MLE `MultiplicativeHeroDropLogistic` ($P(\text{Op}|x) = \rho^{1-a} \sigma(w^\top x + b)$), and smooth-orthant `OrthantSparseL1Logistic` ($w = u - v,\; u,v \ge 0$ via analytical-gradient `L-BFGS-B`) via nested dual-space `SLSQP`, paired with **4-regime Series-Cluster-Adjusted Mondrian Split-Conformal prediction sets** (`Eco_HeroDrop`, `GlassCannon_4700_5699`, `FullArmor_5700_Plus`, `Saved_Carryover` at $\alpha = 0.10$) and 34-feature two-regime spline JS distillation (`0.04717` OOF MAE).
+- **4-Family Learners & 4-Regime Cluster-Adjusted Conformal Sets:** Blends `Monotonic HistGradientBoostingClassifier`, `LightGBM`, joint-MLE `MultiplicativeHeroDropLogistic` ($P(\text{Op}|x) = \rho^{1-a} \sigma(w^\top x + b)$), and smooth-orthant `OrthantSparseL1Logistic` ($w = u - v,\; u,v \ge 0$ via analytical-gradient `L-BFGS-B`) via nested dual-space `SLSQP`, paired with **4-regime Series-Cluster-Adjusted Mondrian Split-Conformal prediction sets** (`Eco_HeroDrop`, `GlassCannon_4700_5699`, `FullArmor_5700_Plus`, `Saved_Carryover` at $\alpha = 0.10$) and 34-feature four-regime Pseudo-Huber spline JS distillation (`0.02841` OOF MAE).
 
 ![Nested 5-Fold OOF Calibration & In-Memory DuckDB Rollup](assets/gallery/02_OOF_Calibration_and_DuckDB_3x2.png)
 
@@ -44,16 +44,16 @@ In professional **VALORANT (VCT & Game Changers)**, an uncontested defender **Op
 
 ## 3. Verified Evaluation Metrics (`N = 15,386` Rounds, `160` Series)
 
-*Evaluated on `15,386` authentic official `stl-hackathon-2026-grid-starter` VALORANT tournament team-rounds (`3,743` buy-phase Operator-fielded rounds across `160` official tournament series and `40` distinct rosters; `session_valid == True`); metrics on unseen live tournament series may vary.*
+*Evaluated on `15,386` authentic official `stl-hackathon-2026-grid-starter` VALORANT tournament team-rounds (`3,275` buy-phase Operator-fielded rounds across `160` official tournament series and `40` distinct rosters; `session_valid == True`); metrics on unseen live tournament series may vary.*
 
 | Evaluation Dimension | Metric / Test | Verified Result |
 | :--- | :--- | :--- |
-| **Operator Buy Discrimination** | Nested 5-Fold `StratifiedGroupKFold` ROC-AUC | **`0.91577`** (`95% Bootstrap CI [0.90667, 0.92433]`) |
-| **Probability Calibration** | Nested OOF Brier / LogLoss / 10-Bin ECE | **Brier `0.09052`** / **LogLoss `0.28959`** / **ECE `0.00882`** |
-| **Conformal Risk Guarantee** | 4-Regime Cluster-Adjusted Mondrian Conformal (`alpha=0.10`) | **`93.27%` Empirical Coverage** (`84.21%` Singleton Certainty) |
-| **Browser What-If Fidelity** | 34-Feature Two-Regime JS Surrogate vs 4-Model Ensemble | **`0.04717` OOF MAE** (60-FPS Zero-Backend Parity) |
+| **Operator Buy Discrimination** | Nested 5-Fold `StratifiedGroupKFold` ROC-AUC | **`0.94536`** (`95% Bootstrap CI [0.93976, 0.95109]`) |
+| **Probability Calibration** | Nested OOF Brier / LogLoss / 10-Bin ECE | **Brier `0.06991`** / **LogLoss `0.22552`** / **ECE `0.00990`** |
+| **Conformal Risk Guarantee** | 4-Regime Cluster-Adjusted Mondrian Conformal (`alpha=0.10`) | **`94.13%` Empirical Coverage** (`90.09%` Singleton Certainty) |
+| **Browser What-If Fidelity** | 34-Feature Four-Regime Pseudo-Huber JS Surrogate vs 4-Model Ensemble | **`0.02841` OOF MAE** (60-FPS Zero-Backend Parity) |
 | **Multi-Site Sightline Denial** | Minimax QRE-Stackelberg + 2D Nelder-Mead Active Split Denial | **`92.0% – 94.0%`** across Ascent, Haven, Lotus, Bind & Sunset |
-| **Automated Verification** | Unit, Game-Theory & MIT Zero-GRID-Leak Tests | **`31 / 31` Passing (`OK`)** + `check_license_clean.py` `passed=True` |
+| **Automated Verification** | Unit, Game-Theory & MIT Zero-GRID-Leak Tests | **`32 / 32` Passing (`OK`)** + `check_license_clean.py` `passed=True` |
 
 ---
 
@@ -63,7 +63,7 @@ In professional **VALORANT (VCT & Game Changers)**, an uncontested defender **Op
 # 1. Install dependencies (Python 3.10 - 3.12+)
 pip install -e ".[grid,dev]"
 
-# 2. Verify MIT Zero-GRID-Leak compliance & run all 31 unit tests
+# 2. Verify MIT Zero-GRID-Leak compliance & run all 32 unit tests
 python scripts/check_license_clean.py
 PYTHONPATH=src python -m unittest discover -s tests -v
 

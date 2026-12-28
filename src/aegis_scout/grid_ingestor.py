@@ -1,4 +1,4 @@
-"""Dual-Mode VALORANT Telemetry Ingestor v6.6: Pre-Buy Cash Conservation, Post-Round Payout Guard, Pure Roster & Causal Sniper Memory."""
+"""Dual-Mode VALORANT Telemetry Ingestor v6.7.1: Pre-Buy Cash Conservation, Post-Round Payout Guard, Pure Roster & Causal Sniper Memory."""
 from __future__ import annotations
 
 from collections import Counter
@@ -70,35 +70,25 @@ MAP_ALIAS_TO_SCHEMATIC: Dict[str, str] = {
 
 # Calibrated VCT/GC Operator-specific role priors (distinguishes dedicated Op agents Chamber/Jett from rifle entry duelists Raze/Neon)
 AGENT_AGGRO_PRIORS: Dict[str, float] = {
-    "chamber": 0.94,
-    "jett": 0.92,
-    "waylay": 0.76,
-    "yoru": 0.72,
-    "reyna": 0.54,
-    "iso": 0.52,
-    "omen": 0.52,
-    "clove": 0.50,
-    "sova": 0.46,
-    "fade": 0.45,
-    "sage": 0.44,
-    "gekko": 0.44,
-    "skye": 0.43,
-    "kayo": 0.43,
-    "kay/o": 0.43,
-    "tejo": 0.42,
-    "breach": 0.41,
-    "astra": 0.40,
-    "viper": 0.40,
-    "harbor": 0.39,
-    "brimstone": 0.38,
-    "phoenix": 0.38,
-    "raze": 0.36,
-    "neon": 0.35,
-    "vyse": 0.35,
-    "deadlock": 0.34,
-    "cypher": 0.33,
-    "killjoy": 0.33,
+    "chamber": 0.95, "jett": 0.93, "waylay": 0.78, "yoru": 0.76,
+    "iso": 0.66, "reyna": 0.65, "raze": 0.62, "neon": 0.60,
+    "phoenix": 0.54, "tejo": 0.49, "omen": 0.48, "clove": 0.46,
+    "sova": 0.42, "fade": 0.41, "sage": 0.40, "gekko": 0.40,
+    "skye": 0.39, "kayo": 0.39, "kay/o": 0.39, "breach": 0.38,
+    "astra": 0.37, "viper": 0.37, "harbor": 0.36, "brimstone": 0.35,
+    "vyse": 0.35, "deadlock": 0.34, "cypher": 0.33, "killjoy": 0.33,
 }
+
+def _extract_explicit_spend_delta(actor: dict, is_sale: bool = False) -> int:
+    std = actor.get("stateDelta") if isinstance(actor.get("stateDelta"), dict) else {}
+    std_g = std.get("game") if isinstance(std.get("game"), dict) else {}
+    for ds in (std_g, std):
+        if isinstance(ds, dict):
+            dm = ds.get("money", ds.get("credits"))
+            if isinstance(dm, (int, float)):
+                if (not is_sale) and -9000 <= float(dm) < 0: return int(round(-float(dm)))
+                if is_sale and 0 < float(dm) <= 9000: return -int(round(float(dm)))
+    return 0
 
 OPERATOR_EXACT_TOKENS: Set[str] = {
     "operator",
@@ -596,6 +586,8 @@ def _ingest_single_series_stateful(
             r_data[key] = {
                 "map": curr_map,
                 "side": "DEF",
+                "start_cash": {},
+                "spent_pre": {},
                 "pre_money": {},       # max liquid cash observed strictly pre-combat
                 "pre_nw": {},          # max netWorth observed strictly pre-combat (excludes +3000 post-round payout!)
                 "fallback_money": {},  # combat-only fallback if player unseen in freeze-time (still excludes ended/won-round)
@@ -665,6 +657,8 @@ def _ingest_single_series_stateful(
                         if not is_postround:
                             if is_precombat:
                                 if m_val is not None:
+                                    if is_round_start_only and cell["spent_pre"].get(pid, 0) == 0 and pid not in cell["start_cash"]:
+                                        cell["start_cash"][pid] = m_val
                                     cell["pre_money"][pid] = max(cell["pre_money"].get(pid, 0), m_val)
                                 if nw_val is not None:
                                     cell["pre_nw"][pid] = max(cell["pre_nw"].get(pid, 0), nw_val)
@@ -846,6 +840,8 @@ def _ingest_single_series_stateful(
             if not is_postround:
                 if is_precombat:
                     if m_val is not None:
+                        if ("started-round" in ev_type or ev_type == "round-started") and ("freezetime" not in ev_type) and cell["spent_pre"].get(pid, 0) == 0 and pid not in cell["start_cash"]:
+                            cell["start_cash"][pid] = m_val
                         if "bought" in ev_type and nw_val is not None and nw_val >= m_val:
                             cell["pre_money"][pid] = max(cell["pre_money"].get(pid, 0), m_val)
                             cell["pre_nw"][pid] = max(cell["pre_nw"].get(pid, 0), nw_val)
@@ -874,6 +870,12 @@ def _ingest_single_series_stateful(
             is_freezetime_end = ("ended-freezetime" in ev_type or "freezetime-ended" in ev_type)
 
             if "bought" in ev_type or "picked-up" in ev_type or "equipped" in ev_type:
+                if "bought" in ev_type and is_precombat and not is_postround:
+                    _dp = _extract_explicit_spend_delta(actor, False)
+                    if _dp > 0:
+                        cell["spent_pre"][pid] = cell["spent_pre"].get(pid, 0) + _dp
+                        if m_val is not None and nw_val is None and pid not in cell["start_cash"]:
+                            cell["pre_money"][pid] = max(cell["pre_money"].get(pid, 0), min(9000, m_val + cell["spent_pre"][pid]))
                 t_st_i = target.get("state") if isinstance(target.get("state"), dict) else {}
                 it_id = str(target.get("id") or target.get("name") or t_st_i.get("name") or t_st_i.get("id") or "").strip().lower()
                 if it_id:
@@ -893,10 +895,12 @@ def _ingest_single_series_stateful(
                     elif is_precombat and not is_postround:
                         # Freeze-time hero-drop pickup or pre-first-kill equip
                         cell["buy_op_players"].add(pid)
-            elif "sold" in ev_type and _has_active_operator_in_inventory_or_target(target):
-                cell["op_buyers"].discard(pid)
-                cell["buy_op_players"].discard(pid)
-                cell["end_op_players"].discard(pid)
+            elif "sold" in ev_type:
+                if is_precombat and not is_postround:
+                    _ds = _extract_explicit_spend_delta(actor, True)
+                    if _ds < 0: cell["spent_pre"][pid] = max(0, cell["spent_pre"].get(pid, 0) + _ds)
+                if _has_active_operator_in_inventory_or_target(target):
+                    cell["op_buyers"].discard(pid); cell["buy_op_players"].discard(pid); cell["end_op_players"].discard(pid)
             elif curr_rnum not in (1, 13):
                 actor_has_op = (
                     _has_active_operator_in_inventory_or_target(actor)
@@ -1030,7 +1034,11 @@ def _ingest_single_series_stateful(
                 else:
                     p_budgets[pid] = 5100 if (pid in cell["op_buyers"]) else 3900
 
-                if pid in cell["op_buyers"] and p_budgets[pid] < 4700:
+                if pid in cell["start_cash"] and rnum not in (1, 13):
+                    p_budgets[pid] = int(np.clip(max(cell["start_cash"][pid], cell["spent_pre"].get(pid, 0)), 800, 9000))
+                elif cell["spent_pre"].get(pid, 0) > p_budgets[pid] and rnum not in (1, 13):
+                    p_budgets[pid] = int(np.clip(cell["spent_pre"][pid], 800, 9000))
+                if pid in cell["op_buyers"] and p_budgets[pid] < 4700 and rnum not in (1, 13):
                     p_budgets[pid] = 4700
 
             side_now = cell["side"]
@@ -1062,7 +1070,7 @@ def _ingest_single_series_stateful(
                     # Check if a secondary sniper agent (e.g. Chamber + Jett or Yoru) on the roster can self-buy
                     viable_snipers = [
                         p for p in ranked_pids
-                        if p_budgets[p] >= 4700 and (series_player_op_hist[(tid, p)] > 0 or player_aggro.get(p, 0.42) >= 0.72)
+                        if p_budgets[p] >= 4700 and (series_player_op_hist[(tid, p)] > 0 or player_aggro.get(p, 0.42) >= 0.58)
                     ]
                     if viable_snipers:
                         sniper_pid = viable_snipers[0]
